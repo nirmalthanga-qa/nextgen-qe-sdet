@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  LEARNER
+}
+
+enum Difficulty {
+  FOUNDATIONAL
+  SENIOR
+  LEAD
+}
+
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String         @map("password_hash")
+  name         String
+  role         Role           @default(LEARNER)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  progress     UserProgress[]
+
+  @@map("users")
+}
+
+model Track {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  description String
+  orderIndex  Int      @default(0) @map("order_index")
+  isPublished Boolean  @default(false) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  lessons     Lesson[]
+
+  @@map("tracks")
+}
+
+model Lesson {
+  id          String         @id @default(uuid())
+  trackId     String         @map("track_id")
+  track       Track          @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  slug        String
+  title       String
+  contentMd   String         @map("content_md")
+  codeSnippet String?        @map("code_snippet")
+  orderIndex  Int            @default(0) @map("order_index")
+  isPublished Boolean        @default(false) @map("is_published")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+  quizzes     Quiz[]
+  progress    UserProgress[]
+
+  @@unique([trackId, slug])
+  @@index([trackId])
+  @@map("lessons")
+}
+
+model RevisionItem {
+  id         String   @id @default(uuid())
+  section    String
+  concept    String
+  definition String
+  example    String
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([section])
+  @@map("revision_items")
+}
+
+model Quiz {
+  id        String         @id @default(uuid())
+  lessonId  String         @map("lesson_id")
+  lesson    Lesson         @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title     String
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @updatedAt @map("updated_at")
+  questions QuizQuestion[]
+
+  @@index([lessonId])
+  @@map("quizzes")
+}
+
+model QuizQuestion {
+  id           String @id @default(uuid())
+  quizId       String @map("quiz_id")
+  quiz         Quiz   @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  question     String
+  optionsJson  Json   @map("options_json")
+  correctIndex Int    @map("correct_index")
+  explanation  String
+  orderIndex   Int    @default(0) @map("order_index")
+
+  @@index([quizId])
+  @@map("quiz_questions")
+}
+
+model UserProgress {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId    String    @map("lesson_id")
+  lesson      Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completedAt DateTime? @map("completed_at")
+  quizScore   Int?      @map("quiz_score")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@index([lessonId])
+  @@map("user_progress")
+}
+
+model InterviewQuestion {
+  id           String     @id @default(uuid())
+  category     String
+  difficulty   Difficulty @default(SENIOR)
+  question     String
+  answerMd     String     @map("answer_md")
+  followUpTip  String?    @map("follow_up_tip")
+  codeExample  String?    @map("code_example")
+  orderIndex   Int        @default(0) @map("order_index")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@index([category])
+  @@index([difficulty])
+  @@map("interview_questions")
+}
+
+model KnowledgeChunk {
+  id         String                        @id @default(uuid())
+  sourceType String                        @map("source_type")
+  sourceId   String                        @map("source_id")
+  title      String
+  href       String
+  content    String
+  embedding  Unsupported("vector(128)")
+  createdAt  DateTime                      @default(now()) @map("created_at")
+
+  @@unique([sourceType, sourceId])
+  @@index([sourceType])
+  @@map("knowledge_chunks")
+}

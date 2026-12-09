@@ -1,0 +1,15 @@
+# Exclude local artifacts, dependencies, and secrets from Docker build context
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+blob-report
+e2e/.auth
+npm-debug.log*
+*.log
+.DS_Store

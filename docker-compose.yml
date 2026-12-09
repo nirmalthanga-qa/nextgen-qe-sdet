@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: nextgen-qe-postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - nextgen_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nextgen_admin} -d ${POSTGRES_DB:-nextgen_qe_sdet}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nextgen-qe-sdet:latest
+    container_name: nextgen-qe-web
+    profiles: ["app"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-nextgen_admin}:${POSTGRES_PASSWORD:-nextgen_dev_password}@postgres:5432/${POSTGRES_DB:-nextgen_qe_sdet}?schema=public"
+      JWT_SECRET: "${JWT_SECRET:-change-this-jwt-secret-in-production-min-32-chars}"
+      AUTO_MIGRATE: "${AUTO_MIGRATE:-true}"
+      AUTO_SEED: "${AUTO_SEED:-true}"
+      N8N_TRIAGE_WEBHOOK_URL: "${N8N_TRIAGE_WEBHOOK_URL:-http://n8n:5678/webhook/nextgen-ci-triage}"
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: nextgen-qe-n8n
+    profiles: ["ai"]
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+    volumes:
+      - nextgen_n8ndata:/home/node/.n8n
+
+volumes:
+  nextgen_pgdata:
+  nextgen_n8ndata:
