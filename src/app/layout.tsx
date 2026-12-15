@@ -69,7 +69,7 @@ export default async function RootLayout({
               >
                 Nirmal Kumar
               </a>{" "}
-              · Senior Quality Engineer / SDET
+              using AI-assisted workflows
             </span>
           </div>
         </footer>
