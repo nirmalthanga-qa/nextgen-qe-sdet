@@ -52,7 +52,7 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     // Footer credit link & removal of legacy "Built with" copy
     const devLink = page.getByRole("link", { name: "Nirmal Kumar" });
     await expect(devLink).toHaveAttribute("href", "https://nirmal-thanga.com/");
-    await expect(page.getByText(/Senior Quality Engineer \/ SDET/i)).toBeVisible();
+    await expect(page.getByText(/using AI-assisted workflows/i)).toBeVisible();
     await expect(page.getByText(/Built with Next\.js/i)).toHaveCount(0);
 
     // Dynamic scroll-based Back-to-Top button appears on scroll and returns to top
