@@ -2,12 +2,14 @@
 
 import { useMemo, useState } from "react";
 import {
+  Bot,
   ChevronLeft,
   ChevronRight,
   Eye,
   EyeOff,
   Layers,
   Search,
+  ShieldCheck,
   Shuffle,
   Table2,
   X,
@@ -29,12 +31,25 @@ interface RevisionHubClientProps {
   initialSection: string;
 }
 
+function isAiEvalRevisionSection(section: string): boolean {
+  const match = section.match(/^(\d+)\./);
+  if (match) {
+    return Number(match[1]) >= 19;
+  }
+  return /CT-AI|Python for AI|DeepEval|Promptfoo/i.test(section);
+}
+
 export function RevisionHubClient({
   items,
   sections,
   initialQuery,
   initialSection,
 }: RevisionHubClientProps) {
+  const [activePath, setActivePath] = useState<"traditional" | "ai-eval">(
+    initialSection && isAiEvalRevisionSection(initialSection)
+      ? "ai-eval"
+      : "traditional"
+  );
   const [query, setQuery] = useState(initialQuery);
   const [activeSection, setActiveSection] = useState(initialSection);
   const [viewMode, setViewMode] = useState<"table" | "flashcard">("table");
@@ -42,9 +57,29 @@ export function RevisionHubClient({
   const [revealed, setRevealed] = useState(false);
   const [shuffledOrder, setShuffledOrder] = useState<string[] | null>(null);
 
+  const traditionalItems = useMemo(
+    () => items.filter((i) => !isAiEvalRevisionSection(i.section)),
+    [items]
+  );
+  const aiEvalItems = useMemo(
+    () => items.filter((i) => isAiEvalRevisionSection(i.section)),
+    [items]
+  );
+
+  const pathItems = activePath === "traditional" ? traditionalItems : aiEvalItems;
+  const pathSections = useMemo(
+    () =>
+      sections.filter((s) =>
+        activePath === "traditional"
+          ? !isAiEvalRevisionSection(s)
+          : isAiEvalRevisionSection(s)
+      ),
+    [sections, activePath]
+  );
+
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = items.filter((item) => {
+    const list = pathItems.filter((item) => {
       if (activeSection && item.section !== activeSection) return false;
       if (!q) return true;
       return (
@@ -63,7 +98,7 @@ export function RevisionHubClient({
     }
 
     return list;
-  }, [items, query, activeSection, shuffledOrder, viewMode]);
+  }, [pathItems, query, activeSection, shuffledOrder, viewMode]);
 
   const groupedBySection = useMemo(() => {
     const map = new Map<string, RevisionCardItem[]>();
@@ -124,6 +159,83 @@ export function RevisionHubClient({
 
   return (
     <div className="space-y-6">
+      {/* 2-Path Revision Switcher: Traditional QE vs AI Evaluation */}
+      <div
+        role="tablist"
+        aria-label="Choose revision path"
+        className="grid gap-3 md:grid-cols-2"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activePath === "traditional"}
+          onClick={() => {
+            setActivePath("traditional");
+            setActiveSection("");
+            setCardIndex(0);
+            setRevealed(false);
+            setShuffledOrder(null);
+          }}
+          className={`flex items-center justify-between gap-3 rounded-2xl border-2 px-5 py-4 text-left transition ${
+            activePath === "traditional"
+              ? "border-indigo-600 bg-indigo-50/70 shadow-xs dark:border-indigo-500 dark:bg-indigo-950/40"
+              : "border-slate-200 bg-white hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white dark:bg-indigo-500">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                Phase 01 · Revision
+              </p>
+              <p className="text-sm font-extrabold text-slate-900 sm:text-base dark:text-white">
+                Traditional Quality Engineering
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+            {traditionalItems.length}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activePath === "ai-eval"}
+          onClick={() => {
+            setActivePath("ai-eval");
+            setActiveSection("");
+            setCardIndex(0);
+            setRevealed(false);
+            setShuffledOrder(null);
+          }}
+          className={`flex items-center justify-between gap-3 rounded-2xl border-2 px-5 py-4 text-left transition ${
+            activePath === "ai-eval"
+              ? "border-emerald-600 bg-emerald-50/70 shadow-xs dark:border-emerald-500 dark:bg-emerald-950/40"
+              : "border-slate-200 bg-white hover:border-emerald-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white dark:bg-emerald-600">
+              <Bot className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                Phase 02 · Revision
+              </p>
+              <p className="text-sm font-extrabold text-slate-900 sm:text-base dark:text-white">
+                AI Evaluation &amp; Agentic Quality
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            {aiEvalItems.length}
+          </span>
+        </button>
+      </div>
+
       {/* Controls Bar */}
       <section
         aria-label="Revision guide filters"
@@ -214,10 +326,10 @@ export function RevisionHubClient({
                 : "border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             }`}
           >
-            All Sections ({items.length})
+            All Sections ({pathItems.length})
           </button>
 
-          {sections.map((section) => {
+          {pathSections.map((section) => {
             const active = activeSection === section;
             const shortLabel = section.replace(/^\d+\.\s*/, "");
             return (
@@ -243,7 +355,7 @@ export function RevisionHubClient({
           className="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400"
         >
           Showing <strong className="text-slate-900 dark:text-white">{filteredItems.length}</strong> of{" "}
-          {items.length} concepts
+          {pathItems.length} concepts
           {activeSection ? ` in ${activeSection}` : ""}.
         </p>
       </section>

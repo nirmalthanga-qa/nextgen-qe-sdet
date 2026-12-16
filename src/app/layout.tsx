@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import { BackToTop } from "@/components/BackToTop";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { NavigationLoader } from "@/components/NavigationLoader";
 import { getServerSession } from "@/lib/session";
 import "./globals.css";
 
@@ -41,6 +43,10 @@ export default async function RootLayout({
         >
           Skip to main content
         </a>
+
+        <Suspense fallback={null}>
+          <NavigationLoader />
+        </Suspense>
 
         <AppHeader user={user} />
 

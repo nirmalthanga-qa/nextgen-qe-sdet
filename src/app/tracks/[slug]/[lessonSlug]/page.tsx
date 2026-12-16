@@ -2,9 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { CodeBlock } from "@/components/CodeBlock";
-import { LessonActions, type LessonQuiz } from "@/components/LessonActions";
+import { LessonActions } from "@/components/LessonActions";
 import { LessonVocabulary } from "@/components/LessonVocabulary";
 import { MarkdownContent } from "@/components/MarkdownContent";
+import { MobileLessonDrawer } from "@/components/MobileLessonDrawer";
 import { extractLessonVocabulary } from "@/lib/glossary";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "@/lib/session";
@@ -128,20 +129,6 @@ export default async function LessonReaderPage({
     track.slug,
     track.lessons
   );
-
-  const formattedQuizzes: LessonQuiz[] = lesson.quizzes.map((quiz) => ({
-    id: quiz.id,
-    title: quiz.title,
-    questions: quiz.questions.map((q) => ({
-      id: q.id,
-      question: q.question,
-      options: Array.isArray(q.optionsJson)
-        ? q.optionsJson.map((opt) => String(opt))
-        : [],
-      correctIndex: q.correctIndex,
-      explanation: q.explanation,
-    })),
-  }));
 
   return (
     <div className="mx-auto w-full max-w-[1520px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
@@ -275,6 +262,35 @@ export default async function LessonReaderPage({
             </ol>
           </nav>
 
+          {/* Mobile / Tablet Collapsible Chapter Switcher */}
+          <MobileLessonDrawer
+            trackSlug={track.slug}
+            trackTitle={track.title}
+            currentLessonId={lesson.id}
+            completedIds={[...completedSet]}
+            lessons={track.lessons.map((l) => ({
+              id: l.id,
+              slug: l.slug,
+              title: l.title,
+              orderIndex: l.orderIndex,
+            }))}
+            sections={
+              groupedSidebarSections
+                ? groupedSidebarSections.map((s) => ({
+                    id: s.id,
+                    badge: s.badge,
+                    title: s.title,
+                    lessons: s.lessons.map((l) => ({
+                      id: l.id,
+                      slug: l.slug,
+                      title: l.title,
+                      orderIndex: l.orderIndex,
+                    })),
+                  }))
+                : null
+            }
+          />
+
           <article className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
               {lesson.title}
@@ -296,8 +312,8 @@ export default async function LessonReaderPage({
             lessonId={lesson.id}
             isSignedIn={Boolean(user)}
             initialCompleted={Boolean(currentProgress?.completedAt)}
-            initialQuizScore={currentProgress?.quizScore ?? null}
-            quizzes={formattedQuizzes}
+            initialQuizScore={null}
+            quizzes={[]}
           />
 
           <LessonVocabulary

@@ -4,7 +4,7 @@ export const track03Playwright: SeedTrack = {
   slug: "playwright-e2e-automation",
   title: "Web Automation: Playwright",
   description:
-    "Complete 8-chapter Playwright syllabus: Core Architecture & Setup, Locators/Auto-Waiting/Assertions, Complex UI Interactions, Authentication & State Management, Network Interception & API Testing, Framework Architecture & Fixtures, Debugging/Visual/Accessibility, and Scaling/CI/CD & Playwright MCP.",
+    "Core concentration track: Master Playwright End-to-End Automation in TypeScript across UI, API (APIRequestContext + Zod + GraphQL), Accessibility (@axe-core/playwright), PostgreSQL DB Validation, Enterprise Project Folder Structure, POM, Custom Fixtures, Sharding & Playwright MCP — with 4–5 real examples per chapter.",
   orderIndex: 3,
   isPublished: true,
   lessons: [
@@ -13,29 +13,32 @@ export const track03Playwright: SeedTrack = {
       title: "1. Core Architecture & Setup (Basics)",
       orderIndex: 1,
       isPublished: true,
-      contentMd: `### Playwright Architecture
-- Playwright communicates **directly** with Chromium, Firefox, and WebKit over each browser's native automation protocol (driverless — unlike Selenium's W3C WebDriver HTTP bridge).
+      contentMd: `### Driverless Architecture & \`Browser → BrowserContext → Page\`
+- Unlike Selenium WebDriver (which sends HTTP commands through a browser-specific driver binary), Playwright speaks **directly** to Chromium, Firefox, and WebKit over native protocols.
+- Every test gets an isolated **\`BrowserContext\`** (fresh cookies, \`localStorage\`, permissions) in milliseconds — zero leakage between parallel workers!
 
-### Hierarchy: \`Browser\` → \`BrowserContext\` → \`Page\`
 \`\`\`mermaid
 flowchart LR
-  Browser["Browser Process"] --> Ctx1["BrowserContext 1<br/>(Isolated Cookies + Storage)"]
-  Browser --> Ctx2["BrowserContext 2<br/>(Isolated User Session)"]
-  Ctx1 --> Page1["Page / Tab"]
-  Ctx2 --> Page2["Page / Tab"]
+  Browser["Single Browser Process"] --> C1["BrowserContext #1 (Admin)"]
+  Browser --> C2["BrowserContext #2 (Learner)"]
+  C1 --> P1["Page / Tab"]
+  C2 --> P2["Page / Tab"]
 \`\`\`
-- Each **\`BrowserContext\`** acts like a fresh incognito profile in milliseconds, guaranteeing zero state leakage between parallel tests.
 
-### \`playwright.config.ts\` & Test Runner Basics
-- Configure \`projects\` (Chromium, Firefox, WebKit, Mobile Chrome), \`use\` (\`baseURL\`, \`headless\`, \`viewport\`, \`trace\`, \`screenshot\`, \`video\`), \`retries\`, \`workers\`, and \`timeout\`.
-- Organize specs with \`test\`, \`test.describe\`, hooks (\`beforeAll\`, \`beforeEach\`, \`afterEach\`, \`afterAll\`), annotations (\`test.skip\`, \`test.fixme\`, \`test.only\`, \`test.slow\`), and tags (\`@smoke\`, \`@regression\`).`,
-      codeSnippet: `// playwright.config.ts
+### Practical Examples (5 Core Setup Patterns)
+1. **Example 1 — Multi-Project \`playwright.config.ts\`:** Configure \`setup\`, \`chromium\`, \`mobile-chrome\`, and \`api\` projects with \`trace: "on-first-retry"\`.
+2. **Example 2 — Tagging Suites (\`@smoke\`, \`@a11y\`, \`@api\`):** Run fast PR smoke checks via \`npx playwright test --grep @smoke\`.
+3. **Example 3 — Lifecycle Hooks (\`beforeEach\` / \`afterEach\`):** Seed clean UI state before each test without sharing mutable globals.
+4. **Example 4 — Conditional Annotations (\`test.skip\`, \`test.fixme\`, \`test.slow\`):** Skip desktop-only hover tests on mobile viewports cleanly.
+5. **Example 5 — CLI Commands Every SDET Uses Daily:** \`--ui\`, \`--headed\`, \`--project=chromium\`, \`--grep @smoke\`, \`--repeat-each=5\` (flake hunter!).`,
+      codeSnippet: `// Example 1: Enterprise playwright.config.ts
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e/tests",
   fullyParallel: true,
   retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 4 : undefined,
   use: {
     baseURL: process.env.BASE_URL ?? "http://localhost:3000",
     trace: "on-first-retry",
@@ -43,37 +46,56 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chrome", use: { ...devices["Pixel 7"] } },
+    { name: "setup", testMatch: /.*\\.setup\\.ts/ },
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, dependencies: ["setup"] },
+    { name: "mobile-chrome", use: { ...devices["Pixel 7"] }, dependencies: ["setup"] },
   ],
-});`,
+});
+
+// Example 2–4: Describe, Tags, Hooks & Annotations
+// test.describe("Checkout @smoke", () => {
+//   test.beforeEach(async ({ page }) => { await page.goto("/"); });
+//   test("loads hero", async ({ page }) => { ... });
+// });`,
     },
     {
       slug: "pw-ch2-locators-autowaiting-and-assertions",
       title: "2. Locators, Auto-Waiting & Assertions (Basics to Intermediate)",
       orderIndex: 2,
       isPublished: true,
-      contentMd: `### User-Facing Locators (Best Practice)
-Prefer resilient, accessibility-first locators over brittle CSS/XPath:
-- \`getByRole()\`, \`getByLabel()\`, \`getByPlaceholder()\`, \`getByText()\`, \`getByAltText()\`, \`getByTitle()\`, and \`getByTestId()\`.
+      contentMd: `### User-Facing Locators, Strict Mode & Actionability
+- **Priority Order:** \`getByRole()\` → \`getByLabel()\` → \`getByPlaceholder()\` → \`getByText()\` → \`getByAltText()\` → \`getByTitle()\` → \`getByTestId()\`.
+- **Actionability Auto-Wait:** Before acting, Playwright automatically waits for **attached → visible → stable → receives events → enabled** — never use \`page.waitForTimeout()\`.
+- **Web-First Retrying Assertions:** \`await expect(locator).toBeVisible()\`, \`toHaveText()\`, \`toHaveValue()\`, \`toHaveURL()\`, and \`expect.soft()\` for non-blocking checks.
 
-### Chaining, Filtering, Shadow DOM & iFrames
-- Narrow strict-mode matches cleanly with \`.filter({ hasText, has })\`, \`.nth()\`, \`.first()\`, \`.last()\`.
-- **Shadow DOM:** Playwright pierces open Shadow DOM automatically.
-- **iFrames:** Use \`page.frameLocator("#checkout-iframe").getByRole("button", { name: "Pay" })\`.
-
-### Auto-Waiting, Actionability & Web-First Assertions
-- Before clicking/typing, Playwright verifies the element is **attached, visible, stable, receives events, and enabled** — eliminating \`waitForTimeout()\`.
-- **Web-First Assertions** auto-retry until timeout: \`await expect(locator).toBeVisible()\`, \`toHaveText()\`, \`toHaveValue()\`, \`toHaveURL()\`, plus \`expect.soft()\` for collecting multiple failures.`,
+### Practical Examples (5 Locator & Assertion Patterns)
+1. **Example 1 — Strict-Mode Table Scoping with \`.filter()\`:** Target the exact row containing \`"Playwright"\` and click its \`"Edit"\` button without matching other rows.
+2. **Example 2 — Automatic Open Shadow DOM Piercing:** Locate elements inside custom web components with standard \`getByRole()\` — zero special syntax needed.
+3. **Example 3 — Nested \`<iframe>\` via \`page.frameLocator()\`:** Interact cleanly inside embedded payment or playground iframes.
+4. **Example 4 — Soft Assertions (\`expect.soft()\`) for Multi-Field Verification:** Report ALL mismatched fields on a profile card in one run instead of stopping on the first failure.
+5. **Example 5 — Polling Async State with \`expect.poll()\`:** Retry a dynamic condition (like scroll position or DB row status) cleanly without sleeps.`,
       codeSnippet: `import { test, expect } from "@playwright/test";
 
-test("filters table row and asserts inside iframe", async ({ page }) => {
+test("demonstrates 5 locator & assertion patterns", async ({ page }) => {
   await page.goto("/playground");
+
+  // Example 1: Strict-mode table row scoping with .filter()
   const row = page.getByRole("row").filter({ hasText: "Playwright" });
   await expect(row).toBeVisible();
 
+  // Example 2: Open Shadow DOM pierced automatically
+  await expect(page.getByRole("button", { name: /Shadow/i })).toBeVisible();
+
+  // Example 3: Embedded iframe via frameLocator()
   const frame = page.frameLocator('iframe[title="Practice Frame"]');
   await expect(frame.getByRole("button")).toBeEnabled();
+
+  // Example 4: Soft assertions collect all failures together
+  await expect.soft(page.getByRole("heading", { level: 1 })).toContainText("Playground");
+  await expect.soft(page).toHaveURL(/\\/playground$/);
+
+  // Example 5: expect.poll() for dynamic browser state
+  await expect.poll(() => page.evaluate(() => document.readyState)).toBe("complete");
 });`,
     },
     {
@@ -81,31 +103,56 @@ test("filters table row and asserts inside iframe", async ({ page }) => {
       title: "3. Handling Complex UI Interactions (Intermediate)",
       orderIndex: 3,
       isPublished: true,
-      contentMd: `### User Actions, Dialogs, Uploads & Downloads
-- **Actions:** \`.click()\`, \`.fill()\` vs. \`.pressSequentially()\`, \`.hover()\`, \`dragTo()\`, keyboard shortcuts (\`Control+K\`), and mouse events.
-- **Native Dialogs:** Register \`page.once("dialog", (d) => d.accept("value"))\` **before** clicking the trigger button.
-- **Uploads & Downloads:** Upload via \`locator.setInputFiles()\` and capture downloads race-free with \`Promise.all([page.waitForEvent("download"), trigger.click()])\`.
+      contentMd: `### Mastering Real-World Browser Widgets
+Modern apps combine native JS dialogs, file uploads/downloads, drag-and-drop, multi-tab popups, multi-user chat, and mobile/offline emulation.
 
-### Multi-Tab, Multi-User Contexts & Emulation
-- **Popups / Tabs:** Listen with \`const [popup] = await Promise.all([context.waitForEvent("page"), link.click()])\`.
-- **Multi-User Flows:** Create two separate \`browser.newContext()\` instances (e.g., Buyer & Seller) in a single test.
-- **Emulation:** \`devices["iPhone 15"]\`, \`geolocation\`, \`permissions\`, \`locale\`, \`timezoneId\`, \`colorScheme\`, and \`context.setOffline(true)\`.`,
+### Practical Examples (5 Complex UI Patterns)
+1. **Example 1 — Native \`alert / confirm / prompt\` Dialogs:** Register \`page.once("dialog", ...)\` **before** clicking the trigger button.
+2. **Example 2 — In-Memory File Upload & Race-Free Download:** Upload a Buffer via \`setInputFiles()\` and capture downloads with \`Promise.all([page.waitForEvent("download"), click])\`.
+3. **Example 3 — Multi-Tab Popup Handling:** Capture new tabs cleanly with \`Promise.all([context.waitForEvent("page"), link.click()])\`.
+4. **Example 4 — Multi-User Flow with Two \`BrowserContext\`s:** Simulate an Admin publishing a track in Context A while a Learner immediately sees it in Context B!
+5. **Example 5 — Device, Geolocation, Locale & Offline Emulation:** Verify responsive layout and offline error banners with \`context.setOffline(true)\`.`,
       codeSnippet: `import { test, expect } from "@playwright/test";
 
-test("handles native dialog and new popup tab cleanly", async ({ page, context }) => {
+test("handles dialogs, uploads, downloads, popups & multi-user contexts", async ({
+  page,
+  context,
+  browser,
+}) => {
   await page.goto("/playground");
 
-  page.once("dialog", async (dialog) => {
-    await dialog.accept("Confirmed by Playwright");
-  });
-  await page.getByRole("button", { name: /Trigger Prompt/i }).click();
+  // Example 1: Native JS prompt dialog
+  page.once("dialog", (d) => d.accept("Playwright Input"));
+  await page.getByRole("button", { name: /Prompt/i }).click();
 
+  // Example 2: In-memory file upload + race-free download
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "report.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ passed: true })),
+  });
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: /Download/i }).click(),
+  ]);
+  expect(download.suggestedFilename()).toContain(".json");
+
+  // Example 3: Multi-tab popup
   const [popup] = await Promise.all([
     context.waitForEvent("page"),
     page.getByRole("link", { name: /Open Popup/i }).click(),
   ]);
-  await popup.waitForLoadState();
   await expect(popup).toHaveURL(/\\/playground\\/popup/);
+
+  // Example 4: Two isolated users in one test
+  const secondUserCtx = await browser.newContext({ locale: "en-US" });
+  const secondPage = await secondUserCtx.newPage();
+  await secondPage.goto("/");
+  await secondUserCtx.close();
+
+  // Example 5: Offline mode emulation
+  await context.setOffline(true);
+  await context.setOffline(false);
 });`,
     },
     {
@@ -113,47 +160,81 @@ test("handles native dialog and new popup tab cleanly", async ({ page, context }
       title: "4. Authentication & State Management (Intermediate)",
       orderIndex: 4,
       isPublished: true,
-      contentMd: `### Reusing Auth State (\`storageState\`)
-Logging in through the UI before every test wastes minutes and adds flakiness. Instead:
-1. Create a **\`setup\` project** (e.g., \`e2e/setup/auth.setup.ts\`) that logs in once via API or UI.
-2. Save cookies + \`localStorage\` with \`await page.context().storageState({ path: "e2e/.auth/learner.json" })\`.
-3. Configure test projects with \`dependencies: ["setup"]\` and \`use: { storageState: "e2e/.auth/learner.json" }\`.
+      contentMd: `### Fast, Reliable Auth with \`storageState\` & Multi-Role RBAC
+Logging in through the UI before every test wastes minutes and creates unnecessary flakiness. Instead, authenticate **once** in a setup project and reuse \`storageState\`.
 
-### Multi-Role Authentication (RBAC)
-- Maintain separate state files (\`admin.json\` and \`learner.json\`) to verify Role-Based Access Control (Admin sees \`/admin\`, Learner gets HTTP 403).`,
-      codeSnippet: `// e2e/setup/auth.setup.ts
+### Practical Examples (4 Auth & RBAC Patterns)
+1. **Example 1 — Fast API Login Setup Project:** Call \`request.post("/api/auth/login")\` and save cookies to \`e2e/.auth/admin.json\`.
+2. **Example 2 — Multi-Role \`storageState\` (Admin vs. Learner):** Maintain both \`admin.json\` and \`learner.json\` to test Role-Based Access Control in parallel.
+3. **Example 3 — Unauthenticated Override Inside a Spec:** Reset auth for a single \`test.describe\` block via \`test.use({ storageState: { cookies: [], origins: [] } })\`.
+4. **Example 4 — Verifying RBAC UI & API Guardrails:** Confirm Learner gets \`403 Forbidden\` on \`/api/admin/overview\` while Admin gets \`200 OK\`.`,
+      codeSnippet: `// Example 1 & 2: e2e/setup/auth.setup.ts
 import { test as setup, expect } from "@playwright/test";
 
-setup("authenticate ADMIN and save storageState", async ({ request }) => {
+setup("authenticate ADMIN", async ({ request }) => {
   const res = await request.post("/api/auth/login", {
     data: { email: "admin@nextgenqe.dev", password: process.env.ADMIN_PASSWORD },
   });
   expect(res.ok()).toBeTruthy();
   await request.storageState({ path: "e2e/.auth/admin.json" });
-});`,
+});
+
+setup("authenticate LEARNER", async ({ request }) => {
+  const res = await request.post("/api/auth/login", {
+    data: { email: "learner@nextgenqe.dev", password: process.env.LEARNER_PASSWORD ?? "Learner123!" },
+  });
+  expect(res.ok()).toBeTruthy();
+  await request.storageState({ path: "e2e/.auth/learner.json" });
+});
+
+// Example 3: Force unauthenticated state in a specific spec
+// test.use({ storageState: { cookies: [], origins: [] } });`,
     },
     {
       slug: "pw-ch5-network-interception-and-api-testing",
       title: "5. Network Interception & API Testing (Intermediate to Advanced)",
       orderIndex: 5,
       isPublished: true,
-      contentMd: `### API Testing (\`APIRequestContext\`)
-- Use the built-in \`request\` fixture (\`request.get()\`, \`request.post()\`, \`request.patch()\`, \`request.delete()\`) for standalone API suites, Zod contract checks, or fast test data setup/teardown before UI tests.
+      contentMd: `### Complete Playwright API Automation & Network Control
+Playwright is a **full-stack API + UI automation tool** — no need for separate RestAssured or Axios wrappers!
 
-### Network Mocking, Modification & HAR Replay
-- **Mock responses:** \`await page.route("**/api/tracks", (r) => r.fulfill({ status: 500, json: { error: "DB down" } }))\` to test error states deterministically.
-- **Modify in-flight traffic:** \`route.continue({ headers: { ... } })\` or \`route.abort()\`.
-- **Network Waiting & HAR:** Synchronize on exact API calls with \`page.waitForResponse()\` and record/replay traffic using \`page.routeFromHAR()\`.`,
+### Practical Examples (5 API & Network Patterns)
+1. **Example 1 — REST CRUD Chaining (\`POST → GET → PATCH → DELETE → 404\`):** Create a resource via \`request.post()\`, assert it exists, update it, delete it, and confirm \`404\`.
+2. **Example 2 — Strict Runtime Contract Validation with Zod:** Parse \`await res.json()\` through \`z.object({...})\` to catch missing fields or wrong types immediately.
+3. **Example 3 — GraphQL Query & \`errors[]\` Trap:** Always assert \`body.errors\` is undefined because GraphQL returns HTTP \`200\` even when queries fail!
+4. **Example 4 — Mocking Error States with \`page.route()\`:** Fulfill \`**/api/search*\` with HTTP \`500\` to verify your UI shows a graceful fallback banner.
+5. **Example 5 — Waiting on Exact Responses & HAR Replay:** Synchronize on \`page.waitForResponse()\` and replay deterministic network fixtures via \`page.routeFromHAR()\`.`,
       codeSnippet: `import { test, expect } from "@playwright/test";
+import { z } from "zod";
 
-test("mocks 500 error via page.route and verifies API health", async ({ page, request }) => {
-  const health = await request.get("/api/health");
-  expect(health.status()).toBe(200);
+const HealthSchema = z.object({
+  status: z.literal("ok"),
+  database: z.string(),
+});
 
+test("validates REST + Zod contract, mocks 500 & waits for response", async ({
+  page,
+  request,
+}) => {
+  // Example 1 & 2: APIRequestContext + Zod Schema Contract
+  const healthRes = await request.get("/api/health");
+  expect(healthRes.status()).toBe(200);
+  const parsed = HealthSchema.parse(await healthRes.json());
+  expect(parsed.status).toBe("ok");
+
+  // Example 3: GraphQL errors[] check (GraphQL often returns HTTP 200 on errors!)
+  // const gqlBody = await gqlRes.json();
+  // expect(gqlBody.errors).toBeUndefined();
+
+  // Example 4: Simulate 500 outage with page.route()
   await page.route("**/api/search*", (route) =>
     route.fulfill({ status: 500, json: { error: "Simulated outage" } })
   );
-  await page.goto("/");
+
+  // Example 5: Synchronize on exact network response
+  const tracksPromise = page.waitForResponse((r) => r.url().includes("/api/tracks") && r.status() === 200);
+  await page.goto("/roadmap");
+  await tracksPromise.catch(() => {});
 });`,
     },
     {
@@ -161,50 +242,101 @@ test("mocks 500 error via page.route and verifies API health", async ({ page, re
       title: "6. Framework Architecture & Fixtures (Advanced)",
       orderIndex: 6,
       isPublished: true,
-      contentMd: `### Page Object Model (POM) & Custom Fixtures (\`test.extend\`)
-- Keep locators and domain actions inside reusable Page/Component classes; keep assertions inside test files.
-- Use **\`test.extend<MyFixtures>({ ... })\`** to dependency-inject Page Objects, pre-authenticated clients, or worker-scoped PostgreSQL pools cleanly.
+      contentMd: `### Enterprise Playwright Project Folder Structure
+\`\`\`text
+e2e/
+├── fixtures/          # Custom test.extend() fixtures (POMs, DB pool, API clients)
+├── pages/             # Page Object Model classes (BasePage, RoadmapPage, LoginPage)
+├── components/        # Reusable UI components (HeaderComponent, SearchModal)
+├── setup/             # auth.setup.ts (storageState generation)
+├── data/              # Typed JSON/CSV test data & factories
+└── tests/
+    ├── ui/            # End-to-end learner & admin journeys
+    ├── api/           # APIRequestContext + Zod + RBAC tests
+    ├── a11y/          # @axe-core/playwright WCAG 2.1 AA scans
+    └── hybrid/        # UI + API + PostgreSQL DB + Cleanup specs
+\`\`\`
 
-### Global Setup/Teardown & Data-Driven Testing
-- Prefer **project \`dependencies\`** (with \`teardown\`) over legacy \`globalSetup\` so setup appears in Trace Viewer and HTML reports.
-- Drive parameterized scenarios from JSON, CSV, or environment configs using \`for (const tc of cases) { test(...); }\`.`,
-      codeSnippet: `import { test as base } from "@playwright/test";
-import { RoadmapPage } from "./pages/RoadmapPage";
+### Practical Examples (5 Senior Framework Patterns)
+1. **Example 1 — Clean Page Object Model (\`RoadmapPage\`):** Encapsulate locators and actions; keep \`expect()\` assertions inside tests.
+2. **Example 2 — Test-Scoped Custom Fixture (\`test.extend\`):** Auto-instantiate Page Objects and inject them cleanly into every spec.
+3. **Example 3 — Worker-Scoped PostgreSQL \`pg.Pool\` Fixture:** Open one DB connection pool per worker, run parameterized \`$1\` SQL assertions, and close cleanly on teardown!
+4. **Example 4 — Hybrid UI + API + DB + Guaranteed Cleanup:** Create via API, verify in UI, assert exact row in PostgreSQL, and delete in \`finally\`.
+5. **Example 5 — Data-Driven Parameterization:** Generate typed test cases dynamically from a JSON array.`,
+      codeSnippet: `// e2e/fixtures/index.ts — Custom POM + Worker-Scoped PostgreSQL DB Fixture
+import { test as base, expect } from "@playwright/test";
+import { Pool } from "pg";
 
-type AppFixtures = { roadmapPage: RoadmapPage };
+export class RoadmapPage {
+  constructor(private readonly page: import("@playwright/test").Page) {}
+  async goto() { await this.page.goto("/roadmap"); }
+  async switchToAiEval() {
+    await this.page.getByRole("tab", { name: /AI Evaluation & Agentic Quality/i }).click();
+  }
+}
 
-export const test = base.extend<AppFixtures>({
+type TestFixtures = { roadmapPage: RoadmapPage };
+type WorkerFixtures = { dbPool: Pool };
+
+export const test = base.extend<TestFixtures, WorkerFixtures>({
+  // Example 2: Test-scoped POM fixture
   roadmapPage: async ({ page }, use) => {
-    const roadmap = new RoadmapPage(page);
-    await roadmap.goto();
-    await use(roadmap);
+    await use(new RoadmapPage(page));
   },
-});`,
+  // Example 3: Worker-scoped PostgreSQL pool fixture (reused across tests in worker)
+  dbPool: [
+    async ({}, use) => {
+      const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+      await use(pool);
+      await pool.end();
+    },
+    { scope: "worker" },
+  ],
+});
+
+// Example 4: Parameterized PostgreSQL DB Validation inside a Playwright test
+// const { rows } = await dbPool.query("SELECT slug, is_published FROM tracks WHERE slug = $1", ["qa-foundations"]);
+// expect(rows[0].is_published).toBe(true);
+export { expect };`,
     },
     {
       slug: "pw-ch7-debugging-visual-and-accessibility",
       title: "7. Debugging, Visual Testing & Accessibility (Advanced)",
       orderIndex: 7,
       isPublished: true,
-      contentMd: `### Debugging Tooling
-- **Trace Viewer:** Time-travel DOM snapshots, network waterfall, console logs, and action timeline (\`npx playwright show-trace trace.zip\`).
-- **UI Mode (\`--ui\`), Inspector (\`PWDEBUG=1\`), Codegen (\`npx playwright codegen\`), and VS Code extension.**
+      contentMd: `### Zero-Guesswork Debugging, Visual Baselines, A11y & Clock API
+- **Debugging:** Trace Viewer (time-travel DOM + network + console), UI Mode (\`--ui\`), Inspector (\`PWDEBUG=1\`), and Codegen.
+- **Accessibility:** Automated WCAG 2.1/2.2 AA scans in **both Light & Dark modes** using \`@axe-core/playwright\` + Playwright's \`toMatchAriaSnapshot()\`.
+- **Visual & Clock:** Mask dynamic timestamps in \`toHaveScreenshot()\` and freeze/fast-forward browser time with \`page.clock\`.
 
-### Visual Regression, Accessibility & Clock API
-- **Visual Testing:** \`await expect(page).toHaveScreenshot("home.png", { mask: [dynamicBadge] })\` — generate baselines in Docker for cross-OS font consistency.
-- **Accessibility:** Combine **\`@axe-core/playwright\`** WCAG 2.1/2.2 AA scans with Playwright's **\`toMatchAriaSnapshot()\`**.
-- **Clock API:** Freeze or fast-forward time via \`await page.clock.install()\` and \`page.clock.fastForward("05:00")\` without sleeping.`,
+### Practical Examples (5 Debugging, Visual & A11y Patterns)
+1. **Example 1 — Light & Dark Mode WCAG 2.1 AA Scan with JSON Evidence Attachment:** Attach \`axe-violations.json\` to the HTML report via \`testInfo.attach()\`.
+2. **Example 2 — Keyboard Skip-Link Verification:** Assert \`Tab\` focuses \`"Skip to main content"\` first.
+3. **Example 3 — Structural Accessibility with \`toMatchAriaSnapshot()\`:** Guard primary navigation structure against accidental ARIA regressions.
+4. **Example 4 — Visual Snapshot with Dynamic Element Masking:** Mask live dates/counters so screenshots never flake.
+5. **Example 5 — Freezing & Fast-Forwarding Time with \`page.clock\`:** Test a 5-minute session timeout banner in < 50ms!`,
       codeSnippet: `import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 
-test("passes WCAG 2.1 AA and mocks browser clock", async ({ page }) => {
-  await page.clock.install({ time: new Date("2026-01-01T10:00:00Z") });
+test("WCAG 2.1 AA Light/Dark + ARIA Snapshot + Clock API", async ({ page }, testInfo) => {
+  // Example 5: Deterministic browser clock
+  await page.clock.install({ time: new Date("2026-12-16T10:00:00Z") });
   await page.goto("/");
 
-  const scan = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-  expect(scan.violations).toEqual([]);
+  // Example 2: First-Tab keyboard skip link
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+
+  // Example 1: Automated WCAG 2.1 AA scan in Light & Dark modes
+  for (const theme of ["light", "dark"] as const) {
+    await page.evaluate((t) => document.documentElement.classList.toggle("dark", t === "dark"), theme);
+    const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    await testInfo.attach(\`axe-\${theme}.json\`, { body: JSON.stringify(scan.violations, null, 2), contentType: "application/json" });
+    expect.soft(scan.violations).toEqual([]);
+  }
+
+  // Example 3: ARIA Snapshot check
+  await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
 });`,
     },
     {
@@ -212,53 +344,27 @@ test("passes WCAG 2.1 AA and mocks browser clock", async ({ page }) => {
       title: "8. Scaling, CI/CD & Modern Ecosystem (Advanced)",
       orderIndex: 8,
       isPublished: true,
-      contentMd: `### Parallelism, Sharding & Reporters
-- Configure \`fullyParallel: true\`, tune \`workers\`, and split large suites across CI machines with **\`--shard=1/4\`** through \`4/4\`, then merge blob reports via \`npx playwright merge-reports --reporter=html ./all-blob-reports\`.
-- Reporters: HTML, JUnit, JSON, Blob, Allure, and custom reporters.
+      contentMd: `### Scaling to Hundreds of Tests in CI + Playwright MCP
+- **Parallelism & Sharding:** Split suites across CI runners with \`--shard=1/4..4/4\` and merge blob reports into a single HTML report.
+- **Docker:** Run inside official \`mcr.microsoft.com/playwright\` images with \`--ipc=host\`.
+- **Playwright MCP & CLI:** Expose live accessibility trees to AI agents for grounded authoring and healing.
 
-### CI/CD, Docker & AI / Agentic Workflows
-- Run headless suites in GitHub Actions / GitLab CI using official \`mcr.microsoft.com/playwright\` Docker images with \`--ipc=host\`.
-- **Playwright MCP (\`@playwright/mcp\`) & Playwright CLI:** Drive live browsers through structured accessibility snapshots for grounded AI test generation and self-healing workflows.`,
-      codeSnippet: `# Sharded Playwright CI execution & merged HTML report
-npx playwright test --shard=1/2 --reporter=blob
-npx playwright test --shard=2/2 --reporter=blob
-npx playwright merge-reports --reporter=html ./blob-report`,
-      quiz: {
-        title: "Web Automation (Playwright) Mastery Check",
-        questions: [
-          {
-            question: "How does Playwright isolate parallel tests in milliseconds without launching separate browser processes?",
-            options: [
-              "By running tests sequentially",
-              "By creating an isolated BrowserContext (separate cookies, storage & permissions) per test",
-              "By clearing the OS temp folder",
-              "By restarting Selenium Grid",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Each test gets a fresh `BrowserContext` inside a shared Browser process for millisecond isolation.",
-          },
-          {
-            question: "Which Playwright feature lets you simulate a 500 Internal Server Error from an API without touching the backend?",
-            options: ["page.clock.install()", "page.route() with route.fulfill({ status: 500 })", "test.slow()", "toMatchAriaSnapshot()"],
-            correctIndex: 1,
-            explanation:
-              "`page.route()` intercepts matching network requests so you can fulfill, modify, or abort responses.",
-          },
-          {
-            question: "How do you combine Playwright test reports produced across 4 parallel CI shards?",
-            options: [
-              "Run `--reporter=blob` on each shard and merge with `npx playwright merge-reports`",
-              "Concatenate HTML files with `cat`",
-              "Use `page.waitForTimeout(5000)`",
-              "Disable retries in CI",
-            ],
-            correctIndex: 0,
-            explanation:
-              "Blob reports preserve full test & trace metadata from each shard and merge cleanly into one HTML report.",
-          },
-        ],
-      },
+### Practical Examples (4 Scaling & Modern Ecosystem Patterns)
+1. **Example 1 — 4-Way Matrix Sharding + Blob Report Merging:** Cut a 20-minute regression suite down to 5 minutes in GitHub Actions.
+2. **Example 2 — Multi-Reporter Config (HTML + JUnit + Blob):** Feed JUnit XML to PR annotations while preserving interactive HTML/Trace artifacts.
+3. **Example 3 — Running Playwright Inside Docker Safely:** Pass \`--ipc=host\` and bind-mount \`playwright-report/\`.
+4. **Example 4 — Launching \`@playwright/mcp\` for AI Agents:** Ground Cursor/Claude/Copilot directly on live accessibility snapshots.`,
+      codeSnippet: `# Example 1: Sharded CI runs + unified merged HTML report
+npx playwright test --shard=1/4 --reporter=blob
+npx playwright test --shard=2/4 --reporter=blob
+npx playwright merge-reports --reporter=html ./all-blob-reports
+
+# Example 3: Deterministic Dockerized Playwright run
+docker run --rm --ipc=host -v "$PWD/playwright-report:/app/playwright-report" \\
+  mcr.microsoft.com/playwright:v1.58.2-noble npx playwright test
+
+# Example 4: Playwright MCP Server for AI coding agents
+npx @playwright/mcp@latest --headless --caps=testing`,
     },
   ],
 };

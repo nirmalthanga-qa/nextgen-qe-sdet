@@ -4,7 +4,7 @@ export const track02JsTs: SeedTrack = {
   slug: "javascript-typescript",
   title: "Programming Language: TypeScript & JavaScript",
   description:
-    "Complete TypeScript & JavaScript syllabus for SDETs across 6 structured chapters: JavaScript Fundamentals, Modern JS (ES6+), Asynchronous JavaScript, OOP & Framework Architecture Patterns, TypeScript Essentials for SDETs, and Node.js & Ecosystem Basics.",
+    "Core concentration track: Master JavaScript ES6+, Async/Await, the 4 Pillars of OOP for Automation (Encapsulation, Inheritance, Polymorphism, Abstraction), TypeScript Essentials for SDETs (Generics, Utility Types, POM contracts), and Node.js basics with 4–5 practical examples in every chapter.",
   orderIndex: 2,
   isPublished: true,
   lessons: [
@@ -13,41 +13,56 @@ export const track02JsTs: SeedTrack = {
       title: "1. JavaScript Fundamentals",
       orderIndex: 1,
       isPublished: true,
-      contentMd: `### Variables & Scoping
-- **\`const\` (default):** Block-scoped, cannot be reassigned (objects/arrays inside can still be mutated).
-- **\`let\`:** Block-scoped, can be reassigned (counters, retry flags).
-- **\`var\` (avoid):** Function-scoped and hoisted as \`undefined\`, causing subtle bugs in loops.
-- **Hoisting & Temporal Dead Zone (TDZ):** \`let\` and \`const\` are hoisted but cannot be accessed before their declaration line — accessing them throws a \`ReferenceError\`.
+      contentMd: `### Variables & Scoping (\`const\`, \`let\`, \`var\`, Hoisting & TDZ)
+- **\`const\` (default choice):** Block-scoped and cannot be reassigned. Note that properties inside a \`const\` object or array can still be mutated.
+- **\`let\`:** Block-scoped and reassignable (ideal for retry counters, pagination offsets, and loop variables).
+- **\`var\` (avoid in modern code):** Function-scoped and hoisted as \`undefined\`, which causes notorious loop-closure bugs.
+- **Temporal Dead Zone (TDZ):** \`let\` and \`const\` exist in their block from the start, but reading them before their declaration line throws a \`ReferenceError\`.
 
-### Data Types & Equality
+### Data Types, Equality & Control Flow
 - **Primitives (copied by value):** \`string\`, \`number\`, \`boolean\`, \`undefined\`, \`null\`, \`bigint\`, \`symbol\`.
-- **Reference types (copied by reference):** \`Object\`, \`Array\`, \`Function\`, \`Map\`, \`Set\`.
-- **Truthy vs. Falsy:** Only 7 values are falsy: \`false\`, \`0\`, \`-0\`, \`0n\`, \`""\`, \`null\`, \`undefined\`, \`NaN\`.
-- **\`==\` vs. \`===\`:** Always use strict equality (\`===\` / \`!==\`) in test assertions; loose equality (\`==\`) performs implicit type coercion (\`"5" == 5\` is \`true\`).
+- **References (copied by pointer):** \`Object\`, \`Array\`, \`Function\`, \`Map\`, \`Set\`.
+- **Truthy vs. Falsy:** Only \`false\`, \`0\`, \`-0\`, \`0n\`, \`""\`, \`null\`, \`undefined\`, \`NaN\` are falsy. Everything else — including \`[]\` and \`{}\` — is truthy!
+- **\`==\` vs. \`===\`:** Always use \`===\` / \`!==\` in assertions (\`"200" == 200\` is \`true\`, whereas \`"200" === 200\` is \`false\`).
+- **Loops:** Prefer \`for...of\` for arrays/iterables (works seamlessly with \`await\`), and \`for...in\` only for object keys.
 
-### Control Flow, Loops & Functions
-- **Conditionals:** \`if / else\` and \`switch\` for branching environment or role logic.
-- **Loops:** \`for\`, \`while\`, **\`for...of\`** (iterates values of arrays/iterables — works cleanly with \`await\`), and **\`for...in\`** (iterates enumerable object keys).
-- **Functions:** Function declarations (hoisted), function expressions, **arrow functions (\`=>\`)** with lexical \`this\`, and default parameters (\`timeout = 5000\`).
+### Practical Examples (5 Real QE Scenarios)
+1. **Example 1 — \`const\` vs. \`let\` in Retry Loops:** Use \`const maxRetries = 3\` and \`let attempt = 0\` so configuration never mutates accidentally.
+2. **Example 2 — Strict Equality Trap on API Status Codes:** Comparing \`res.status === 200\` catches bugs where an API returns \`"200"\` as a string.
+3. **Example 3 — \`for...of\` with Sequential UI Checks:** Iterating over \`const navLinks = ["Home", "Learn", "Curriculum"]\` with \`for (const label of navLinks)\` lets you \`await\` each Playwright check in order.
+4. **Example 4 — Regex Extraction for Dynamic IDs:** Extracting \`ORD-48291\` from a confirmation toast with \`/ORD-\\d{5}/\` so assertions work on every test run.
+5. **Example 5 — Custom Diagnostic Error with \`try / catch / finally\`:** Throwing a descriptive error containing the received text and URL when parsing fails, while closing resources in \`finally\`.`,
+      codeSnippet: `// Example 1: const config + let counter
+const MAX_RETRIES = 3;
+let attempts = 0;
 
-### Strings, Regex & Error Handling
-- **Template literals:** \`/api/users/\${userId}\` and string methods (\`split\`, \`trim\`, \`includes\`, \`replace\`).
-- **Regular Expressions:** Dynamic Playwright locators and URL/text assertions (\`expect(page).toHaveURL(/\\/tracks\\/[a-z-]+/)\`).
-- **Error Handling:** \`try / catch / finally\` blocks and \`throw new Error(...)\` for clear diagnostic messages when test helpers fail.`,
-      codeSnippet: `// Variables, strict equality, regex & custom error handling for QE
-const baseUrl = "https://nextgenqe.nirmal-thanga.com";
+// Example 2: Strict equality (===) prevents silent coercion bugs
+const statusFromApi: unknown = 200;
+const isOk = statusFromApi === 200; // true ("200" === 200 is false)
 
-function parseOrderId(bannerText: string): string {
+// Example 3: for...of over menu items (works cleanly with async/await)
+const expectedMenus = ["Home", "Learn", "Curriculum", "Revision Hub"];
+for (const menu of expectedMenus) {
+  if (!menu.trim()) throw new Error("Empty menu label found");
+}
+
+// Example 4: Regex extraction + Template Literal error message
+function extractOrderId(bannerText: string): string {
   const match = bannerText.trim().match(/ORD-\\d{5}/);
   if (!match) {
-    throw new Error(\`Expected order ID pattern ORD-#####, received: "\${bannerText}"\`);
+    throw new Error(\`Order ID missing in banner: "\${bannerText}"\`);
   }
   return match[0];
 }
 
-for (const status of ["PASS", "FAIL", "SKIP"]) {
-  if (status === "FAIL") {
-    console.error(\`Detected failure status on \${baseUrl}\`);
+// Example 5: try / catch / finally for guaranteed cleanup
+function safeParseConfig(raw: string): Record<string, string> {
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    throw new Error(\`Invalid test config JSON: \${String(err)}\`);
+  } finally {
+    attempts += 1;
   }
 }`,
     },
@@ -56,55 +71,65 @@ for (const status of ["PASS", "FAIL", "SKIP"]) {
       title: "2. Modern JavaScript (ES6+)",
       orderIndex: 2,
       isPublished: true,
-      contentMd: `### Array Methods (Essential for API Payloads & UI Tables)
-| Method | Purpose in Test Automation |
+      contentMd: `### Array Methods, Objects, Destructuring, Optional Chaining & JSON
+Modern ES6+ syntax is the daily language of Playwright and TypeScript automation:
+| Feature | Why SDETs Use It Daily |
 | :--- | :--- |
-| \`map()\` | Transform UI text list or API items into a normalized array |
-| \`filter()\` | Keep only active users, failed tests, or published lessons |
-| \`reduce()\` | Compute totals, group records by status, or count occurrences |
-| \`find()\` | Locate the first matching item in an API response array |
-| \`some()\` / \`every()\` | Assert at least one or every record satisfies a rule |
-| \`forEach()\` / \`includes()\` | Iterate synchronously or check membership |
+| \`map / filter / reduce / find / some / every\` | Transform UI table text, filter published tracks, sum totals, and validate API arrays |
+| \`Object.keys / values / entries\`, \`Map\`, \`Set\` | Deduplicate slugs (\`new Set\`), count failure categories (\`Map\`), iterate headers |
+| Destructuring & Spread (\`...\`) | Playwright fixtures \`async ({ page, request })\` & cloning test data without mutation |
+| Optional Chaining (\`?.\`) & Nullish Coalescing (\`??\`) | Safely read nested API JSON (\`res?.meta?.total ?? 0\`) without crashing on \`undefined\` |
+| ESM (\`import/export\`) vs. CJS (\`require\`) & \`JSON\` | Clean modular Page Objects + serializing \`storageState\` and API payloads |
 
-### Objects, Data Structures, Destructuring & Spread
-- **Object helpers:** \`Object.keys()\`, \`Object.values()\`, \`Object.entries()\`.
-- **\`Map\` & \`Set\`:** Use \`new Set(items)\` for instant deduplication (e.g., verifying unique slugs) and \`Map\` for frequency lookups.
-- **Destructuring:** Heavily used in Playwright fixtures: \`test("login", async ({ page, request }) => { ... })\`.
-- **Spread (\`...\`) & Rest:** Clone and override test fixtures without mutating shared templates (\`{ ...baseUser, role: "ADMIN" }\`).
-
-### Optional Chaining, Nullish Coalescing, Modules & JSON
-- **\`?.\` & \`??\`:** Safely read nested API fields (\`res?.user?.role ?? "GUEST"\`) without \`TypeError\` and without treating \`0\` or \`""\` as missing.
-- **Modules:** ES Modules (\`import / export\`) vs. CommonJS (\`require / module.exports\`).
-- **JSON Handling:** \`JSON.stringify()\` and \`JSON.parse()\` for test data, API payloads, and Playwright \`storageState\` files.`,
-      codeSnippet: `// Modern ES6+ data validation in API & UI tests
-interface TrackRow {
+### Practical Examples (5 Real QE Scenarios)
+1. **Example 1 — Validating UI Table Columns with \`map\` & \`filter\`:** Extract all published track titles and assert none are blank.
+2. **Example 2 — Detecting Duplicate Slugs with \`Set\`:** Assert \`new Set(slugs).size === slugs.length\` to catch duplicate database records.
+3. **Example 3 — Fixture Override with Spread (\`...\`) (Zero Mutation):** Clone \`baseUser\` with \`{ ...baseUser, role: "ADMIN" }\` so parallel tests never corrupt shared fixtures.
+4. **Example 4 — Safe Nested API Parsing with \`?.\` and \`??\`:** Read \`response?.data?.pagination?.nextCursor ?? null\` without \`Cannot read properties of undefined\`.
+5. **Example 5 — Counting Defect Severities with \`reduce\`:** Aggregate a JSON bug report into \`{ P0: 2, P1: 5 }\` for CI quality-gate checks.`,
+      codeSnippet: `interface TrackSummary {
   slug: string;
+  title: string;
   isPublished: boolean;
-  lessons: number;
+  severity?: "P0" | "P1" | "P2";
 }
 
-const rows: TrackRow[] = [
-  { slug: "qa-foundations", isPublished: true, lessons: 16 },
-  { slug: "playwright-e2e-automation", isPublished: true, lessons: 8 },
+const tracks: TrackSummary[] = [
+  { slug: "qa-foundations", title: "QA Concepts", isPublished: true, severity: "P0" },
+  { slug: "playwright-e2e-automation", title: "Playwright", isPublished: true, severity: "P1" },
 ];
 
-const publishedSlugs = rows.filter((r) => r.isPublished).map((r) => r.slug);
-const uniqueSlugs = new Set(publishedSlugs);
-const totalLessons = rows.reduce((sum, r) => sum + r.lessons, 0);
+// Example 1: filter + map for API & UI table validation
+const activeTitles = tracks.filter((t) => t.isPublished).map((t) => t.title.trim());
 
-const payload = JSON.stringify({ slugs: [...uniqueSlugs], totalLessons });
-const parsed = JSON.parse(payload);
-const firstSlug = parsed?.slugs?.[0] ?? "none";`,
+// Example 2: Set deduplication check
+const slugs = tracks.map((t) => t.slug);
+const hasDuplicates = new Set(slugs).size !== slugs.length; // false
+
+// Example 3: Spread operator to override fixture safely
+const baseUser = { email: "learner@nextgenqe.dev", role: "LEARNER", active: true };
+const adminUser = { ...baseUser, email: "admin@nextgenqe.dev", role: "ADMIN" };
+
+// Example 4: Optional chaining (?.) + Nullish coalescing (??)
+const apiPayload: { meta?: { total?: number } } = {};
+const totalCount = apiPayload?.meta?.total ?? 0; // 0 (safe!)
+
+// Example 5: reduce() to group counts by severity
+const severityCounts = tracks.reduce<Record<string, number>>((acc, item) => {
+  const key = item.severity ?? "NONE";
+  acc[key] = (acc[key] ?? 0) + 1;
+  return acc;
+}, {});`,
     },
     {
       slug: "ts-ch3-asynchronous-javascript",
       title: "3. Asynchronous JavaScript (Critical for Automation)",
       orderIndex: 3,
       isPublished: true,
-      contentMd: `### Event Loop & Call Stack
-JavaScript runs on a **single thread** using a Call Stack, Web/Node APIs, and two queues:
-1. **Microtask Queue (higher priority):** \`Promise.then/catch/finally\`, \`async/await\` continuations.
-2. **Macrotask Queue:** \`setTimeout\`, \`setInterval\`, I/O callbacks.
+      contentMd: `### Event Loop, Call Stack, Microtasks vs. Macrotasks
+JavaScript executes synchronously on a single **Call Stack**, while async browser/Node operations resolve via two queues:
+1. **Microtask Queue (runs first):** \`Promise.then/catch/finally\`, \`async/await\` resumptions.
+2. **Macrotask Queue (runs next):** \`setTimeout\`, \`setInterval\`, network/file I/O callbacks.
 
 \`\`\`mermaid
 flowchart LR
@@ -113,72 +138,127 @@ flowchart LR
   Macro --> Stack
 \`\`\`
 
-### Callbacks, Promises & \`async / await\`
-- **Promises:** Represent a future value (\`pending\` → \`fulfilled\` or \`rejected\`) handled via \`.then()\`, \`.catch()\`, \`.finally()\`.
-- **\`async / await\`:** Makes sequential Playwright steps clean and readable. **Critical QE trap:** omitting \`await\` on \`page.click()\` or \`expect(locator).toBeVisible()\` creates an unhandled floating Promise and causes flaky race conditions!
+### Practical Examples (5 Real QE Scenarios)
+1. **Example 1 — Why Omitting \`await\` Breaks Playwright Tests:** Calling \`page.click()\` without \`await\` lets the test finish before the click even fires!
+2. **Example 2 — Concurrent API Health Checks with \`Promise.all()\`:** Fire 3 independent \`GET\` requests in parallel and fail fast if any endpoint errors.
+3. **Example 3 — Bulk Link Audit with \`Promise.allSettled()\`:** Check 10 endpoints and report every failing URL instead of stopping on the first error.
+4. **Example 4 — Custom Timeout Guard with \`Promise.race()\`:** Race an async operation against a timeout Promise to enforce strict SLA bounds.
+5. **Example 5 — Race-Free Trigger + Wait Pattern:** Pair \`Promise.all([waitForEvent, triggerClick])\` so you never miss a download or popup event.`,
+      codeSnippet: `// Example 1: Always await async actions and web-first assertions
+async function submitForm(clickFn: () => Promise<void>, verifyFn: () => Promise<void>) {
+  await clickFn();
+  await verifyFn();
+}
 
-### Promise Combinators
-- **\`Promise.all([...])\`:** Run independent API requests concurrently — fails fast if any rejects.
-- **\`Promise.allSettled([...])\`:** Run all requests and inspect every \`fulfilled\` / \`rejected\` outcome (great for bulk health checks).
-- **\`Promise.race([...])\`:** Resolve/reject as soon as the first Promise settles (useful for custom timeout races).`,
-      codeSnippet: `// Concurrent API setup with Promise.all & race-free Playwright downloads
-async function seedAndVerify(baseUrl: string) {
-  const [healthRes, tracksRes] = await Promise.all([
-    fetch(\`\${baseUrl}/api/health\`),
-    fetch(\`\${baseUrl}/api/tracks\`),
+// Example 2: Promise.all() for fast parallel pre-flight API setup
+async function fetchDashboardData(baseUrl: string) {
+  const [health, tracks] = await Promise.all([
+    fetch(\`\${baseUrl}/api/health\`).then((r) => r.json()),
+    fetch(\`\${baseUrl}/api/tracks\`).then((r) => r.json()),
   ]);
+  return { health, tracks };
+}
 
-  if (!healthRes.ok || !tracksRes.ok) {
-    throw new Error("Pre-flight API checks failed");
-  }
+// Example 3: Promise.allSettled() to collect ALL failures in one pass
+async function auditEndpoints(urls: string[]) {
+  const outcomes = await Promise.allSettled(urls.map((u) => fetch(u)));
+  return outcomes.filter((o) => o.status === "rejected");
+}
 
-  const results = await Promise.allSettled([
-    healthRes.json(),
-    tracksRes.json(),
-  ]);
-  return results;
-}`,
+// Example 4: Promise.race() SLA timeout wrapper
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  const timeout = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error(\`Timed out after \${ms}ms\`)), ms)
+  );
+  return Promise.race([promise, timeout]);
+}
+
+// Example 5: Microtask vs Macrotask execution order
+// Output order: "1-sync" -> "3-microtask" -> "2-macrotask"
+console.log("1-sync");
+setTimeout(() => console.log("2-macrotask"), 0);
+Promise.resolve().then(() => console.log("3-microtask"));`,
     },
     {
       slug: "ts-ch4-oop-and-framework-patterns",
       title: "4. OOP & Framework Architecture Patterns",
       orderIndex: 4,
       isPublished: true,
-      contentMd: `### Classes & Inheritance (Foundation of Page Object Model)
-- **\`class\`, \`constructor\`, \`extends\`, \`super\`, getters/setters:** Build a \`BasePage\` with shared navigation, header, and toast helpers, then extend it in \`LoginPage\` and \`RoadmapPage\`.
-- Keep **assertions in tests** and **locators + user actions in Page Objects**.
+      contentMd: `### The 4 Pillars of OOP — Explained Simply for Test Automation!
+Students often memorize OOP definitions without seeing **why automation frameworks actually need them**. Here are all **4 Pillars** mapped directly to real Playwright TypeScript frameworks:
 
-### Closures & Higher-Order Functions
-- A **closure** remembers variables from its outer lexical scope even after the outer function returns.
-- SDETs use closures and higher-order functions to build **custom retry wrappers**, **timed step loggers**, and **reusable test hooks**.
+\`\`\`mermaid
+flowchart TD
+  OOP["4 Pillars of OOP in Test Automation"]
+  OOP --> E["1. Encapsulation<br/>Hide private locators inside Page Objects"]
+  OOP --> I["2. Inheritance<br/>LoginPage extends BasePage (reuse nav/header)"]
+  OOP --> P["3. Polymorphism<br/>Same .authenticate() method for UI vs API vs OAuth"]
+  OOP --> A["4. Abstraction<br/>abstract class BasePage / interface ApiClient"]
+\`\`\`
 
-### \`this\` Context Pitfalls
-- Passing an unbound class method as a callback (\`items.map(pageObj.parseRow)\`) loses \`this\`.
-- Prevent context loss using **arrow function class properties** or explicit \`.bind(this)\`.`,
-      codeSnippet: `// BasePage + Page Object inheritance & higher-order retry wrapper
-export class BasePage {
-  constructor(protected readonly baseUrl: string) {}
+| OOP Pillar | Simple Meaning | Real Automation Example |
+| :--- | :--- | :--- |
+| **1. Encapsulation** | Bundle data (locators) + methods (actions) together and hide internal selectors using \`private readonly\`. | Tests call \`loginPage.signIn(email, pass)\` — if the button selector changes, you update 1 line inside \`LoginPage\`, NOT 50 test files! |
+| **2. Inheritance** | A child class reuses shared properties and methods from a parent class via \`extends\` and \`super()\`. | \`RoadmapPage extends BasePage\` inherits \`goto()\`, \`toggleTheme()\`, and \`headerSearch()\` automatically. |
+| **3. Polymorphism** | Different classes implement the **same method name** with specialized behavior. | \`UiAuthStrategy.login()\` fills the form, while \`ApiAuthStrategy.login()\` calls \`POST /api/auth/login\` — tests call \`auth.login()\` identically! |
+| **4. Abstraction** | Expose *what* an object does while hiding *how* it works using \`abstract class\` or \`interface\`. | \`abstract class BasePage\` forces every child page to implement \`abstract readonly path: string\`. |
 
-  get origin(): string {
-    return new URL(this.baseUrl).origin;
+### Closures, Higher-Order Functions & \`this\` Context
+- **Closures & Higher-Order Functions:** Build reusable retry helpers, timed step wrappers, and data factories that remember outer configuration.
+- **\`this\` Context:** Always use arrow functions or \`.bind(this)\` when passing class methods as callbacks so \`this.page\` never becomes \`undefined\`.
+
+### Practical Examples (5 Real OOP + Automation Examples)
+1. **Example 1 — Abstraction (\`abstract class BasePage\`):** Enforce a \`path\` contract and provide shared \`open()\` behavior.
+2. **Example 2 — Encapsulation + Inheritance (\`LoginPage extends BasePage\`):** Keep \`private readonly emailInput\` hidden and expose clean \`signIn()\`.
+3. **Example 3 — Polymorphism (\`AuthStrategy\` interface):** Swap between \`ApiLoginStrategy\` (fast CI setup) and \`UiLoginStrategy\` (UI login test) seamlessly.
+4. **Example 4 — Composition over Deep Inheritance:** Inject a reusable \`HeaderComponent\` inside \`BasePage\` instead of building a fragile 5-level inheritance tree.
+5. **Example 5 — Higher-Order Closure (\`withRetry\`):** Wrap any flaky external API call with exponential backoff.`,
+      codeSnippet: `// Example 1 (Abstraction) + Example 4 (Composition)
+export class HeaderComponent {
+  constructor(private readonly origin: string) {}
+  searchUrl(q: string) { return \`\${this.origin}/api/search?q=\${encodeURIComponent(q)}\`; }
+}
+
+export abstract class BasePage {
+  abstract readonly path: string; // Every child page MUST define its route
+  readonly header: HeaderComponent;
+
+  constructor(protected readonly baseUrl: string) {
+    this.header = new HeaderComponent(baseUrl);
+  }
+
+  get fullUrl(): string {
+    return \`\${this.baseUrl}\${this.path}\`;
   }
 }
 
+// Example 2 (Encapsulation + Inheritance)
 export class LoginPage extends BasePage {
-  constructor(baseUrl: string) {
-    super(baseUrl);
+  readonly path = "/login";
+  private readonly emailSelector = 'input[name="email"]'; // Encapsulated!
+
+  async signIn(email: string): Promise<string> {
+    return \`Submitting \${email} via \${this.emailSelector} on \${this.fullUrl}\`;
   }
 }
 
+// Example 3 (Polymorphism: Same interface, different implementations)
+export interface AuthStrategy {
+  authenticate(email: string): Promise<string>;
+}
+export class ApiAuthStrategy implements AuthStrategy {
+  async authenticate(email: string) { return \`JWT token for \${email} via /api/auth/login\`; }
+}
+export class UiAuthStrategy implements AuthStrategy {
+  async authenticate(email: string) { return \`Browser cookie for \${email} via /login form\`; }
+}
+
+// Example 5 (Closure / Higher-Order Retry Utility)
 export function withRetry<T>(fn: () => Promise<T>, maxAttempts = 3): () => Promise<T> {
   return async () => {
     let lastError: unknown;
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      try {
-        return await fn();
-      } catch (err) {
-        lastError = err;
-      }
+    for (let i = 1; i <= maxAttempts; i++) {
+      try { return await fn(); } catch (err) { lastError = err; }
     }
     throw lastError;
   };
@@ -189,39 +269,67 @@ export function withRetry<T>(fn: () => Promise<T>, maxAttempts = 3): () => Promi
       title: "5. TypeScript Essentials for SDETs",
       orderIndex: 5,
       isPublished: true,
-      contentMd: `### Basic & Special Types
-- Core types: \`string\`, \`number\`, \`boolean\`, \`string[]\`, tuples (\`[number, string]\`).
-- Special types: avoid \`any\` (turns off type checking); prefer **\`unknown\`** (forces narrowing before use), \`void\` (no return value), and \`never\` (exhaustive switch checks / functions that always throw).
+      contentMd: `### Why TypeScript Is Mandatory for Modern SDETs
+TypeScript catches typos in API payload keys, invalid user roles, and missing \`await\` calls **at compile time** before CI ever launches a browser.
 
-### Interfaces, Type Aliases, Unions, Enums & \`as const\`
-- **\`interface\` vs. \`type\`:** Use \`interface\` for extensible object shapes (API payloads, Page Objects) and \`type\` for unions, intersections, and tuples.
-- **Union & Literal Types:** Restrict inputs to valid domain values: \`type Role = "ADMIN" | "LEARNER" | "GUEST";\`.
-- **\`as const\` & Enums:** \`const ENVS = { dev: "http://localhost:3000", prod: "https://nextgenqe.nirmal-thanga.com" } as const;\`.
+### Core Concepts Covered
+- **Basic & Special Types:** \`string\`, \`number\`, \`boolean\`, arrays, tuples, \`unknown\` (safe alternative to \`any\`), \`void\`, and \`never\`.
+- **Interfaces vs. Type Aliases:** Use \`interface\` for object/POM contracts and \`type\` for unions, tuples, and mapped types.
+- **Union & Literal Types + \`as const\`:** Restrict values (\`role: "ADMIN" | "LEARNER"\`, \`env: "dev" | "staging" | "prod"\`).
+- **Access Modifiers:** \`public\`, \`private\`, \`protected\`, \`readonly\`.
+- **Generics (\`<T>\`) & Utility Types:** \`Partial<T>\`, \`Pick<T, K>\`, \`Omit<T, K>\`, \`Required<T>\`, \`Record<K, V>\`.
+- **Narrowing & \`tsconfig.json\`:** \`typeof\`, \`instanceof\`, custom type guards, \`"strict": true\`, and path aliases (\`@/*\`).
 
-### Access Modifiers, Generics, Utility Types & Narrowing
-- **Access Modifiers:** \`public\`, \`private\`, \`protected\`, \`readonly\` (e.g., \`private readonly page: Page\`).
-- **Generics (\`<T>\`):** Reusable type-safe API helpers: \`async function apiGet<T>(url: string): Promise<T>\`.
-- **Utility Types:** \`Partial<T>\`, \`Pick<T, K>\`, \`Omit<T, K>\`, \`Required<T>\`, and \`Record<K, V>\` for mutating test fixtures without duplicating interfaces.
-- **Type Assertions & Narrowing:** \`typeof\`, \`instanceof\`, custom type guards (\`val is User\`), and careful use of \`as\`.
-- **\`tsconfig.json\` Basics:** Enable \`"strict": true\`, configure \`target\`, \`moduleResolution\`, and \`paths\` aliases (\`"@/*": ["./src/*"]\`).`,
-      codeSnippet: `// Generics, Utility Types, Literal Unions & Type Guards for SDETs
-export type UserRole = "ADMIN" | "LEARNER";
+### Practical Examples (5 Real SDET TypeScript Patterns)
+1. **Example 1 — Strict Literal Unions & \`as const\` Environment Map:** Prevent typos like \`"stging"\` at compile time.
+2. **Example 2 — Generic Type-Safe API Client (\`apiGet<T>\`):** Reuse one HTTP helper for \`Track[]\`, \`User\`, and \`HealthResponse\` with full autocomplete.
+3. **Example 3 — Test Data Factory with \`Omit<T>\` & \`Partial<T>\`:** Generate valid user payloads with one-line overrides without duplicating interfaces.
+4. **Example 4 — Custom Type Guard for \`unknown\` API Errors:** Narrow \`unknown\` cleanly instead of unsafe \`as any\`.
+5. **Example 5 — Exhaustive \`never\` Check in \`switch\`:** Force TypeScript to error if a new status enum is added without updating test handling.`,
+      codeSnippet: `// Example 1: Literal unions + as const environment config
+export const ENVIRONMENTS = {
+  dev: "http://localhost:3000",
+  staging: "https://staging.nextgenqe.dev",
+  prod: "https://nextgenqe.nirmal-thanga.com",
+} as const;
+export type EnvName = keyof typeof ENVIRONMENTS;
+export type Role = "ADMIN" | "LEARNER";
 
-export interface UserPayload {
-  id: string;
-  email: string;
-  role: UserRole;
-  active: boolean;
-}
-
-// Mutate fixtures safely without duplicating interfaces
-export type CreateUserInput = Omit<UserPayload, "id">;
-export type UpdateUserPatch = Partial<Pick<UserPayload, "email" | "active">>;
-
+// Example 2: Generic type-safe API client
 export async function apiGet<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(\`HTTP \${res.status} on \${url}\`);
   return (await res.json()) as T;
+}
+
+// Example 3: Utility Types (Omit + Partial) for Test Data Factories
+export interface UserRecord {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+}
+export function buildUserInput(overrides: Partial<Omit<UserRecord, "id">> = {}) {
+  return { email: "qa@nextgenqe.dev", name: "Nirmal QE", role: "LEARNER" as Role, ...overrides };
+}
+
+// Example 4: Type Guard for unknown error payloads
+interface ApiError { error: string; status: number }
+function isApiError(val: unknown): val is ApiError {
+  return typeof val === "object" && val !== null && "error" in val && "status" in val;
+}
+
+// Example 5: Exhaustive never check
+function statusBadge(status: "PASS" | "FAIL" | "SKIP"): string {
+  switch (status) {
+    case "PASS": return "green";
+    case "FAIL": return "red";
+    case "SKIP": return "gray";
+    default: {
+      const _exhaustive: never = status;
+      return _exhaustive;
+    }
+  }
 }`,
     },
     {
@@ -229,72 +337,44 @@ export async function apiGet<T>(url: string): Promise<T> {
       title: "6. Node.js & Ecosystem Basics",
       orderIndex: 6,
       isPublished: true,
-      contentMd: `### Package Management (\`package.json\`)
-- **\`npm\` / \`yarn\` / \`pnpm\`:** Always commit the lockfile (\`package-lock.json\`, \`pnpm-lock.yaml\`) and install via \`npm ci\` in CI for deterministic builds.
-- **\`dependencies\` vs. \`devDependencies\`:** Runtime app libraries go in \`dependencies\`; test runners (\`@playwright/test\`, \`typescript\`, \`eslint\`) go in \`devDependencies\`.
-- **Scripts:** Standardize team commands (\`npm run typecheck\`, \`npm run test:e2e\`, \`npm run db:seed\`).
+      contentMd: `### Package Management, File System & Environment Variables
+- **\`package.json\`:** Separate runtime \`dependencies\` from test-only \`devDependencies\`; commit lockfiles and use \`npm ci\` in CI.
+- **\`node:fs/promises\` & \`node:path\`:** Build OS-independent paths with \`path.resolve()\` so specs pass on macOS, Windows, and Linux Docker containers.
+- **\`process.env\` & \`dotenv\`:** Never hardcode credentials — load local \`.env\` (gitignored!) and inject secrets from GitHub Actions in CI.
 
-### File System & Paths (\`node:fs\`, \`node:path\`)
-- Use \`path.resolve(__dirname, "../fixtures/users.json")\` instead of hardcoded \`/\` or \`\\\` strings so tests run identically on macOS, Linux CI, and Windows.
-- Read/write CSV/JSON test data, Playwright \`storageState\` auth files, and downloaded artifacts safely with \`fs/promises\`.
-
-### Environment Variables (\`process.env\` & \`dotenv\`)
-- Never hardcode passwords, JWT secrets, or staging URLs in specs.
-- Load local defaults from \`.env\` (gitignored!) with \`dotenv/config\` and inject secrets in CI via GitHub Actions Secrets.`,
-      codeSnippet: `// Cross-platform file reading & environment config in Node.js
-import "dotenv/config";
-import { readFile } from "node:fs/promises";
+### Practical Examples (5 Real Node.js QE Helpers)
+1. **Example 1 — Cross-Platform JSON Fixture Loader:** Read \`e2e/fixtures/users.json\` cleanly via \`path.resolve\`.
+2. **Example 2 — CSV Test Data Parser:** Parse rows from a CSV file for data-driven Playwright tests.
+3. **Example 3 — Validating Required Env Vars at Startup:** Fail fast with a clear message if \`DATABASE_URL\` or \`ADMIN_PASSWORD\` is missing.
+4. **Example 4 — Saving & Cleaning Up Downloaded Artifacts:** Verify a downloaded report file exists and delete temp files in teardown.
+5. **Example 5 — Standardized \`package.json\` Quality Scripts:** Combine \`typecheck\`, \`lint\`, \`db:seed\`, and \`test:e2e\` into repeatable commands.`,
+      codeSnippet: `import "dotenv/config";
+import { readFile, unlink } from "node:fs/promises";
 import path from "node:path";
 
+// Example 1: Cross-platform JSON fixture loader
 export async function loadJsonFixture<T>(fileName: string): Promise<T> {
   const fullPath = path.resolve(process.cwd(), "e2e/fixtures", fileName);
-  const raw = await readFile(fullPath, "utf8");
-  return JSON.parse(raw) as T;
+  return JSON.parse(await readFile(fullPath, "utf8")) as T;
 }
 
-export const testConfig = {
-  baseUrl: process.env.BASE_URL ?? "http://localhost:3000",
-  adminEmail: process.env.ADMIN_EMAIL ?? "admin@nextgenqe.dev",
-};`,
-      quiz: {
-        title: "TypeScript & JavaScript for SDETs Mastery Check",
-        questions: [
-          {
-            question:
-              "What happens if you omit `await` before `expect(page.getByText('Saved')).toBeVisible()` in Playwright?",
-            options: [
-              "TypeScript automatically pauses execution until the assertion finishes",
-              "The assertion returns a floating Promise that may pass falsely or fail after the test exits",
-              "Playwright converts it into a synchronous Selenium wait",
-              "Node.js throws a SyntaxError before running the file",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Omitting `await` leaves the async assertion unawaited, causing race conditions and false passes.",
-          },
-          {
-            question:
-              "Which TypeScript utility type creates a fixture override type where all fields of `UserPayload` become optional?",
-            options: ["Required<UserPayload>", "Partial<UserPayload>", "Readonly<UserPayload>", "Record<string, never>"],
-            correctIndex: 1,
-            explanation:
-              "`Partial<T>` marks every property optional, ideal for building reusable test data factory overrides.",
-          },
-          {
-            question:
-              "Why should SDETs use `path.resolve(...)` instead of string concatenation with `\\` or `/` when loading fixtures?",
-            options: [
-              "It encrypts JSON files automatically",
-              "It builds OS-independent file paths that work identically across macOS, Windows, and Linux CI",
-              "It replaces `JSON.parse()`",
-              "It speeds up Playwright browser launches",
-            ],
-            correctIndex: 1,
-            explanation:
-              "`node:path` normalizes path separators across operating systems so test suites stay portable.",
-          },
-        ],
-      },
+// Example 2: Lightweight CSV loader for Data-Driven Tests
+export async function loadCsvRows(fileName: string): Promise<string[][]> {
+  const raw = await readFile(path.resolve(process.cwd(), "e2e/fixtures", fileName), "utf8");
+  return raw.trim().split(/\\r?\\n/).slice(1).map((line) => line.split(","));
+}
+
+// Example 3: Fail-fast environment variable helper
+export function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(\`Missing required environment variable: \${name}\`);
+  return value;
+}
+
+// Example 4: Safe temp file cleanup helper
+export async function cleanupTempFile(filePath: string): Promise<void> {
+  try { await unlink(filePath); } catch { /* ignore if already removed */ }
+}`,
     },
   ],
 };

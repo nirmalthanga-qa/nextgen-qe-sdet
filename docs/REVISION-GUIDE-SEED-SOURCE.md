@@ -350,3 +350,78 @@
 | **Guardrails & Human-in-the-Loop (HITL)** | Safety rules and human approval gates preventing AI agents from merging bad tests or mutating production data. | AI Healer opens a Draft PR with updated locators, but a Senior SDET reviews and approves before merge. |
 | **AI Evals (Evaluating AI Agents)** | Systematic testing of LLM/agent accuracy, latency, cost, and hallucination rate using golden datasets. | Run 30 golden Jira stories through your test-generator agent and score % of generated specs that compile and pass. |
 | **AI-Driven QE** | Embedding AI agents, RAG, and workflow automation across the full STLC — design, authoring, healing, and triage. | Auto-generating edge cases from PRDs, self-healing PR specs, and clustering nightly CI failures with n8n + LLM. |
+
+
+---
+
+## 17. Mobile Automation & Mobilewright Concepts
+
+| Concept | Simple Definition | Example |
+| :--- | :--- | :--- |
+| **Driverless Architecture (`mobilecli`)** | Mobilewright talks directly to iOS/Android devices via a bundled `mobilecli` binary without Appium servers or capabilities JSON. | Run `npx mobilewright test` without starting an external Appium WebDriver server. |
+| **`screen` & `device` Fixtures** | Core `@mobilewright/test` fixtures: `screen` interacts with native UI elements; `device` controls OS/hardware lifecycle. | `await device.launchApp("com.app")` then `await screen.getByRole("button", { name: "Login" }).tap()`. |
+| **Accessibility-First Mobile Locators** | Semantic locators querying the native iOS/Android accessibility tree instead of brittle XPaths or pixel coordinates. | `screen.getByLabel("Email")`, `screen.getByRole("button")`, `screen.getByTestId("pay-btn")`. |
+| **Hybrid WebView Switching** | Stepping from native mobile screens into embedded WKWebView / Android WebView using Playwright's standard web API. | `const webPage = await screen.getByWebView().page(); await webPage.getByRole("button").click();`. |
+| **Deep Links & Device APIs** | Navigating straight to an internal mobile screen or mocking GPS/locale/orientation via `device`. | `await device.setGeolocation({ latitude: 13.08, longitude: 80.27 }); await device.goto("myapp://checkout");`. |
+| **Mobilewright Inspector & Codegen** | Live browser-based native view tree inspector (`mobilewright inspect`) and interactive TS test recorder (`mobilewright codegen`). | Record taps, Home/Back presses, and assertions straight into a runnable `.spec.ts` file. |
+| **Dockerized Android vs. macOS iOS CI** | Android Emulators run in KVM-accelerated Linux Docker containers; iOS Simulators require `macos-15` CI runners. | Run `android-docker` on `ubuntu-latest` + `ios-simulator` on `macos-15` in parallel, then `merge-reports`. |
+| **Mobilewright MCP** | Model Context Protocol server exposing structured native accessibility trees to AI coding agents with minimal tokens. | Connect Cursor or Claude Code to a live simulator via Mobile MCP to emit commit-ready Mobilewright specs. |
+
+---
+
+## 18. Git Commands for Quality Engineers
+
+| Concept | Simple Definition | Example |
+| :--- | :--- | :--- |
+| **Three Git States** | Working Directory (local edits) → Staging Area / Index (`git add`) → Local Repository (`git commit`). | Use `git add -p` to stage only clean test assertions while leaving debug logs unstaged. |
+| **`git fetch` vs. `git pull`** | `fetch` downloads remote history safely without changing your files; `pull` fetches and immediately merges/rebases. | Run `git fetch --prune` and inspect `git diff main..origin/main` before merging. |
+| **`git switch -c` & Atomic PRs** | Modern command to create and switch to a new branch; keep framework refactors separate from new test specs. | `git switch -c test/checkout-a11y` then `git push -u origin test/checkout-a11y`. |
+| **`git bisect run`** | Automated binary search across commit history using a test command to find the exact commit that broke a test. | `git bisect start HEAD v1.0.0 && git bisect run npx playwright test login.spec.ts`. |
+| **`git stash` & `git restore`** | Temporarily shelve uncommitted work (`stash -u`) or discard local edits (`restore`) without losing progress. | `git stash push -u -m "wip: api test"` before switching to `main` to reproduce a hotfix. |
+| **`git reset` vs. `git revert`** | `reset` rewrites local unpushed commits; `revert` creates a safe inverse commit for shared/pushed branches. | Always use `git revert <sha>` on `main`; never force-push over team history. |
+| **Interactive Rebase & `--force-with-lease`** | Clean up noisy local commits (`git rebase -i main`) and push safely without overwriting teammates' commits. | Squash 4 "fix CI typo" commits into 1 clean commit, then `git push --force-with-lease`. |
+| **`git reflog` & `git worktree`** | `reflog` recovers accidentally deleted commits/branches; `worktree` checks out two branches into separate folders simultaneously. | Run a 30-minute regression on `main` worktree while writing new specs on your feature branch. |
+| **`.gitignore` & Secret Hygiene** | Never commit `playwright-report/`, `test-results/`, `e2e/.auth/`, `node_modules/`, `.venv/`, or `.env` files. | Add Husky `pre-commit` hooks to run `tsc --noEmit`, ESLint, and secret scanners automatically. |
+
+---
+
+## 19. ISTQB AI Testing (CT-AI v2.0)
+
+| Concept | Simple Definition | Example |
+| :--- | :--- | :--- |
+| **Non-Determinism & Probabilistic Output** | AI/LLM systems can produce different valid answers for the same prompt instead of one exact hardcoded string. | Test semantic groundedness and JSON schema compliance instead of brittle exact string equality. |
+| **Train / Validation / Test Data Splits** | Separating data into training, hyperparameter tuning (validation), and unseen final evaluation (test) to prevent leakage. | Never evaluate an AI model on the exact examples it was trained on — metrics will look falsely high. |
+| **Precision, Recall & F1-Score** | Precision = accuracy of positive predictions; Recall = % of actual positives caught; F1 = harmonic mean of both. | For fraud/defect detection, high Recall ensures real bugs/fraud aren't missed even if Precision is slightly lower. |
+| **Data Drift & Concept Drift** | Data drift = input distribution changes over time; Concept drift = relationship between inputs and true labels shifts. | User slang or new product SKUs cause a support chatbot's retrieval accuracy to drop months after launch. |
+| **Metamorphic Testing** | Testing AI systems without an exact oracle by checking known input-output relationships (metamorphic relations). | Translating a query to Spanish and back, or rephrasing politely, should preserve the same factual answer. |
+| **Explainability, Bias & Fairness** | Ensuring AI decisions can be audited and do not systematically discriminate across protected demographic groups. | Audit resume-screening or loan-scoring models across gender/age slices for equal false-negative rates. |
+
+---
+
+## 20. Python for AI Evaluation
+
+| Concept | Simple Definition | Example |
+| :--- | :--- | :--- |
+| **Mutable vs. Immutable & `deepcopy`** | `list`/`dict`/`set` are mutable; use `copy.deepcopy()` when mutating shared test payload templates across cases. | `payload = copy.deepcopy(BASE_PAYLOAD)` prevents test #1 from polluting test #2. |
+| **Comprehensions** | Concise Python syntax for filtering and transforming lists, dicts, and sets in one readable expression. | `passing = [r["id"] for r in results if r["score"] >= 0.8]`. |
+| **Generators & `yield` Fixtures** | Functions using `yield` pause to hand control to a test and resume afterward for guaranteed teardown in Pytest. | `@pytest.fixture` creates an `httpx.Client`, `yield client`, then closes it cleanly after the test. |
+| **Decorators (`@decorator`)** | Reusable wrappers around functions/methods used extensively in Pytest and DeepEval tracing. | `@pytest.mark.parametrize`, `@observe(type="agent")`, or custom `@retry_on_flake(attempts=3)`. |
+| **Pydantic Schema Validation** | Python's runtime type & JSON schema validator (equivalent to Zod in TypeScript) using `BaseModel`. | Validate LLM JSON output fields (`confidence: float = Field(ge=0, le=1)`) before running semantic evals. |
+| **`asyncio.gather()`** | Runs multiple independent async coroutines (LLM calls, `httpx.AsyncClient` requests) concurrently on Python's event loop. | Evaluate 20 RAG endpoints concurrently in seconds instead of waiting sequentially. |
+| **`pathlib`, `dotenv` & `uv`** | Modern cross-platform file paths (`Path`), `.env` secret loading (`os.getenv`), and fast virtual environment management (`uv`). | `Path(__file__).parent / "goldens.json"` works identically on macOS, Windows, and Linux CI. |
+| **Pytest Scopes & `conftest.py`** | Sharing fixtures across tests at `function`, `class`, `module`, or `session` scope without manual imports. | Put a `session`-scoped API client and auth token fixture in `conftest.py`. |
+
+---
+
+## 21. AI Evaluation: DeepEval & Promptfoo
+
+| Concept | Simple Definition | Example |
+| :--- | :--- | :--- |
+| **DeepEval `LLMTestCase` & `assert_test()`** | Python/Pytest unit testing for LLMs capturing `input`, `actual_output`, `expected_output`, `retrieval_context`, and `tools_called`. | Run `deepeval test run tests/evals/ -n 4 -c` in CI with parallel workers and caching. |
+| **RAG Retriever vs. Generator Metrics** | Retriever: `ContextualPrecision`, `ContextualRecall`, `ContextualRelevancy`. Generator: `Faithfulness`, `AnswerRelevancy`, `Hallucination`. | High `ContextualRecall` + low `Faithfulness` proves the retriever worked, but the LLM hallucinated. |
+| **G-Eval & DAGMetric** | `GEval` scores custom plain-English rubrics via Chain-of-Thought LLM judging; `DAGMetric` chains deterministic + LLM decision trees. | Check valid JSON deterministically first in a `DAGMetric`, then grade fresher clarity only if JSON is valid. |
+| **Goldens & `Synthesizer`** | `Golden` separates static test inputs/expected outputs from runtime outputs; `Synthesizer` auto-generates Goldens from docs. | Generate 50 realistic RAG evaluation Goldens directly from Markdown docs and PDFs. |
+| **Promptfoo Declarative Matrix (`promptfooconfig.yaml`)** | Node/TS CLI running the cartesian product of `prompts × providers × tests` with local disk caching and `promptfoo view`. | Compare `gemini-2.5-flash` vs. `gpt-4o-mini` across 30 prompts with `is-json`, `latency`, and `llm-rubric`. |
+| **Promptfoo Programmatic TS SDK (`evaluate()`)** | Running Promptfoo directly inside TypeScript Vitest/Jest/Playwright suites with type-safe `TestSuite` and `EvaluateOptions`. | Call `const summary = await promptfoo.evaluate(suite, { maxConcurrency: 4 })` and assert `failures === 0`. |
+| **Custom `ApiProvider` & `ProviderResponse`** | Implementing `id()` and `callApi()` in TypeScript to evaluate your own `/api/ai/rag` endpoint with cost & metadata telemetry. | Return `{ output, prompt, tokenUsage, metadata: { retrievedChunks } }` from your internal Next.js API. |
+| **AI Red Teaming (OWASP LLM & Agents)** | Automated adversarial probing (`red_team()` in DeepEval / `promptfoo redteam run`) for prompt injection, jailbreaks & PII leakage. | Block PR merges if any `pii:direct` or `prompt-extraction` attack succeeds against your AI assistant. |

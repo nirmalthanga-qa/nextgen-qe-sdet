@@ -243,10 +243,13 @@ async function seedCurriculum(allTracks: SeedTrack[]) {
     },
   });
 
+  // Quizzes are disabled across the platform — clear any legacy Quiz rows
+  await prisma.quiz.deleteMany({});
+
   let trackCount = 0;
   let lessonCount = 0;
-  let quizCount = 0;
-  let questionCount = 0;
+  const quizCount = 0;
+  const questionCount = 0;
 
   for (const trackInput of allTracks) {
     const { lessons, ...trackFields } = trackInput;
@@ -284,12 +287,6 @@ async function seedCurriculum(allTracks: SeedTrack[]) {
         },
       });
       lessonCount += 1;
-
-      if (quiz) {
-        const qCount = await upsertLessonQuiz(lesson.id, quiz);
-        quizCount += 1;
-        questionCount += qCount;
-      }
     }
 
     // Remove any obsolete/superseded lessons from this seeded track so zero stale lessons leak into Additional Lessons
@@ -501,7 +498,7 @@ async function seedKnowledgeChunks() {
 }
 
 async function main() {
-  console.log("Seeding NextGen QE & SDET full curriculum...");
+  console.log("Seeding NextGen QE Learning Platform full curriculum...");
 
   const { admin, learner } = await seedUsers();
   console.log(

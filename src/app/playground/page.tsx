@@ -1,10 +1,11 @@
 import { FlaskConical } from "lucide-react";
 import { PlaygroundClient } from "@/components/PlaygroundClient";
+import { PlaygroundExtraWidgets } from "@/components/PlaygroundExtraWidgets";
 
 export const metadata = {
-  title: "Playwright Practice Playground — NextGen QE & SDET",
+  title: "Playwright Practice Playground — NextGen QE Learning Platform",
   description:
-    "Live interactive Application Under Test (AUT) sandbox for practicing Playwright automation: dynamic tables, iFrames, Shadow DOM, dialogs, file upload/download, drag & drop, multi-tab popups, and delayed async elements.",
+    "Live interactive Application Under Test (AUT) sandbox with 14 Playwright UI challenges: dynamic tables, iFrames, Shadow DOM, dialogs, uploads/downloads, drag & drop, multi-tab popups, async waits, form controls, hover/context menus, combobox, modal/toast, double-click, and localStorage/network mocking.",
 };
 
 export default function PlaygroundPage() {
@@ -13,7 +14,7 @@ export default function PlaygroundPage() {
       <header className="mb-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-800/80 dark:bg-indigo-950/70 dark:text-indigo-300">
           <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-          Live Application Under Test (AUT) · 8 Interactive Automation Challenges
+          Live Application Under Test (AUT) · 14 Interactive Automation Challenges
         </div>
 
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
@@ -29,6 +30,7 @@ export default function PlaygroundPage() {
       </header>
 
       <PlaygroundClient />
+      <PlaygroundExtraWidgets />
     </main>
   );
 }
