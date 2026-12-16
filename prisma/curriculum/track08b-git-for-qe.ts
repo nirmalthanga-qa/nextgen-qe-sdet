@@ -4,172 +4,124 @@ export const track08bGitForQe: SeedTrack = {
   slug: "git-for-quality-engineers",
   title: "Git Commands for Quality Engineers",
   description:
-    "Master Git from scratch for daily SDET workflows: Working Tree → Staging → Commit, branching & Pull Requests, merge vs. rebase, resolving merge conflicts cleanly, stash/restore/reset/revert, git bisect for finding regression commits, and .gitignore for Playwright.",
+    "Complete 7-chapter Git syllabus for Quality Engineers & SDETs: Core Setup & Daily Workflow, Branching & Merging, Inspecting History & git bisect, Undoing Changes & Stashing, Rebasing & Cherry-Picking, Conflict Resolution & Hygiene, and Hooks, Worktrees & CI/CD Integration.",
   orderIndex: 8,
   isPublished: true,
   lessons: [
     {
-      slug: "git-basics-clone-status-add-commit",
-      title: "Git Foundations: Working Tree, Staging Area, Local Repo & Daily Commands",
+      slug: "git-ch1-core-setup-and-daily-workflow",
+      title: "1. Core Setup & Daily Workflow (Basics)",
       orderIndex: 1,
       isPublished: true,
-      contentMd: `### Why Every Quality Engineer Must Master Git
-Modern QE engineers don't store test scripts on Google Drive or zip folders — automated Playwright suites live **right alongside application code in Git**. Understanding Git's **3 local areas** prevents 90% of beginner mistakes.
-
-\`\`\`mermaid
-flowchart LR
-  WT["1. Working Directory<br/>(Edited spec files)"] -->|"git add ."| ST["2. Staging Area (Index)<br/>(Ready for next snapshot)"]
-  ST -->|"git commit -m '...'"| LR["3. Local Repository (.git)<br/>(Permanent commit history)"]
-  LR -->|"git push origin branch"| GH["4. Remote Repository (GitHub)<br/>(Triggers CI/CD Quality Gate)"]
-\`\`\`
-
----
-
-### Essential Daily Git Commands (With Exact QA Examples)
-| Command | What It Does | When You Use It |
-| :--- | :--- | :--- |
-| \`git clone <url>\` | Downloads a remote repo + full history | First day onboarding to a QA automation repo |
-| \`git status\` | Shows modified, staged, and untracked files | Before every \`add\` and \`commit\` so secrets never slip in |
-| \`git diff\` | Shows exact line-by-line unstaged changes | Reviewing locator edits before staging |
-| \`git add <file>\` / \`git add .\` | Moves changes into Staging Area | Selecting which updated specs belong in this commit |
-| \`git commit -m "test: ..."\` | Saves an immutable snapshot locally | After verifying tests pass locally |
-| \`git log --oneline -n 10\` | Displays compact recent commit history | Checking who changed a helper or when a flake started |`,
-      codeSnippet: `# Daily Git Workflow for a Playwright Spec Update
-git status
-git diff e2e/tests/ui/learner-journey.spec.ts
-git add e2e/tests/ui/learner-journey.spec.ts
-git commit -m "test(ui): verify Step 1 ISTQB roadmap rendering"
-git log --oneline -n 5`,
+      contentMd: `### Configuration, Repository Lifecycle & The Three States
+- **Config:** \`git config --global user.name\`, \`user.email\`, \`init.defaultBranch main\`, \`core.autocrlf\` (critical across Windows & macOS QA teams), and SSH keys.
+- **Repo Lifecycle:** \`git init\`, \`git clone <url>\`, and shallow clones (\`git clone --depth 1\` for faster CI runs).
+- **The Three States:** \`Working Directory → Staging Area (Index) → Local Repository\`.
+- **Daily Commands:** \`git status\`, \`git add <file>\` / \`git add -p\` (interactive hunk staging), \`git commit -m "..."\`, \`git push\`, \`git pull\`, and \`git fetch\` (safer than blind \`pull\`).`,
+      codeSnippet: `git config --global init.defaultBranch main
+git clone --depth 1 https://github.com/nirmalthanga-qa/nextgen-qe-sdet.git
+git status && git add -p && git commit -m "test: add smoke check"`,
     },
     {
-      slug: "git-branching-merging-rebase-and-conflicts",
-      title: "Branching Strategy, Pull Requests, Merge vs. Rebase & Conflict Resolution",
+      slug: "git-ch2-branching-merging-collaboration",
+      title: "2. Branching, Merging & Collaboration (Basics to Intermediate)",
       orderIndex: 2,
       isPublished: true,
-      contentMd: `### Never Commit Directly to \`main\`!
-In real engineering teams, \`main\` is protected by **CI Quality Gates**. Every bug fix or new Playwright test gets its own short-lived feature branch:
-
-\`\`\`mermaid
-gitGraph
-  commit id: "Initial app"
-  branch test/playwright-login
-  checkout test/playwright-login
-  commit id: "Add LoginPage POM"
-  commit id: "Add login RBAC spec"
-  checkout main
-  commit id: "Dev UI update"
-  merge test/playwright-login id: "PR #42 Merged (CI Green)"
-\`\`\`
-
----
-
-### Merge vs. Rebase — Explained Simply
-- **\`git merge main\`:** Combines \`main\` into your branch with a merge commit (preserves exact chronological history; safe on shared branches).
-- **\`git pull --rebase origin main\`:** Temporarily lifts your local commits, pulls latest \`main\`, and replays your commits cleanly on top (creates a linear history with zero noisy merge commits — ideal before opening a Pull Request!).
-- **Golden Rule:** **Never rebase a shared branch** that teammates already pulled!
-
----
-
-### Resolving Merge Conflicts Without Panic
-When two people edit the same lines of a file, Git pauses and inserts conflict markers:
-- \`<<<<<<< HEAD\` → Your current branch's version
-- \`=======\` → Divider
-- \`>>>>>>> origin/main\` → Incoming branch's version
-
-**4-Step Fix:** Open the file → keep the right code (and delete the \`<<<\`, \`===\`, \`>>>\` markers!) → run \`npm run typecheck\` / tests → \`git add <file>\` + \`git commit\` (or \`git rebase --continue\`).`,
-      codeSnippet: `# Creating a clean feature branch, syncing with main, and pushing for PR
-git checkout -b test/add-deepeval-checks
-# ... write tests & commit ...
-git fetch origin
-git pull --rebase origin main
-git push -u origin test/add-deepeval-checks`,
+      contentMd: `### Branches, Merging, Remote Tracking & PRs
+- **Branching:** \`git branch\`, \`git switch -c <branch>\`, \`git branch -d / -D\`, \`git push origin --delete <branch>\`.
+- **Merging:** \`git merge <branch>\`, fast-forward vs. 3-way merge commits, and \`git merge --no-ff\`.
+- **Remote Tracking:** \`git remote -v\`, \`git push -u origin <branch>\`, \`git fetch --prune\`.
+- **PRs & Reviews:** Keep test PRs small and atomic (separate framework refactors from new test specs) and squash-merge to keep \`main\` clean.`,
+      codeSnippet: `git switch -c test/curriculum-e2e
+git push -u origin test/curriculum-e2e
+git fetch --prune`,
     },
     {
-      slug: "git-undo-stash-reset-revert-and-cherry-pick",
-      title: "Undoing Mistakes Safely: stash, restore, reset, revert & cherry-pick",
+      slug: "git-ch3-inspecting-history-and-debugging",
+      title: "3. Inspecting History & Debugging Regressions (Intermediate)",
       orderIndex: 3,
       isPublished: true,
-      contentMd: `### How to Recover From Any Git Mistake Safely
-| Situation | Exact Command | Safe on Pushed History? |
-| :--- | :--- | :--- |
-| Temporarily shelve unfinished edits to switch branches | \`git stash push -m "wip"\` / \`git stash pop\` | Local only |
-| Discard accidental edits in 1 working file | \`git restore <file>\` | Local only |
-| Unstage a file added by mistake (\`git add .env\`) | \`git restore --staged <file>\` | Local only |
-| Undo the last local commit (keep changes staged/unstaged) | \`git reset --soft HEAD~1\` | **NO** (local unpushed commits only!) |
-| Safely undo a commit **already pushed to \`main\`** | \`git revert <commit-sha>\` | **YES** (creates a new inverse commit!) |
-| Copy 1 hotfix commit from another branch | \`git cherry-pick <commit-sha>\` | **YES** |`,
-      codeSnippet: `# Example: Stashing WIP, fixing a hotfix commit, and safely reverting a broken push
-git stash push -m "wip: mobilewright test"
-git checkout main
-git revert abc1234 --no-edit
-git push origin main
-git checkout test/mobile-e2e && git stash pop`,
+      contentMd: `### \`git log\`, \`git diff\`, \`git blame\` & \`git bisect\`
+- **History:** \`git log --oneline --graph --decorate --all\`, filter by \`--author\`, \`--since\`, or \`git log -p <file>\`.
+- **Comparing Changes:** \`git diff\` (working vs. staged), \`git diff --staged\` (staged vs. HEAD), \`git diff main..feature-branch\`.
+- **Ownership:** \`git blame <file>\` to trace who modified a flaky locator or assertion.
+- **Pinpointing Regressions:** Automate binary search with **\`git bisect run npx playwright test e2e/tests/ui/login.spec.ts\`** to find the exact commit that broke a test!`,
+      codeSnippet: `git bisect start
+git bisect bad HEAD
+git bisect good v1.0.0
+git bisect run npx playwright test e2e/tests/ui/learner-journey.spec.ts
+git bisect reset`,
     },
     {
-      slug: "git-bisect-blame-gitignore-and-sdet-hygiene",
-      title: "SDET Git Superpowers: git bisect, git blame, .gitignore & Secret Hygiene",
+      slug: "git-ch4-undoing-changes-and-stashing",
+      title: "4. Undoing Changes & Stashing (Intermediate)",
       orderIndex: 4,
       isPublished: true,
-      contentMd: `### 1. Finding Which Commit Broke a Test in Seconds (\`git bisect\`)
-Suppose a Playwright test passed last Monday (\`a1b2c3d\`) and fails today (\`HEAD\`), with **64 commits in between**. Checking them one by one takes hours. **\`git bisect\` uses binary search** to pinpoint the exact guilty commit in **6 steps** (\`log2(64) = 6\`)!
-- You can even automate it completely: \`git bisect run npx playwright test e2e/tests/ui/login.spec.ts\`!
-
-### 2. Investigating When & Why a Locator Changed (\`git blame\`)
-Run \`git blame src/components/AppHeader.tsx\` to see which commit and PR last modified a specific line — giving you instant context before fixing a test or filing a bug.
-
-### 3. Essential \`.gitignore\` for Playwright & QE Projects
-Never commit generated artifacts, credentials, or bloated binaries to Git:
-- \`.env\`, \`.env.local\` (secrets, \`DATABASE_URL\`, \`API_KEY\`)
-- \`node_modules/\`, \`.next/\`, \`dist/\`
-- \`playwright-report/\`, \`test-results/\`, \`blob-report/\`, \`.auth/\` (auth \`storageState\` cookies!)`,
-      codeSnippet: `# Automated binary search to find the exact commit that broke a test
-git bisect start
-git bisect bad HEAD
-git bisect good a1b2c3d
-git bisect run npm run typecheck
-# Git prints the exact first bad commit SHA!
-git bisect reset`,
+      contentMd: `### Stashing, Restoring, Reset vs. Revert, Amend & \`reflog\`
+- **Stashing WIP:** \`git stash push -m "wip"\`, \`git stash -u\` (include untracked), \`git stash list\`, \`pop\` vs. \`apply\`, \`drop\`.
+- **Discarding Edits:** \`git restore <file>\` and \`git restore --staged <file>\`.
+- **Reset vs. Revert:** \`git reset --soft / --mixed / --hard HEAD~1\` (local unpushed commits only) vs. **\`git revert <commit>\`** (safe inverse commit on shared branches).
+- **Amending & Safety Net:** \`git commit --amend\` before pushing, and **\`git reflog\`** to recover lost commits or deleted branches.`,
+      codeSnippet: `git stash push -u -m "wip: mobilewright test"
+git revert <bad-shared-commit-sha>
+git reflog`,
+    },
+    {
+      slug: "git-ch5-rebasing-cherry-picking-clean-history",
+      title: "5. Rebasing, Cherry-Picking & Clean History (Intermediate to Advanced)",
+      orderIndex: 5,
+      isPublished: true,
+      contentMd: `### Linear History, Interactive Rebase, Cherry-Pick & Tags
+- **Rebasing:** \`git rebase main\` replays your branch onto latest \`main\`; always push rebased feature branches with **\`git push --force-with-lease\`** (never bare \`--force\`).
+- **Interactive Rebase (\`git rebase -i\`):** Squash/fixup/reword noisy debug commits before opening a PR.
+- **Cherry-Pick (\`git cherry-pick <commit>\`):** Port a single test fix to a release branch without merging unrelated commits.
+- **Release Tags:** \`git tag -a v1.2.0 -m "Verified release"\` and \`git push --tags\`.`,
+      codeSnippet: `git fetch origin
+git rebase origin/main
+git push --force-with-lease`,
+    },
+    {
+      slug: "git-ch6-conflict-resolution-and-sdet-hygiene",
+      title: "6. Conflict Resolution & SDET-Specific Hygiene (Advanced)",
+      orderIndex: 6,
+      isPublished: true,
+      contentMd: `### Conflicts, \`.gitignore\`, Git LFS & Secret Hygiene
+- **Merge Conflicts:** Resolve \`<<<<<<<\`, \`=======\`, \`>>>>>>>\` markers in shared Page Objects and lockfiles, or abort safely via \`git merge --abort\` / \`git rebase --abort\`.
+- **\`.gitignore\` Discipline:** Never commit \`playwright-report/\`, \`test-results/\`, \`allure-results/\`, screenshots, videos, \`node_modules/\`, \`.venv/\`, or \`.env\`.
+- **Git LFS & Secret Hygiene:** Use Git LFS for visual regression binaries; if a secret leaks, **rotate it immediately** and scrub history.`,
+      codeSnippet: `# Essential SDET .gitignore entries
+playwright-report/
+test-results/
+blob-report/
+e2e/.auth/
+.env`,
+    },
+    {
+      slug: "git-ch7-hooks-worktrees-and-cicd",
+      title: "7. Hooks, Worktrees & CI/CD Integration (Advanced)",
+      orderIndex: 7,
+      isPublished: true,
+      contentMd: `### Git Hooks, Worktrees & Impacted Test Selection
+- **Git Hooks (Husky / \`pre-commit\`):** Run ESLint/Ruff, \`tsc --noEmit\`, Prettier, and secret scanners automatically before every commit.
+- **Git Worktrees (\`git worktree add\`):** Check out multiple branches into separate directories simultaneously — run a full regression on \`main\` while authoring new tests on a feature branch!
+- **CI Triggers & Smart Selection:** Use \`git diff --name-only origin/main...HEAD\` in CI to run only impacted test specs.`,
+      codeSnippet: `# Open a second worktree for main while staying on your feature branch
+git worktree add ../nextgen-qe-main main
+git diff --name-only origin/main...HEAD`,
       quiz: {
-        title: "Git for Quality Engineers Quiz",
+        title: "Git Commands for Quality Engineers Mastery Check",
         questions: [
           {
-            question:
-              "A Playwright regression commit was already pushed to the shared `main` branch and broke CI. Which command safely undoes it without rewriting shared Git history?",
-            options: [
-              "`git reset --hard HEAD~1` + force push",
-              "`git revert <commit-sha>`",
-              "`git stash pop`",
-              "`git rebase -i HEAD~3`",
-            ],
+            question: "Which command safely undoes a commit that has ALREADY been pushed to a shared `main` branch?",
+            options: ["git reset --hard HEAD~1", "git revert <commit>", "git push --force", "git clean -fd"],
             correctIndex: 1,
-            explanation:
-              "`git revert` creates a brand-new inverse commit on top of `main`, preserving shared history safely.",
+            explanation: "`git revert` creates a new inverse commit without rewriting shared team history.",
           },
           {
-            question:
-              "You accidentally ran `git add .` and staged `.auth/admin.json` before committing. How do you unstage it without deleting the local file?",
-            options: [
-              "`git restore --staged .auth/admin.json`",
-              "`git rm -f .auth/admin.json`",
-              "`git reset --hard`",
-              "`git checkout main`",
-            ],
-            correctIndex: 0,
-            explanation:
-              "`git restore --staged <file>` removes the file from the Staging Area while keeping your local working file intact.",
-          },
-          {
-            question:
-              "Which Git command uses binary search to automatically find the exact commit among 100 recent commits that introduced a test failure?",
-            options: [
-              "`git blame`",
-              "`git cherry-pick`",
-              "`git bisect`",
-              "`git status`",
-            ],
-            correctIndex: 2,
-            explanation:
-              "`git bisect` performs binary search between a known good commit and a bad commit, cutting investigation from O(N) to O(log N).",
+            question: "Which Git command automates binary search with a Playwright command to find the exact commit that broke a test?",
+            options: ["git blame", "git bisect run", "git stash pop", "git cherry-pick"],
+            correctIndex: 1,
+            explanation: "`git bisect run <test-cmd>` performs an automated binary search across commit history.",
           },
         ],
       },

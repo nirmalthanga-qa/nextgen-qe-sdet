@@ -4,328 +4,268 @@ export const track02Python: SeedTrack = {
   slug: "python-for-ai-evaluation",
   title: "Programming Language: Python for AI Evaluation",
   description:
-    "AI Evaluation & Agentic Quality Step 2: Master Python from scratch for DeepEval & Pytest—fundamentals, collections & comprehensions, yield generators & decorators, OOP & ABC, type hints & Pydantic, asyncio, pathlib/dotenv/uv, Pytest, httpx & structured logging.",
+    "Complete 8-chapter Python syllabus for AI Evaluation & SDETs: Fundamentals, Core Data Structures & Comprehensions, Functions/Generators/Decorators, OOP Architecture, Type Hints & Pydantic, Asyncio, Standard Library/Files/Env, and Pytest/httpx/Logging.",
   orderIndex: 12,
   isPublished: true,
   lessons: [
-  {
-    slug: "python-fundamentals-collections-and-comprehensions",
-    title: "Python Fundamentals, Data Structures & Comprehensions for QE",
-    orderIndex: 1,
-    isPublished: true,
-    contentMd: `### Why Python Is Essential for Modern SDETs & AI-QE Engineers
-While **TypeScript** powers Playwright (Web), Mobilewright (Mobile), and Promptfoo CLI, **Python is the primary language of AI Evaluation** (tools like **DeepEval** are Python-native and Pytest-style!). Knowing both TypeScript and Python lets you automate browsers, APIs, AND LLM evaluations effortlessly.
+    {
+      slug: "py-ch1-python-fundamentals",
+      title: "1. Python Fundamentals",
+      orderIndex: 1,
+      isPublished: true,
+      contentMd: `### Variables & Data Types
+- **Dynamic typing & primitives:** \`int\`, \`float\`, \`str\`, \`bool\`, \`None\`.
+- **Mutable vs. Immutable:** \`int\`, \`float\`, \`str\`, \`tuple\` are immutable; \`list\`, \`dict\`, \`set\` are mutable (never use a mutable list/dict as a default function argument!).
+- **Truthy / Falsy evaluation:** Empty collections (\`[]\`, \`{}\`, \`""\`), \`0\`, and \`None\` evaluate to \`False\`.
 
-\`\`\`mermaid
-flowchart LR
-  Step2["Step 2 · Pick a Programming Language"] --> TS["TypeScript / JavaScript<br/>Playwright · Mobilewright · Promptfoo"]
-  Step2 --> PY["Python (Pytest-Style)<br/>DeepEval AI Evals · Red Teaming · API Suites"]
-\`\`\`
+### Control Flow & Loops
+- \`if / elif / else\`, \`for\`, \`while\`, \`break\`, \`continue\`.
+- **Built-in iterators:** \`range(start, stop, step)\`, \`enumerate(items, start=1)\` (index + value), and \`zip(expected, actual)\` (parallel comparison of expected vs. actual lists).
 
----
+### Strings, Regex & Error Handling
+- **f-strings:** Clean interpolation for dynamic locators and structured test logs (\`f"Score={score:.2f}"\`).
+- **String slicing & methods:** \`split()\`, \`strip()\`, \`join()\`, \`replace()\` and the \`re\` module for pattern matching.
+- **Error Handling:** \`try / except / else / finally\`, catching specific exceptions (\`ValueError\`, \`KeyError\`) and raising custom exception classes for clearer CI failure diagnostics.`,
+      codeSnippet: `import re
 
-### 1. Python Fundamentals
-- **Dynamic Typing & Primitives:** \`int\`, \`float\`, \`str\`, \`bool\`, \`None\` (Python's \`null\`). Use \`is None\` / \`is not None\` (never \`== None\`).
-- **Mutable vs. Immutable Types:**
-  - *Immutable:* \`int\`, \`float\`, \`str\`, \`bool\`, \`tuple\`.
-  - *Mutable:* \`list\`, \`dict\`, \`set\` (mutating inside a helper changes the caller's object!).
-- **Truthy / Falsy Values:** Empty collections (\`[]\`, \`{}\`, \`set()\`), \`""\`, \`0\`, and \`None\` evaluate to \`False\` in \`if\` conditions.
-- **Control Flow & Built-In Iterators:**
-  - \`if / elif / else\`, \`for\`, \`while\`, \`break\`, \`continue\`.
-  - **\`range(start, stop)\`**, **\`enumerate(items, start=1)\`** (index + item cleanly), and **\`zip(expected, actual)\`** (compare two API/UI columns side-by-side!).
-- **Strings & Regex:** \`f"Track {idx}: {title}"\` f-strings, slicing (\`text[:20]\`), \`.split()\`, \`.strip()\`, \`.join()\`, \`.replace()\`, and \`import re\` (\`re.search\`, \`re.findall\`) for dynamic assertions.
-- **Error Handling:** \`try / except SpecificError as err / else / finally\` — raise custom exceptions (\`class ApiContractError(Exception): pass\`) for crystal-clear Pytest failure reports!
+class EvalFormatError(Exception):
+    pass
 
----
+def extract_citation_ids(answer: str) -> list[str]:
+    matches = re.findall(r"\\[DOC-\\d+\\]", answer.strip())
+    if not matches:
+        raise EvalFormatError(f"No citations found in output: {answer!r}")
+    return matches
 
-### 2. Core Data Structures, Comprehensions, Unpacking & Copy
-| Collection | Syntax | Best QE / AI-Eval Use Case |
-| :--- | :--- | :--- |
-| **\`list\`** | \`["Playwright", "Mobilewright"]\` | Ordered UI rows, test cases, DeepEval metrics list |
-| **\`tuple\`** | \`(200, "OK")\` | Fixed immutable pairs, parametrized test inputs |
-| **\`dict\`** | \`{"role": "ADMIN", "status": 200}\` | JSON API payloads, config maps, Golden dataset items |
-| **\`set\`** | \`{"ui", "api", "a11y"}\` | Fast deduplication & set difference (\`expected - actual\`) |
+for idx, (exp, act) in enumerate(zip(["[DOC-1]"], extract_citation_ids("Grounded [DOC-1]")), start=1):
+    assert exp == act, f"Mismatch at position {idx}: {exp} != {act}"`,
+    },
+    {
+      slug: "py-ch2-data-structures-and-comprehensions",
+      title: "2. Core Data Structures & Comprehensions",
+      orderIndex: 2,
+      isPublished: true,
+      contentMd: `### Built-in Collections
+- **\`list\`:** Ordered, mutable sequence (UI table rows, retrieved RAG chunks).
+- **\`tuple\`:** Ordered, immutable sequence (fixed coordinates, Pytest parametrize cases).
+- **\`dict\`:** Key-value map (JSON API payloads, prompt variables).
+- **\`set\`:** Unordered unique elements (deduplication, set difference \`expected_set - actual_set\`).
 
-- **Comprehensions (1-Line Filtering & Mapping):**
-  - List: \`titles = [row["title"].strip() for row in rows if row["published"]]\`
-  - Dict: \`by_id = {item["id"]: item for item in items}\`
-  - Set: \`unique_tags = {t.lower() for t in raw_tags}\`
-- **Unpacking, \`*args\`, \`**kwargs\`:** \`first, *rest = items\` and forwarding flexible parameters in custom retry or API wrappers.
-- **Shallow vs. Deep Copy:** Always use **\`copy.deepcopy(base_payload)\`** when mutating nested JSON test templates — \`copy.copy()\` only clones the outer dict and still mutates nested lists/dicts!`,
-    codeSnippet: `# Python Fundamentals, Comprehensions & Deep Copy for QA
-import copy
-import re
+### Comprehensions
+- **List, Dict & Set comprehensions** replace verbose loops for concise filtering and transformation (e.g., extracting all visible text from elements or filtering high-scoring eval cases).
 
-base_user = {"email": "learner@nextgenqe.dev", "roles": ["LEARNER"]}
-admin_case = copy.deepcopy(base_user)
-admin_case["roles"].append("ADMIN") # Safe: base_user['roles'] stays untouched!
+### Unpacking & Shallow vs. Deep Copy
+- **Unpacking:** Tuple/list unpacking (\`status, body = res\`), \`*args\`, and \`**kwargs\` for dynamic test wrappers.
+- **Shallow vs. Deep Copy:** \`copy.copy()\` shares nested dicts/lists; always use **\`copy.deepcopy()\`** when mutating shared test payload templates without side effects.`,
+      codeSnippet: `import copy
 
-# Compare expected vs actual UI rows using zip() + enumerate()
-expected_steps = ["ISTQB Concepts", "TypeScript & Python", "Playwright"]
-actual_steps = ["ISTQB Concepts", "TypeScript & Python", "Playwright"]
-for idx, (exp, act) in enumerate(zip(expected_steps, actual_steps), start=1):
-    assert exp == act, f"Mismatch at Step {idx}: expected {exp!r}, got {act!r}"
+BASE_PAYLOAD = {"model": "gemini-2.5-flash", "meta": {"env": "staging", "tags": ["rag"]}}
 
-# List & Set comprehensions + regex extraction
-logs = ["PASS: auth 120ms", "FAIL: checkout 500", "PASS: search 95ms"]
-failures = [line for line in logs if re.search(r"^FAIL:", line)]
-print(f"Detected {len(failures)} failure(s): {failures}")`,
-  },
-  {
-    slug: "python-functions-generators-decorators-and-context",
-    title: "Python Functions, Generators (yield), Decorators & Context Managers",
-    orderIndex: 2,
-    isPublished: true,
-    contentMd: `### 3. Functions, Generators (\`yield\`), Decorators & Context Managers
-These four Python features power almost everything inside **Pytest** and **DeepEval**!
+# Deep copy prevents mutating BASE_PAYLOAD across test cases
+case_payload = copy.deepcopy(BASE_PAYLOAD)
+case_payload["meta"]["tags"].append("smoke")
 
-\`\`\`mermaid
-flowchart LR
-  Setup["1. Setup Code (before yield)<br/>Create test user / launch context"] --> Yield["2. yield resource<br/>Test runs with resource"]
-  Yield --> Teardown["3. Teardown Code (after yield)<br/>Guaranteed cleanup even if test fails!"]
-\`\`\`
+rows = [{"id": 1, "score": 0.92}, {"id": 2, "score": 0.45}, {"id": 3, "score": 0.88}]
+passing_ids = [r["id"] for r in rows if r["score"] >= 0.8]
+score_map = {r["id"]: r["score"] for r in rows}
+unique_tags = {t for t in case_payload["meta"]["tags"]}`,
+    },
+    {
+      slug: "py-ch3-functions-generators-and-decorators",
+      title: "3. Functions, Generators & Decorators",
+      orderIndex: 3,
+      isPublished: true,
+      contentMd: `### Functions, Generators & \`yield\`
+- **Functions:** Positional vs. keyword arguments, default parameters, and \`lambda\` functions for sort keys.
+- **Generators & \`yield\`:** Essential for **Pytest fixtures** — code before \`yield\` runs as **setup**, the yielded value is injected into the test, and code after \`yield\` runs as guaranteed **teardown**!
 
-#### A. Functions & \`lambda\`
-- **Positional vs. Keyword Arguments:** Calling \`create_track(slug="ai-eval", published=True)\` makes test calls self-documenting.
-- **Default Parameters:** Never use mutable defaults like \`def add_tag(tags=[])\` (classic Python trap — use \`tags: list[str] | None = None\`!).
-- **\`lambda\` Functions:** Compact one-line callbacks for sorting (\`key=lambda row: row["orderIndex"]\`).
-
-#### B. Generators & \`yield\` (How Pytest Fixtures Work)
-- Unlike \`return\` (which exits a function forever), **\`yield\`** pauses execution, hands a resource to the test, and **resumes right after \`yield\` once the test finishes** — making setup + guaranteed teardown effortless!
-
-#### C. Decorators (\`@decorator\`)
-- A decorator wraps a function to add reusable behavior without changing its body:
-  - **Built-in & Pytest:** \`@pytest.mark.parametrize\`, \`@pytest.fixture\`, \`@property\`, \`@classmethod\`, \`@staticmethod\`.
-  - **Custom Retry Decorator:** Wrap flaky network calls with \`@retry(times=3)\` cleanly.
-
-#### D. Context Managers (\`with\` Statement)
-- Objects implementing \`__enter__\` and \`__exit__\` automatically close files, HTTP clients (\`with httpx.Client() as client:\`), or Playwright browser contexts even when an assertion throws an exception!`,
-    codeSnippet: `# Custom @retry decorator + Context Manager + yield generator pattern
-from functools import wraps
+### Decorators & Context Managers
+- **\`@decorator\`:** Wraps functions to add behavior without modifying their body — used constantly for \`@pytest.mark.parametrize\`, \`@property\`, \`@classmethod\`, \`@staticmethod\`, and custom retry wrappers.
+- **Context Managers (\`with\`):** Implements \`__enter__\` / \`__exit__\` so files, HTTP clients, browser contexts, and DB connections always close cleanly even when assertions fail.`,
+      codeSnippet: `from functools import wraps
 import time
 
-def retry_on_error(attempts: int = 3, delay_sec: float = 0.2):
+def retry_on_flake(attempts: int = 3):
     def decorator(fn):
         @wraps(fn)
         def wrapper(*args, **kwargs):
-            last_err = None
-            for attempt in range(1, attempts + 1):
+            for i in range(1, attempts + 1):
                 try:
                     return fn(*args, **kwargs)
-                except AssertionError as err:
-                    last_err = err
-                    if attempt < attempts:
-                        time.sleep(delay_sec)
-            raise last_err
+                except AssertionError:
+                    if i == attempts:
+                        raise
+                    time.sleep(0.5)
         return wrapper
     return decorator
 
-@retry_on_error(attempts=2)
-def check_api_health(status_code: int) -> str:
-    assert status_code == 200, f"Expected 200, got {status_code}"
-    return "healthy"
+@retry_on_flake(attempts=2)
+def verify_rag_score(score: float) -> None:
+    assert score >= 0.8`,
+    },
+    {
+      slug: "py-ch4-oop-and-framework-architecture",
+      title: "4. OOP & Framework Architecture",
+      orderIndex: 4,
+      isPublished: true,
+      contentMd: `### Classes, Inheritance & Encapsulation
+- **\`class\`, \`__init__\`, \`self\`, inheritance, \`super()\`, composition:** Core architecture for Page Objects and AI evaluation clients.
+- **Encapsulation & \`@property\`:** Use \`_protected\` / \`__private\` conventions and \`@property\` to expose clean locator or metric accessors.
 
-# Context manager safely reads & closes JSON artifacts
-import json
-from pathlib import Path
+### Abstract Base Classes (\`abc\`) & Dunder Methods
+- **\`ABC\` & \`@abstractmethod\`:** Enforce consistent contracts across \`BasePage\`, \`BaseApiClient\`, or DeepEval \`BaseMetric\` / \`DeepEvalBaseLLM\` subclasses.
+- **Dunder (Magic) Methods:** Implement \`__str__\`, \`__repr__\`, and \`__eq__\` for readable Pytest assertion diffs and object comparisons.`,
+      codeSnippet: `from abc import ABC, abstractmethod
 
-def load_json_fixture(file_path: Path) -> dict:
-    with file_path.open("r", encoding="utf-8") as f:
-        return json.load(f)`,
-  },
-  {
-    slug: "python-oop-type-hints-and-pydantic",
-    title: "Python OOP, Type Hints, Dataclasses & Pydantic Validation",
-    orderIndex: 3,
-    isPublished: true,
-    contentMd: `### 4. OOP & Framework Architecture in Python
-| Concept | Syntax | SDET / Automation Role |
-| :--- | :--- | :--- |
-| **Class & \`__init__\`** | \`class LoginPage:\` / \`def __init__(self, page):\` | Encapsulate page locators and user flows (POM) |
-| **Inheritance & \`super()\`** | \`class AdminPage(BasePage): super().__init__(page)\` | Reuse shared navigation/auth helpers |
-| **Composition** | \`self.header = HeaderComponent(page)\` | Prefer composing UI widgets over deep inheritance |
-| **Encapsulation & \`@property\`** | \`self._page\`, \`__secret\`, \`@property def submit_btn(self):\` | Hide internals; expose clean read-only locators |
-| **Abstract Base Class (\`abc\`)** | \`class BaseMetric(ABC): @abstractmethod def measure(self):\` | Enforce contracts across custom DeepEval metrics & clients |
-| **Dunder Methods** | \`__str__\`, \`__repr__\`, \`__eq__\` | Readable failure logs & clean model comparisons |
-
----
-
-### 5. Type Hints & Data Validation (Python's TypeScript Equivalent!)
-Modern Python (3.10+) supports rich static type annotations checked by \`mypy\` or \`pyright\`:
-- **Annotations:** \`def fetch_tracks(limit: int = 10, query: str | None = None) -> list[dict[str, Any]]:\`
-- **\`@dataclass\` / \`TypedDict\` / \`Enum\`:**
-  - \`@dataclass(frozen=True)\` for clean immutable test user models.
-  - \`Enum\` for roles (\`Role.ADMIN\`, \`Role.LEARNER\`) and environments.
-- **Pydantic (\`BaseModel\`):** Python's equivalent of **Zod**! Validates real API JSON responses at runtime, parses types automatically, and throws detailed field-by-field errors if an API contract breaks.`,
-    codeSnippet: `# Python OOP (ABC + @property) & Pydantic Contract Validation
-from abc import ABC, abstractmethod
-from enum import Enum
-from pydantic import BaseModel, EmailStr, Field
-
-class UserRole(str, Enum):
-    ADMIN = "ADMIN"
-    LEARNER = "LEARNER"
-
-class UserResponseSchema(BaseModel):
-    id: str
-    email: EmailStr
-    name: str = Field(min_length=2)
-    role: UserRole
-
-class BaseClient(ABC):
+class BaseEvalClient(ABC):
     def __init__(self, base_url: str) -> None:
-        self._base_url = base_url.rstrip("/")
+        self._base_url = base_url
 
     @property
     def base_url(self) -> str:
         return self._base_url
 
     @abstractmethod
-    def health(self) -> int: ...
+    def query(self, prompt: str) -> str: ...
 
-# Runtime contract check (raises ValidationError if API payload drifts!)
-sample = {"id": "u-1", "email": "nirmal@example.com", "name": "Nirmal QE", "role": "LEARNER"}
-validated_user = UserResponseSchema.model_validate(sample)
-assert validated_user.role == UserRole.LEARNER`,
-  },
-  {
-    slug: "python-async-files-env-and-packaging",
-    title: "Async Python (asyncio), File Paths (pathlib), Env Vars & Packaging (uv/pip)",
-    orderIndex: 4,
-    isPublished: true,
-    contentMd: `### 6. Asynchronous Python (\`asyncio\`) for Fast API & LLM Evals
-Just like \`async/await\` in TypeScript, Python uses **\`async def\`**, **\`await\`**, and **\`asyncio\`** — critical when firing concurrent LLM evaluation requests in DeepEval or async API checks:
-- **Sequential:** \`res = await client.get("/api/tracks")\`
-- **Concurrent:** \`results = await asyncio.gather(check_health(), check_search(), return_exceptions=True)\` (similar to \`Promise.all\` / \`Promise.allSettled\`).
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(base_url={self._base_url!r})"`,
+    },
+    {
+      slug: "py-ch5-type-hints-and-data-validation",
+      title: "5. Type Hints & Data Validation (Python's TypeScript Equivalent)",
+      orderIndex: 5,
+      isPublished: true,
+      contentMd: `### Type Annotations
+- Annotate variables, parameters, and return types using modern Python 3.10+ syntax: \`str\`, \`int\`, \`list[str]\`, \`dict[str, Any]\`, \`str | None\`.
 
----
+### Structured Data & Pydantic Schema Validation
+- **\`@dataclass\`, \`TypedDict\`, \`Enum\`:** Define clean test data models, user roles, and environment configs.
+- **Pydantic (\`BaseModel\`):** Runtime schema validation (Python's equivalent to Zod in TypeScript) for validating API response payloads, LLM structured JSON outputs, and typed test settings.`,
+      codeSnippet: `from enum import Enum
+from pydantic import BaseModel, Field
 
-### 7. Standard Library, Files, Env & Modern Python Packaging
-- **\`pathlib.Path\` (Modern alternative to \`os.path\`):**
-  - Clean cross-platform path joining: \`Path("artifacts") / "screenshots" / "login.png"\`
-  - Read/write cleanly: \`.read_text()\`, \`.write_text()\`, \`.mkdir(parents=True, exist_ok=True)\`
-- **Data Formats:** \`json\`, \`csv\`, and \`yaml\` (\`PyYAML\`) for externalized test datasets and DeepEval red-teaming \`config.yaml\`.
-- **Environment Variables:** \`os.getenv("OPENAI_API_KEY")\` + \`from dotenv import load_dotenv; load_dotenv()\` (never hardcode keys!).
-- **Virtual Environments & Package Managers:**
-  - Isolate project dependencies using \`python -m venv .venv\` (or ultra-fast **\`uv\`** / **\`poetry\`**), tracked via **\`pyproject.toml\`** or \`requirements.txt\`.
-- **Modules & Imports:** Understand absolute imports (\`from pages.login_page import LoginPage\`), \`__init__.py\`, and avoiding circular imports by keeping shared schemas/helpers in separate leaf modules.`,
-    codeSnippet: `# Asyncio concurrent API checks + pathlib + python-dotenv
-import asyncio
+class EvalStatus(str, Enum):
+    PASS = "PASS"
+    FAIL = "FAIL"
+
+class RagResponse(BaseModel):
+    answer: str = Field(min_length=1)
+    confidence: float = Field(ge=0.0, le=1.0)
+    sources: list[str]
+    status: EvalStatus = EvalStatus.PASS
+
+parsed = RagResponse.model_validate({
+    "answer": "BrowserContext isolates cookies per test.",
+    "confidence": 0.96,
+    "sources": ["playwright-e2e-automation"],
+})`,
+    },
+    {
+      slug: "py-ch6-asynchronous-python",
+      title: "6. Asynchronous Python (For Playwright Async / Fast API Tests)",
+      orderIndex: 6,
+      isPublished: true,
+      contentMd: `### \`asyncio\` Basics
+- **\`async def\` & \`await\`:** Define coroutines that yield control back to Python's event loop during network I/O (LLM judge calls, HTTP requests, async Playwright).
+- Never call blocking \`time.sleep()\` inside an \`async def\` coroutine — use \`await asyncio.sleep()\`.
+
+### Concurrency with \`asyncio.gather()\`
+- Run multiple independent LLM evaluations or API calls concurrently with \`await asyncio.gather(*tasks)\`, slashing test suite runtime dramatically.`,
+      codeSnippet: `import asyncio
+import httpx
+
+async def fetch_status(client: httpx.AsyncClient, url: str) -> int:
+    res = await client.get(url)
+    return res.status_code
+
+async def check_endpoints(urls: list[str]) -> list[int]:
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        return await asyncio.gather(*(fetch_status(client, u) for u in urls))`,
+    },
+    {
+      slug: "py-ch7-stdlib-files-and-environment",
+      title: "7. Standard Library, Files & Environment Management",
+      orderIndex: 7,
+      isPublished: true,
+      contentMd: `### File & Path Handling (\`pathlib\`) & Data Formats
+- **\`pathlib.Path\`:** Modern object-oriented replacement for \`os.path\` (\`Path(__file__).parent / "goldens.json"\`).
+- **Data Formats:** \`json\`, \`csv\`, and \`PyYAML\` for externalizing evaluation datasets and parsing API payloads.
+
+### Environment Variables, Virtual Envs & Modules
+- **Secrets:** \`os.getenv("OPENAI_API_KEY")\` + \`python-dotenv\` (\`load_dotenv()\`).
+- **Virtual Environments & Packaging:** \`venv\`, \`pip\`, \`requirements.txt\`, \`pyproject.toml\`, and fast modern managers like **\`uv\`** or \`poetry\`.
+- **Modules & Imports:** Absolute vs. relative imports, \`__init__.py\`, and avoiding circular imports in test frameworks.`,
+      codeSnippet: `import json
 import os
 from pathlib import Path
 from dotenv import load_dotenv
-import httpx
 
 load_dotenv()
-BASE_URL = os.getenv("BASE_URL", "http://localhost:3000")
 
-async def check_endpoint(client: httpx.AsyncClient, path: str) -> tuple[str, int]:
-    resp = await client.get(f"{BASE_URL}{path}")
-    return path, resp.status_code
+DATA_DIR = Path(__file__).resolve().parent / "datasets"
+goldens = json.loads((DATA_DIR / "rag_goldens.json").read_text(encoding="utf-8"))
+api_key = os.getenv("GEMINI_API_KEY")`,
+    },
+    {
+      slug: "py-ch8-core-testing-ecosystem",
+      title: "8. Core Testing Ecosystem (SDET Must-Haves)",
+      orderIndex: 8,
+      isPublished: true,
+      contentMd: `### Pytest Fundamentals
+- **Fixtures & Scopes:** \`function\` (default), \`class\`, \`module\`, \`session\` — shared across tests via \`conftest.py\`.
+- **Markers & Parametrization:** \`@pytest.mark.smoke\`, \`@pytest.mark.parametrize("query,expected", [...])\`, configured in \`pytest.ini\` or \`pyproject.toml\`.
 
-async def run_parallel_smoke() -> None:
-    async with httpx.AsyncClient(timeout=10.0) as client:
-        results = await asyncio.gather(
-            check_endpoint(client, "/api/health"),
-            check_endpoint(client, "/api/tracks"),
-            check_endpoint(client, "/api/openapi"),
-        )
-    out_file = Path("test-results") / "smoke-summary.txt"
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text("\\n".join(f"{p}: {s}" for p, s in results), encoding="utf-8")`,
-  },
-  {
-    slug: "python-pytest-httpx-and-logging",
-    title: "Pytest Mastery: Fixtures, Scopes, Parametrize, httpx & Structured Logging",
-    orderIndex: 5,
-    isPublished: true,
-    contentMd: `### 8. Core Python Testing Ecosystem (Pytest + httpx + logging)
-**Pytest** is the backbone of Python automation AND **DeepEval** (\`deepeval test run\` executes standard Pytest files!). Mastering these patterns makes DeepEval effortless:
-
-\`\`\`mermaid
-flowchart TD
-  Cfg["pyproject.toml / pytest.ini<br/>Markers & testpaths"] --> Conftest["conftest.py<br/>Shared Fixtures & yield Teardown"]
-  Conftest --> Scopes["Scopes: function · class · module · session"]
-  Conftest --> Tests["test_*.py Specs<br/>@pytest.mark.parametrize · httpx · assert_test()"]
-\`\`\`
-
-| Pytest Feature | How It Works | Why SDETs Love It |
-| :--- | :--- | :--- |
-| **Fixtures & \`conftest.py\`** | Define \`@pytest.fixture\` in \`conftest.py\`; Pytest auto-injects by parameter name (zero imports needed!) | Clean dependency injection + \`yield\` teardown |
-| **Fixture Scopes** | \`function\` (per test), \`class\`, \`module\`, \`session\` (once per suite — ideal for DB pool or auth token!) | Cuts auth/DB setup time by 10x |
-| **Parametrization** | \`@pytest.mark.parametrize("role,expected", [("LEARNER", 403), ("ADMIN", 200)])\` | Data-driven matrices with clear per-case failure reports |
-| **Markers** | \`@pytest.mark.smoke\`, \`@pytest.mark.redteam\` + \`pytest -m smoke\` | Run fast PR gates vs. nightly deep suites |
-| **\`httpx\` / \`requests\`** | Synchronous & async HTTP clients for API setup, RBAC checks & cleanup | Fast pre-test seeding without touching the UI |
-| **\`logging\` Module** | \`logger = logging.getLogger(__name__)\` with timestamps & levels (\`INFO\`, \`WARNING\`, \`ERROR\`) | Structured CI logs (never rely on raw \`print()\`) |`,
-    codeSnippet: `# conftest.py & test_rbac_api.py — Production Pytest + httpx + logging
-import logging
-import httpx
+### HTTP Clients & Structured Logging
+- **\`requests\` / \`httpx\`:** Fast API setup, teardown, and backend validation alongside UI or AI eval tests (\`httpx.AsyncClient\` supports async).
+- **\`logging\` module:** Always use Python's \`logging\` (levels \`INFO\`, \`WARNING\`, \`ERROR\`) instead of \`print()\` for structured CI/CD test reports.`,
+      codeSnippet: `import logging
 import pytest
+import httpx
 
-logger = logging.getLogger("qe.api")
+logger = logging.getLogger(__name__)
 
 @pytest.fixture(scope="session")
 def api_client():
-    # Setup before yield, guaranteed close after session finishes
     with httpx.Client(base_url="http://localhost:3000", timeout=10.0) as client:
         yield client
 
-@pytest.mark.parametrize(
-    "endpoint,expected_status",
-    [
-        ("/api/health", 200),
-        ("/api/tracks", 200),
-        ("/api/admin/overview", 401), # Unauthenticated RBAC check
-    ],
-)
-def test_endpoint_status_contracts(api_client: httpx.Client, endpoint: str, expected_status: int):
-    logger.info("Testing %s expecting HTTP %s", endpoint, expected_status)
+@pytest.mark.parametrize("endpoint", ["/api/health", "/api/tracks"])
+def test_public_endpoints(api_client: httpx.Client, endpoint: str):
     res = api_client.get(endpoint)
-    assert res.status_code == expected_status`,
-    quiz: {
-      title: "Python & Pytest for QE / AI Eval Quiz",
-      questions: [
-        {
-          question:
-            "Why do Pytest fixtures use `yield` instead of `return` when managing test resources?",
-          options: [
-            "Because Python does not allow `return` inside `conftest.py`",
-            "Code before `yield` runs as setup, the yielded value is injected into the test, and code after `yield` is guaranteed to run as teardown even if the test fails",
-            "Because `yield` automatically converts tests to `asyncio`",
-            "Because `yield` disables type checking",
-          ],
-          correctIndex: 1,
-          explanation:
-            "Generator fixtures (`yield`) pair setup and guaranteed teardown in a single clean function.",
-        },
-        {
-          question:
-            "You have a nested dictionary template `base_payload = {'meta': {'tags': ['smoke']}}`. How should you clone it before appending a tag in one test without mutating `base_payload`?",
-          options: [
-            "`clone = base_payload`",
-            "`clone = base_payload.copy()`",
-            "`clone = copy.deepcopy(base_payload)`",
-            "`clone = list(base_payload)`",
-          ],
-          correctIndex: 2,
-          explanation:
-            "`.copy()` creates a shallow copy whose nested `'meta'` dict is still shared. `copy.deepcopy()` recursively clones nested lists and dicts safely.",
-        },
-        {
-          question:
-            "Which Pytest feature lets you share a single authenticated HTTP session across the entire test suite instead of logging in before every test function?",
-          options: [
-            "`@pytest.fixture(scope='session')`",
-            "`@pytest.mark.skip`",
-            "`@dataclass`",
-            "`with open()`",
-          ],
-          correctIndex: 0,
-          explanation:
-            "`scope='session'` runs the fixture setup once for the entire Pytest run and cleans up after all tests finish.",
-        },
-      ],
+    logger.info("Checked %s -> HTTP %s", endpoint, res.status_code)
+    assert res.status_code == 200`,
+      quiz: {
+        title: "Python for AI Evaluation Mastery Check",
+        questions: [
+          {
+            question: "Why is `yield` used inside a Pytest fixture instead of `return`?",
+            options: [
+              "To make the test run twice",
+              "Code before `yield` performs setup and code after `yield` runs as guaranteed teardown",
+              "To convert synchronous code into asyncio",
+              "To disable logging output",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Generator fixtures with `yield` guarantee teardown executes even if the test fails.",
+          },
+          {
+            question: "Which Python library provides runtime JSON schema validation similar to Zod in TypeScript?",
+            options: ["pathlib", "Pydantic", "copy", "re"],
+            correctIndex: 1,
+            explanation:
+              "Pydantic validates and coerces runtime payloads against typed `BaseModel` schemas.",
+          },
+          {
+            question: "How do you execute multiple independent async API requests concurrently in Python?",
+            options: ["asyncio.gather()", "time.sleep()", "copy.deepcopy()", "zip()"],
+            correctIndex: 0,
+            explanation:
+              "`asyncio.gather()` schedules coroutines concurrently on the event loop.",
+          },
+        ],
+      },
     },
-  },
   ],
 };

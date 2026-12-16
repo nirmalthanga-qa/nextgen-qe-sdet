@@ -160,7 +160,7 @@ test.describe("Learner UI Core Journeys @smoke", () => {
   }) => {
     await page.goto("/tracks/playwright-e2e-automation");
 
-    for (const heading of [
+    for (const lessonTitle of [
       "1. Core Architecture & Setup (Basics)",
       "2. Locators, Auto-Waiting & Assertions (Basics to Intermediate)",
       "3. Handling Complex UI Interactions (Intermediate)",
@@ -170,7 +170,7 @@ test.describe("Learner UI Core Journeys @smoke", () => {
       "7. Debugging, Visual Testing & Accessibility (Advanced)",
       "8. Scaling, CI/CD & Modern Ecosystem (Advanced)",
     ]) {
-      await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+      await expect(page.getByRole("link", { name: new RegExp(lessonTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toBeVisible();
     }
   });
 

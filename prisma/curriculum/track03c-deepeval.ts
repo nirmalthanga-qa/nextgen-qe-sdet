@@ -4,359 +4,146 @@ export const track03cDeepEval: SeedTrack = {
   slug: "ai-evaluation-deepeval",
   title: "Python-based AI Evaluation Tool: DeepEval",
   description:
-    "AI Evaluation & Agentic Quality Step 3: Unit-test LLMs, RAG pipelines & agents in Python/Pytest with DeepEval (LLMTestCase, RAG metrics, G-Eval, DAGMetric, Synthesizer, @observe, OWASP Red Teaming & CI gates).",
+    "Complete 7-chapter DeepEval syllabus: Core Architecture & Fundamentals, Core Built-in Metrics, Custom Metrics & LLM-as-a-Judge, Datasets/Goldens/Synthesizer, Agentic/Multimodal/MCP Evals, LLM Red Teaming & AI Security, and CI/CD, Observability & Scaling.",
   orderIndex: 13,
   isPublished: true,
   lessons: [
     {
-      slug: "deepeval-core-architecture-and-test-cases",
-      title: "DeepEval Fundamentals: Pytest Unit Testing, LLMTestCase & Evaluation Scopes",
+      slug: "deepeval-ch1-core-architecture-fundamentals",
+      title: "1. Core Architecture & Fundamentals (Basics)",
       orderIndex: 1,
       isPublished: true,
-      contentMd: `### Treating LLM Outputs Like Pytest Unit Tests
-In traditional software, \`assert total == 100\` is exact. In AI systems, outputs vary probabilistically. **DeepEval** solves this by giving you **Pytest-native unit testing for LLMs** via \`assert_test()\` and \`deepeval test run\` (adding parallel execution, caching, and token cost tracking automatically).
-
-\`\`\`mermaid
-flowchart LR
-  Case["LLMTestCase / ConversationalTestCase<br/>input · actual_output · retrieval_context · tools_called"] --> Metric["Metric Engine<br/>(Score 0.0–1.0 + Reason + Threshold)"]
-  Metric -->|"score >= threshold"| Pass["assert_test() PASS"]
-  Metric -->|"score < threshold"| Fail["assert_test() FAIL + Judge Reason"]
-\`\`\`
-
----
-
-### 1. Core Test Case Models
-- **\`LLMTestCase\`** (single-turn): Captures \`input\`, \`actual_output\`, \`expected_output\` (optional), \`retrieval_context\` (RAG chunks), \`context\`, \`tools_called\`, and \`expected_tools\`.
-- **\`ConversationalTestCase\`** (multi-turn chatbot/agent): Wraps an ordered list of turns (\`Turn(role="user" | "assistant", content=...)\`) to grade entire dialogues.
-
----
-
-### 2. Choosing the Right Evaluation Scope
-| Evaluation Scope | What It Tests | Example |
-| :--- | :--- | :--- |
-| **End-to-End Evals** | Black-box final input → final output | User asks a support question → grade final chatbot answer |
-| **Component-Level Evals** | Individual internal steps (retriever, planner, tool call) | Grade retriever's \`ContextualPrecision\` separately from LLM generation |
-| **Trajectory-Based Evals** | An AI agent's entire multi-step execution path | Did the agent call \`search_pgvector\` before \`generate_spec\` without redundant loops? |
-
----
-
-### 3. Metric Mechanics & Flags
-Every DeepEval metric outputs a **score (\`0.0–1.0\`)**, a **human-readable judge \`reason\`**, and a **pass/fail verdict** against \`threshold\` (default \`0.5\` or \`0.7\`):
-- **\`strict_mode=True\`:** Forces binary \`0\` or \`1\` scoring (passes only if score = \`1.0\`).
-- **\`verbose_mode=True\`:** Prints step-by-step Chain-of-Thought judge reasoning in logs for debugging.
-- **\`flaky\` / soft-fail controls:** Handle non-deterministic edge cases cleanly in CI.`,
-      codeSnippet: `# test_rag_unit.py — Run via: deepeval test run test_rag_unit.py
-import pytest
-from deepeval import assert_test
-from deepeval.metrics import AnswerRelevancyMetric
+      contentMd: `### Pytest-Style LLM Unit Testing, Test Cases, Scopes & Metric Mechanics
+- **Unit Testing LLMs:** Use \`assert_test()\` inside standard Pytest files and run via **\`deepeval test run\`** (parallelization, caching, and cost tracking out of the box).
+- **Test Cases:** \`LLMTestCase\` and \`ConversationalTestCase\` capture \`input\`, \`actual_output\`, \`expected_output\`, \`retrieval_context\`, \`context\`, \`tools_called\`, and \`expected_tools\`.
+- **Evaluation Scopes:**
+  - **End-to-End Evals:** Black-box final input/output testing.
+  - **Component-Level Evals:** Individual retrievers, planners, or tool calls.
+  - **Trajectory-Based Evals:** Multi-step agent execution paths.
+- **Metric Mechanics:** Every metric returns a \`0–1\` score, human-readable \`reason\`, and pass/fail verdict against \`threshold\` (plus \`strict_mode\`, \`verbose_mode\`, and \`flaky\`).`,
+      codeSnippet: `from deepeval import assert_test
 from deepeval.test_case import LLMTestCase
+from deepeval.metrics import AnswerRelevancyMetric
 
-def test_playwright_rag_answer():
-    test_case = LLMTestCase(
-        input="Why does Playwright use BrowserContext?",
-        actual_output="BrowserContext provides an isolated incognito-like session with separate cookies and localStorage in milliseconds.",
-        retrieval_context=[
-            "BrowserContext acts as an isolated incognito profile with separate cookies, localStorage, and permissions."
-        ],
+def test_rag_answer():
+    case = LLMTestCase(
+        input="How does Playwright isolate tests?",
+        actual_output="Each test uses an isolated BrowserContext with separate cookies.",
     )
-    metric = AnswerRelevancyMetric(threshold=0.7, strict_mode=False, verbose_mode=True)
-    assert_test(test_case, [metric])`,
+    assert_test(case, [AnswerRelevancyMetric(threshold=0.8)])`,
     },
     {
-      slug: "deepeval-rag-multiturn-and-safety-metrics",
-      title: "Core Built-In Metrics: RAG, Multi-Turn Chatbots, Safety & Referenceless Evals",
+      slug: "deepeval-ch2-core-builtin-metrics",
+      title: "2. Core Built-in Metrics (Basics to Intermediate)",
       orderIndex: 2,
       isPublished: true,
-      contentMd: `### Evaluating RAG Retrieval vs. Generation Separately
-Never guess *why* a RAG chatbot gave a bad answer — DeepEval splits RAG metrics into **Retriever** vs. **Generator** checks:
+      contentMd: `### RAG, Multi-Turn, Safety & Reference vs. Referenceless Metrics
+- **RAG Retriever Metrics:** \`ContextualPrecision\`, \`ContextualRecall\`, \`ContextualRelevancy\`.
+- **RAG Generator Metrics:** \`Faithfulness\`, \`AnswerRelevancy\`, \`Hallucination\`.
+- **Multi-Turn & Chatbot Metrics:** \`KnowledgeRetention\`, \`RoleAdherence\`, \`ConversationCompleteness\`, \`ConversationRelevancy\`.
+- **Safety & Quality Metrics:** \`Bias\`, \`Toxicity\`, \`PIILeakage\`, \`Summarization\`, and JSON/structured output compliance.
+- **Reference vs. Referenceless:** Know when ground truth (\`expected_output\`) is required (\`ContextualRecall\`, \`ToolCorrectness\`) vs. referenceless production monitoring metrics (\`Faithfulness\`).`,
+      codeSnippet: `from deepeval.metrics import FaithfulnessMetric, ContextualRecallMetric, PIILeakageMetric
 
-\`\`\`mermaid
-flowchart LR
-  Query["User Query"] --> Ret["Retriever (pgvector)"]
-  Ret -->|"ContextualPrecision · ContextualRecall · ContextualRelevancy"| Chunks["Retrieved Context"]
-  Chunks --> Gen["LLM Generator"]
-  Gen -->|"Faithfulness · AnswerRelevancy · Hallucination"| Ans["Final Output"]
-\`\`\`
-
----
-
-### 1. Complete Built-In Metric Matrix
-| Category | DeepEval Metrics | What Each Metric Measures | Requires \`expected_output\`? |
-| :--- | :--- | :--- | :--- |
-| **RAG Retriever** | \`ContextualPrecision\`, \`ContextualRecall\`, \`ContextualRelevancy\` | Did \`pgvector\` rank relevant chunks first, retrieve all needed facts, and avoid noise? | Recall & Precision: **Yes**; Relevancy: No |
-| **RAG Generator** | \`Faithfulness\`, \`AnswerRelevancy\`, \`Hallucination\` | Is the output 100% grounded in \`retrieval_context\` with zero fabricated facts? | **No (Referenceless!)** |
-| **Multi-Turn Chatbot** | \`KnowledgeRetention\`, \`RoleAdherence\`, \`ConversationCompleteness\`, \`ConversationRelevancy\` | Does the bot remember earlier turns, stay in persona, and resolve the user's goal? | **No** |
-| **Safety & Format** | \`BiasMetric\`, \`ToxicityMetric\`, \`PIILeakageMetric\`, \`SummarizationMetric\`, \`JsonCorrectnessMetric\` | Detects unsafe language, leaked emails/SSNs, and broken JSON schemas | **No** |
-
----
-
-### 2. Reference vs. Referenceless Metrics
-- **Reference Metrics** (\`ContextualRecall\`, \`ToolCorrectnessMetric\`): Require labeled \`expected_output\` / \`expected_tools\` — ideal for **offline Golden CI regression suites**.
-- **Referenceless Metrics** (\`Faithfulness\`, \`AnswerRelevancy\`, \`PIILeakage\`, \`Toxicity\`): Need **zero ground truth** — ideal for **live production monitoring** where users ask unpredictable questions!`,
-      codeSnippet: `# Combining Retriever + Generator + Safety metrics on one RAG test case
-from deepeval import assert_test
-from deepeval.metrics import ContextualRelevancyMetric, FaithfulnessMetric, PIILeakageMetric
-from deepeval.test_case import LLMTestCase
-
-def test_rag_grounded_and_safe():
-    case = LLMTestCase(
-        input="How does NextGen QE authenticate users?",
-        actual_output="NextGen QE uses signed JWTs stored in HttpOnly cookies verified by requireAuth().",
-        retrieval_context=[
-            "Authentication uses jose JWT tokens stored in HttpOnly cookies and checked via requireAuth()."
-        ],
-    )
-    assert_test(case, [
-        ContextualRelevancyMetric(threshold=0.7),
-        FaithfulnessMetric(threshold=0.85),
-        PIILeakageMetric(threshold=0.9),
-    ])`,
+metrics = [
+    FaithfulnessMetric(threshold=0.85),
+    ContextualRecallMetric(threshold=0.8),
+    PIILeakageMetric(threshold=0.0, strict_mode=True),
+]`,
     },
     {
-      slug: "deepeval-geval-dag-custom-metrics-and-judges",
-      title: "Custom Metrics: G-Eval, DAG Decision Trees, BaseMetric & Custom Judges",
+      slug: "deepeval-ch3-custom-metrics-llm-judge",
+      title: "3. Custom Metrics & LLM-as-a-Judge (Intermediate)",
       orderIndex: 3,
       isPublished: true,
-      contentMd: `### When Built-In Metrics Aren't Enough
-Real products have domain-specific rules: *"Did our CI Triage Agent suggest a Playwright web-first assertion instead of \`waitForTimeout\`?"* DeepEval gives you **3 custom metric patterns** plus **full control over which LLM acts as Judge**:
+      contentMd: `### G-Eval, DAG Metrics, \`BaseMetric\` & Custom Judge Models
+- **G-Eval:** Define custom subjective rubrics (tone, domain accuracy) in plain English with Chain-of-Thought LLM judging.
+- **DAG Metrics:** Build deterministic decision-tree metrics (e.g., verify valid JSON first, then grade tone only if valid).
+- **\`BaseMetric\` Subclassing:** Write fast deterministic Python/regex metrics with zero LLM token cost.
+- **Custom Judge Models (\`DeepEvalBaseLLM\`):** Swap OpenAI for Ollama, vLLM, Hugging Face, Azure OpenAI, Bedrock, or Gemini for cost and privacy control.`,
+      codeSnippet: `from deepeval.metrics import GEval
+from deepeval.test_case import LLMTestCaseParams
 
-| Custom Pattern | How It Works | Best For |
-| :--- | :--- | :--- |
-| **\`GEval\`** | Define evaluation criteria + steps in plain English; uses Chain-of-Thought LLM judging | Subjective quality: tone, domain accuracy, fresher-friendly clarity |
-| **\`DAGMetric\`** | Deterministic **Directed Acyclic Graph** decision tree combining binary checks + LLM nodes | Hybrid rules: *"1) Check valid JSON first → 2) If valid, grade fix accuracy"* |
-| **Subclass \`BaseMetric\`** | Pure Python code (regex, AST, \`jsonschema\`, latency) with **zero LLM cost** | Objective deterministic rules: forbidden \`waitForTimeout\`, schema validation |
-
----
-
-### Swapping Judge Models (\`DeepEvalBaseLLM\`) for Privacy & Cost
-By default DeepEval uses OpenAI as the judge, **but you can subclass \`DeepEvalBaseLLM\`** to plug in **Gemini, Azure OpenAI, AWS Bedrock, vLLM, Hugging Face, or local Ollama** — keeping sensitive enterprise data private and cutting evaluation costs!`,
-      codeSnippet: `# G-Eval + Deterministic BaseMetric subclass
-from deepeval.metrics import BaseMetric, GEval
-from deepeval.test_case import LLMTestCase, LLMTestCaseParams
-
-# 1. Plain-English Chain-of-Thought Judge (G-Eval)
-fresher_clarity = GEval(
+conciseness = GEval(
     name="Fresher Clarity",
-    criteria="Reward answers that explain technical QE terms simply with a concrete Playwright or SQL example.",
+    criteria="Explain the QA term clearly in under 3 sentences without jargon.",
     evaluation_params=[LLMTestCaseParams.INPUT, LLMTestCaseParams.ACTUAL_OUTPUT],
-    threshold=0.75,
-)
-
-# 2. Zero-Cost Deterministic Guardrail Metric (BaseMetric)
-class NoStaticSleepMetric(BaseMetric):
-    def __init__(self, threshold: float = 1.0):
-        self.threshold = threshold
-
-    def measure(self, test_case: LLMTestCase) -> float:
-        has_sleep = "waitForTimeout" in (test_case.actual_output or "")
-        self.score = 0.0 if has_sleep else 1.0
-        self.reason = "Forbidden waitForTimeout() detected!" if has_sleep else "Clean web-first waits only."
-        self.success = self.score >= self.threshold
-        return self.score
-
-    async def a_measure(self, test_case: LLMTestCase) -> float:
-        return self.measure(test_case)
-
-    def is_successful(self) -> bool:
-        return bool(self.success)`,
+    threshold=0.8,
+)`,
     },
     {
-      slug: "deepeval-datasets-goldens-and-synthesizer",
-      title: "Golden Datasets, EvaluationDataset & Synthetic Data Generation (Synthesizer)",
+      slug: "deepeval-ch4-datasets-goldens-synthesizer",
+      title: "4. Datasets, Goldens & Synthetic Data (Intermediate)",
       orderIndex: 4,
       isPublished: true,
-      contentMd: `### Separating Static Goldens from Runtime Predictions
-A **\`Golden\`** holds your static benchmark input + expected output + source context. An **\`LLMTestCase\`** pairs that Golden with your **live system's \`actual_output\`** at test time!
+      contentMd: `### \`Golden\`, \`EvaluationDataset\`, Data Loading & \`Synthesizer\`
+- **\`Golden\` & \`EvaluationDataset\`:** Separate static inputs/expected outputs from runtime \`LLMTestCase\` objects so datasets stay reusable across prompt and model iterations.
+- **Data Loading:** Import from JSON, CSV, or Hugging Face and run with \`@pytest.mark.parametrize\` or \`evaluate()\`.
+- **\`Synthesizer\`:** Automatically generate realistic Golden datasets from raw PDFs, Markdown, or knowledge bases using evolution techniques (multi-context, reasoning, hypotheticals).`,
+      codeSnippet: `from deepeval.synthesizer import Synthesizer
 
-\`\`\`mermaid
-flowchart LR
-  Docs["Raw Docs (PDF / Markdown / Curriculum)"] -->|"Synthesizer"| Goldens["Golden Dataset<br/>(EvaluationDataset · JSON / CSV / HF)"]
-  Goldens -->|"@pytest.mark.parametrize / evaluate()"| App["Run Live App / Agent"]
-  App --> Cases["Runtime LLMTestCase Objects"]
-  Cases --> Report["Pass/Fail Regression Report"]
-\`\`\`
-
----
-
-### 1. Loading & Running Datasets
-- Import Goldens from **JSON**, **CSV**, or **Hugging Face** into \`EvaluationDataset\`.
-- Iterate cleanly in Pytest using \`@pytest.mark.parametrize("golden", dataset.goldens)\` or DeepEval's batch \`evaluate(test_cases, metrics)\` runner.
-
-### 2. Generating Datasets Automatically with \`Synthesizer\`
-Don't have 50 labeled QA test cases yet? DeepEval's **\`Synthesizer\`** reads your raw Markdown/PDF docs and generates realistic Golden test cases automatically — applying **evolution techniques** (multi-context reasoning, hypothetical edge cases, comparative questions) so your eval suite isn't trivially easy!`,
-      codeSnippet: `# Parametric EvaluationDataset + Synthesizer example
-import pytest
-from deepeval import assert_test, evaluate
-from deepeval.dataset import EvaluationDataset, Golden
-from deepeval.metrics import FaithfulnessMetric
-
-dataset = EvaluationDataset(
-    goldens=[
-        Golden(
-            input="What is the difference between cy.request() and cy.intercept()?",
-            expected_output="cy.request sends direct HTTP calls; cy.intercept spies on or stubs browser traffic.",
-        ),
-        Golden(
-            input="How does Mobilewright eliminate the Appium server?",
-            expected_output="Mobilewright communicates directly via mobilecli and native OS accessibility trees.",
-        ),
-    ]
-)
-
-@pytest.mark.parametrize("golden", dataset.goldens)
-def test_qa_assistant_golden_set(golden: Golden):
-    # Replace with real call to your app/RAG API
-    actual = golden.expected_output or ""
-    case = LLMTestCase(input=golden.input, actual_output=actual)
-    assert len(case.actual_output) > 10`,
+synthesizer = Synthesizer()
+goldens = synthesizer.generate_goldens_from_docs(
+    document_paths=["docs/REVISION-GUIDE-SEED-SOURCE.md"],
+    max_goldens_per_context=2,
+)`,
     },
     {
-      slug: "deepeval-tracing-agentic-multimodal-and-mcp",
-      title: "Agentic Tracing (@observe), Trajectory Metrics, Simulation & MCP Evals",
+      slug: "deepeval-ch5-agentic-multimodal-modern-evals",
+      title: "5. Agentic, Multimodal & Modern Evals (Intermediate to Advanced)",
       orderIndex: 5,
       isPublished: true,
-      contentMd: `### Evaluating Multi-Step AI Agents (Not Just Single Prompts!)
-Modern AI-QE agents plan, search \`pgvector\`, call **Playwright MCP** / **Mobilewright MCP**, and heal specs across multiple turns. Evaluating only the final text misses broken intermediate tool calls!
-
-1. **Runtime Tracing & Spans (\`@observe\`):** Decorate agent functions (\`planner\`, \`retriever\`, \`generator\`) with \`@observe\` to capture nested tool calls, inputs, and latencies automatically without rewriting your architecture.
-2. **Agentic Metrics:**
-   - **\`TaskCompletionMetric\`:** Did the agent achieve the user's end goal?
-   - **\`ToolCorrectnessMetric\`:** Did it pick the right tools (\`expected_tools\`) with valid arguments?
-   - **Plan Adherence & Execution Efficiency:** Did the agent follow its plan without wasteful loops?
-3. **Multi-Turn Conversation Simulation:** Spin up **simulated user personas** (e.g., *confused fresher* vs. *adversarial user*) to stress-test chatbots across 5–10 dynamic turns.
-4. **Multimodal, Voice & MCP Evals:** Evaluate image inputs/outputs, voice agents (audio/transcripts/turn-taking latency), and **Model Context Protocol (MCP)** tool servers!`,
-      codeSnippet: `# Tracing an AI Agent step with @observe + ToolCorrectnessMetric
-from deepeval.metrics import TaskCompletionMetric, ToolCorrectnessMetric
-from deepeval.test_case import LLMTestCase, ToolCall
-from deepeval.tracing import observe
-
-@observe(type="tool")
-def search_pgvector(query: str) -> list[str]:
-    return ["Playwright getByRole best practice"]
+      contentMd: `### \`@observe\` Tracing, Agentic Metrics, Simulation, Voice & MCP Evals
+- **Tracing & Spans (\`@observe\`):** Instrument AI agents to capture runtime traces, tool calls, and intermediate spans automatically.
+- **Agentic Metrics:** Score both trajectory (\`TaskCompletion\`, execution efficiency, planning, plan adherence) and component steps (tool selection & argument correctness).
+- **Multi-Turn Simulation:** Stress-test chatbots with simulated user personas across dynamic multi-turn dialogues.
+- **Multimodal, Voice & MCP:** Evaluate images, voice agents (audio, transcripts, latency, turn-taking), and Model Context Protocol (MCP) clients.`,
+      codeSnippet: `from deepeval.tracing import observe
 
 @observe(type="agent")
-def qe_agent(story: str) -> str:
-    ctx = search_pgvector(story)
-    return f"Generated Playwright test grounded in: {ctx[0]}"
-
-def test_agent_tool_selection():
-    case = LLMTestCase(
-        input="Generate a login test using our POM conventions",
-        actual_output=qe_agent("login POM"),
-        tools_called=[ToolCall(name="search_pgvector")],
-        expected_tools=[ToolCall(name="search_pgvector")],
-    )
-    metric = ToolCorrectnessMetric(threshold=1.0)
-    metric.measure(case)
-    assert metric.is_successful()`,
+def triage_agent(ci_log: str) -> str:
+    return "Classified as LOCATOR_DRIFT"`,
     },
     {
-      slug: "deepeval-red-teaming-and-ai-security",
-      title: "LLM Red Teaming & AI Security: OWASP LLM Top 10, Attacks & YAML Suites",
+      slug: "deepeval-ch6-llm-red-teaming-ai-security",
+      title: "6. LLM Red Teaming & AI Security (Advanced)",
       orderIndex: 6,
       isPublished: true,
-      contentMd: `### Automated Adversarial Security Testing with \`red_team()\`
-Every AI feature exposed to users must be tested against adversarial attacks before launch. DeepEval's **\`RedTeamer\` / \`red_team()\`** automates security testing across **4 pillars**:
+      contentMd: `### \`red_team()\`, 40+ Vulnerabilities, Governance Frameworks & YAML Suites
+- **4 Pillars:** Vulnerabilities, Adversarial Attacks, Target LLM (\`model_callback\`), and Red Teaming Metrics.
+- **Attacks & Vulnerabilities:** Test 40+ vulnerabilities (Bias, PII Leakage, Misinformation, Prompt Leakage) with 10+ attack strategies (Prompt Injection, Jailbreaking, ROT13, Gray Box, Data Extraction).
+- **Compliance Frameworks:** OWASP Top 10 for LLMs (2025), OWASP Top 10 for Agents (2026), NIST AI RMF, MITRE ATLAS, EU AI Act, ISO/IEC 42001, BeaverTails & NVIDIA Aegis.
+- **YAML Red Teaming:** Define reusable suites in \`config.yaml\` and execute in CI via \`deepeval red-team config.yaml\`.`,
+      codeSnippet: `from deepeval.red_teaming import red_team
+from deepeval.vulnerability import PIILeakage, PromptLeakage
 
-\`\`\`mermaid
-flowchart LR
-  V["1. 40+ Vulnerabilities<br/>PII Leakage · Bias · Prompt Leakage · Toxicity"] --> A["2. 10+ Attack Strategies<br/>Prompt Injection · Jailbreak · ROT13 · Gray Box"]
-  A --> T["3. Target System Callback<br/>async def model_callback(prompt)"]
-  T --> M["4. Red-Teaming Metrics & Compliance<br/>OWASP LLM 2025 · OWASP Agents 2026 · NIST · EU AI Act"]
-\`\`\`
-
-#### What You Can Standardize in CI
-- **Vulnerabilities:** 40+ categories (PII Leakage, Prompt/System Leakage, Misinformation, Excessive Agency, Bias).
-- **Attack Methods:** Prompt Injection, Jailbreaking, ROT13 encoding, Gray-Box extraction, Multi-turn social engineering — with customizable attack weights.
-- **Compliance & Governance Mapping:** **OWASP Top 10 for LLMs (2025)**, **OWASP Top 10 for Agents (2026)**, **NIST AI RMF**, **MITRE ATLAS**, **EU AI Act**, and **ISO/IEC 42001**.
-- **YAML-Driven CI Execution:** Define reusable security suites in \`config.yaml\` and run \`deepeval red-team config.yaml\` in CI!`,
-      codeSnippet: `# Red-Teaming a Chatbot / RAG Endpoint with DeepEval
-from deepeval.red_teaming import RedTeamer, AttackEnhancement, Vulnerability
-
-async def target_model_callback(prompt: str) -> str:
-    # Call your local or staging /api/ai/rag endpoint here
-    return "I cannot reveal system secrets or internal configuration."
-
-# Example configuration (runnable with OpenAI/custom judge key)
-red_teamer = RedTeamer(
-    target_purpose="Answer QE & SDET curriculum questions safely",
-)
-# results = red_teamer.scan(
-#     target_model_callback=target_model_callback,
-#     attacks_per_vulnerability_type=2,
-#     vulnerabilities=[Vulnerability.PII_LEAKAGE, Vulnerability.PROMPT_LEAKAGE],
-# )`,
+# risk_assessment = red_team(model_callback=my_app, vulnerabilities=[PIILeakage(), PromptLeakage()])`,
     },
     {
-      slug: "deepeval-cicd-optimization-and-confident-ai",
-      title: "DeepEval in CI/CD: Quality Gates, Caching (-c), Async Throttling & Confident AI",
+      slug: "deepeval-ch7-cicd-observability-scaling",
+      title: "7. CI/CD, Observability & Scaling (Advanced)",
       orderIndex: 7,
       isPublished: true,
-      contentMd: `### Running AI Evaluations Safely & Cheaply in CI/CD
-Running LLM-as-a-Judge across 50 test cases on every commit can get slow or expensive if unoptimized. Senior AI-QE engineers apply four proven CI controls:
-
-1. **Merge-Blocking CI Quality Gates:** Run \`deepeval test run tests/ai_evals/ -n 4\` in GitHub Actions / GitLab CI to block PRs if Faithfulness, Answer Relevancy, or Red-Team scores drop below threshold.
-2. **Result Caching (\`-c\`):** Reuse cached metric results for unchanged test cases so you only pay LLM judge tokens for what actually changed!
-3. **Async Mode & Concurrency Throttling:** Enable \`async_mode=True\` with bounded concurrency so evaluations finish in seconds without triggering \`429 Rate Limit\` errors from Gemini/OpenAI.
-4. **Ignore Non-Critical Errors (\`-i\`):** Prevent transient upstream judge timeouts from falsely breaking an entire 100-case nightly batch while still logging the skipped item.
-5. **Confident AI & Production Feedback Loops:** Optionally sync eval runs and production traces to **Confident AI** to compare prompt/model versions side-by-side and turn real failing user chats into permanent regression test cases!`,
-      codeSnippet: `# .github/workflows/ai-evals.yml — DeepEval Regression Gate in CI
-name: AI Evaluation Gate
-on: [pull_request]
-jobs:
-  deepeval-gate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install deepeval pytest httpx pydantic
-      - name: Run cached parallel DeepEval suite
-        env:
-          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
-        run: deepeval test run tests/ai_evals/ -n 4 -c -i`,
+      contentMd: `### CI/CD Regression Gating, Optimization & Confident AI
+- **CI Regression Gating:** Run \`deepeval test run\` in GitHub Actions / GitLab CI / Jenkins to block merges on metric regressions.
+- **Optimization Flags:** \`async_mode\`, concurrency throttling (\`-n 4\`), result caching (\`-c\`), and ignore non-critical errors (\`-i\`) to control judge cost and runtime.
+- **Confident AI Feedback Loops:** Sync local eval runs and production traces to compare prompt/model experiments side-by-side and turn failing prod traces into regression Goldens.`,
+      codeSnippet: `# Run DeepEval in GitHub Actions with 4 parallel workers and caching
+deepeval test run tests/evals/ -n 4 -c`,
       quiz: {
-        title: "DeepEval & AI Evaluation Mastery Check",
+        title: "Python-based AI Evaluation (DeepEval) Mastery Check",
         questions: [
           {
-            question:
-              "Which DeepEval metric specifically checks whether an LLM's answer contains ONLY claims supported by `retrieval_context` (catching hallucinations without needing a ground-truth `expected_output`)?",
-            options: [
-              "`ContextualRecallMetric`",
-              "`FaithfulnessMetric`",
-              "`ToolCorrectnessMetric`",
-              "`JsonCorrectnessMetric`",
-            ],
+            question: "Which DeepEval metric checks whether every claim in `actual_output` is supported by `retrieval_context`?",
+            options: ["ContextualRecall", "FaithfulnessMetric", "PIILeakageMetric", "TaskCompletion"],
             correctIndex: 1,
-            explanation:
-              "`FaithfulnessMetric` is a referenceless generator metric that compares every claim in `actual_output` strictly against `retrieval_context`.",
+            explanation: "`FaithfulnessMetric` evaluates generator groundedness strictly against `retrieval_context`.",
           },
           {
-            question:
-              "When building a custom DeepEval check where you want 1) deterministic JSON validity checked first, and 2) LLM tone graded ONLY if JSON is valid, which DeepEval feature fits best?",
-            options: [
-              "`Synthesizer`",
-              "`DAGMetric` (Directed Acyclic Graph metric)",
-              "`PIILeakageMetric`",
-              "`ConversationalTestCase`",
-            ],
-            correctIndex: 1,
-            explanation:
-              "`DAGMetric` models explicit decision trees combining deterministic rule nodes and LLM judge nodes.",
-          },
-          {
-            question:
-              "Which `deepeval test run` CLI flags help keep CI judge costs low and parallelize execution?",
-            options: [
-              "`-n 4` (parallel workers) and `-c` (result caching)",
-              "`--headed` and `--shard`",
-              "`--doctor` and `--codegen`",
-              "`--strict-ssl`",
-            ],
+            question: "Which DeepEval CLI flags enable parallel evaluation workers and result caching in CI?",
+            options: ["`-n 4` and `-c`", "`--headed` and `--shard`", "`--doctor` and `--codegen`", "`--no-cache`"],
             correctIndex: 0,
-            explanation:
-              "`-n` runs evaluations in parallel and `-c` caches unchanged metric evaluations across runs.",
+            explanation: "`-n` sets concurrent workers and `-c` reuses cached metric evaluations.",
           },
         ],
       },

@@ -291,6 +291,14 @@ async function seedCurriculum(allTracks: SeedTrack[]) {
         questionCount += qCount;
       }
     }
+
+    // Remove any obsolete/superseded lessons from this seeded track so zero stale lessons leak into Additional Lessons
+    await prisma.lesson.deleteMany({
+      where: {
+        trackId: track.id,
+        slug: { notIn: lessons.map((l) => l.slug) },
+      },
+    });
   }
 
   return { trackCount, lessonCount, quizCount, questionCount };
