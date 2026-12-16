@@ -3,6 +3,7 @@ import { interviewQuestionsPart1 } from "./interview-questions-part1";
 import { interviewQuestionsPart2 } from "./interview-questions-part2";
 import { interviewQuestionsPart3 } from "./interview-questions-part3";
 import { interviewQuestionsMobile } from "./interview-questions-mobile";
+import { interviewQuestionsMnc } from "./interview-questions-mnc";
 
 export interface SeedInterviewQuestion {
   category: string;
@@ -351,4 +352,5 @@ export const seedInterviewQuestionsList: SeedInterviewQuestion[] = [
   ...interviewQuestionsPart2,
   ...interviewQuestionsMobile,
   ...interviewQuestionsPart3,
+  ...interviewQuestionsMnc,
 ];
