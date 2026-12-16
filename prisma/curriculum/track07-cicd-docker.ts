@@ -5,7 +5,7 @@ export const track07CicdDocker: SeedTrack = {
   title: "CI/CD & Containerization for SDETs (GitHub Actions & Docker)",
   description:
     "End-to-end SDET DevOps engineering beyond Playwright: Dockerfiles, layer caching, Docker Compose service stacks, GitHub Actions multi-job pipelines, quality gates, secrets/vars, matrix strategies, and release automation.",
-  orderIndex: 8,
+  orderIndex: 9,
   isPublished: true,
   lessons: [
     {

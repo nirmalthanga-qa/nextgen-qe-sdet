@@ -17,10 +17,12 @@ import {
 function getCodeSnippetLabel(trackSlug: string, lessonSlug: string): string {
   if (trackSlug === "qa-foundations") return "Practical QA Artifact / Template";
   if (trackSlug === "javascript-typescript") {
+    if (lessonSlug.startsWith("python-")) return "Python Example";
     return lessonSlug.startsWith("ts-") || lessonSlug.startsWith("typescript-")
       ? "TypeScript Example"
       : "JavaScript Example";
   }
+  if (trackSlug === "ai-evaluation-deepeval") return "DeepEval (Python / Pytest) Example";
   if (trackSlug === "playwright-e2e-automation") return "Playwright (TypeScript) Example";
   if (trackSlug === "cypress-e2e-automation") return "Cypress (TypeScript) Example";
   if (trackSlug === "mobile-testing-mobilewright") {

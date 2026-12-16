@@ -445,5 +445,47 @@ jobs:
         ],
       },
     },
+    {
+      slug: "mobilewright-webviews-inspector-codegen-and-pom",
+      title: "Hybrid WebViews, Device APIs (Deep Links/GPS), Inspector, Codegen & Sharding",
+      orderIndex: 8,
+      isPublished: true,
+      contentMd: `### 1. Unified Device API (\`device\`) & Hybrid WebViews
+Modern mobile apps frequently mix native screens with embedded web pages (checkout, OAuth, Capacitor/Ionic/Cordova). Mobilewright handles **both** in one TypeScript spec without switching tools:
+- **Deep Links:** \`await device.goto("myapp://settings")\`
+- **App Lifecycle & Locales:** \`await device.launchApp("com.example.app", { locales: ["fr-FR"] })\`
+- **Geolocation & Orientation:** \`await device.setGeolocation({ latitude: 37.7749, longitude: -122.4194 })\` and screen rotation
+- **Playwright-Compatible WebView Switching:** Step directly inside an embedded WKWebView / Android WebView via **\`const page = await screen.getByWebView().page()\`** — then use standard Playwright \`page.getByRole("button").click()\` inside it!
+
+\`\`\`mermaid
+flowchart LR
+  Native["Native Screen (screen.getByRole / .tap())"] -->|"Opens Embedded WebView"| Switch["const page = await screen.getByWebView().page()"]
+  Switch --> Web["Standard Playwright API (page.getByRole / .click())"]
+\`\`\`
+
+---
+
+### 2. Mobilewright Inspector, Codegen, POM & Sharded Reporting
+- **Live Inspector:** \`npx mobilewright inspect\` opens a browser UI to browse the native view tree, inspect screenshots, and copy ranked semantic locators.
+- **Interactive Codegen:** \`npx mobilewright codegen\` records taps, text input, assertions, Home/Back presses, URLs, and GPS locations directly into clean TypeScript.
+- **POM & Custom Fixtures:** Structure reusable Screen Objects using \`Screen\` and \`Locator\` types from \`@mobilewright/core\`, and extend \`@mobilewright/test\` fixtures.
+- **Built-In Reporters & Sharding:** HTML (\`npx mobilewright show-report\`), JSON, JUnit, Allure, screenshot-on-failure, \`video: "retain-on-failure"\`, and merging sharded CI blob reports with \`npx mobilewright merge-reports\`!
+- **Framework Support Note:** Automates UIKit, SwiftUI, Jetpack Compose, Android Views, React Native, Expo, .NET MAUI, Capacitor/Cordova, and NativeScript natively (note: Flutter's custom Skia/Impeller canvas rendering requires Flutter-specific semantics bridging).`,
+      codeSnippet: `// Hybrid Native + WebView + Deep Link + Geolocation in Mobilewright
+import { test, expect } from "@mobilewright/test";
+
+test("switches cleanly from native deep link into embedded WebView checkout", async ({
+  screen,
+  device,
+}) => {
+  await device.setGeolocation({ latitude: 13.0827, longitude: 80.2707 });
+  await device.goto("myapp://checkout");
+
+  // Step seamlessly into embedded Capacitor / WKWebView
+  const webPage = await screen.getByWebView().page();
+  await webPage.getByRole("button", { name: "Pay Now" }).click();
+  await expect(webPage.getByText("Order Confirmed")).toBeVisible();
+});`,
+    },
   ],
 };

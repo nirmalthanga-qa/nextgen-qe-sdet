@@ -16,13 +16,13 @@ export interface TrackDisplayMeta {
 
 const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   "qa-foundations": {
-    phase: "Phase 1 · Foundations",
-    tools: ["ISTQB CTFL v4.0", "ISTQB CTAL-TAE v2.0", "Scrum · Kanban · SAFe", "Jira & Zephyr"],
+    phase: "QE Foundations",
+    tools: ["ISTQB CTFL v4.0", "ISTQB CTAL-TAE v2.0", "ISTQB CT-AI v2.0", "Scrum · Jira · SAFe"],
     sections: [
       {
         id: "qa-core-foundations",
-        badge: "QA Core",
-        title: "Chapter 1 · Software QA & Web Engineering Foundations",
+        badge: "QE Core",
+        title: "Software QA & Web Engineering Foundations",
         description:
           "How the web works (HTTP, DevTools, HAR), testing levels & Shift-Left/Shift-Right, test cases & BDD Gherkin, defect lifecycle, environments, cross-browser/mobile & OWASP Top 10.",
         lessonSlugs: [
@@ -36,10 +36,10 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       },
       {
         id: "istqb-foundation-and-automation-specialist",
-        badge: "ISTQB",
-        title: "Chapter 2 · ISTQB Foundation (CTFL v4.0) & Test Automation Specialist (CTAL-TAE v2.0)",
+        badge: "CTFL & TAE",
+        title: "Section 1 & 2 · ISTQB CTFL v4.0 & CTAL-TAE v2.0",
         description:
-          "Complete official syllabi for ISTQB Foundation (all 6 chapters) and Test Automation Specialist (all 8 chapters + gTAA architecture), static reviews, black-box & white-box techniques, risk-based testing, quadrants, importance of automation, when to automate & ROI.",
+          "Complete ISTQB Foundation (all 6 chapters) and Test Automation Engineering (all 7 chapters + gTAA architecture), static reviews, black-box & white-box techniques, risk-based testing, CI/CD & continuous improvement.",
         lessonSlugs: [
           "istqb-ctfl-v4-complete-syllabus-roadmap",
           "istqb-principles-and-sdlc-stlc",
@@ -51,9 +51,21 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
         ],
       },
       {
+        id: "istqb-ct-ai",
+        badge: "CT-AI v2.0",
+        title: "Section 3 · ISTQB Certified Tester AI Testing (CT-AI v2.0)",
+        description:
+          "All 7 CT-AI chapters: Intro to AI, AI quality characteristics & acceptance criteria, Machine Learning data/metrics/neural networks, testing GenAI/LLMs, input data, model & ML dev testing.",
+        lessonSlugs: [
+          "ctai-intro-quality-characteristics-and-acceptance",
+          "ctai-machine-learning-data-metrics-and-neural-networks",
+          "ctai-testing-ai-llms-input-data-model-and-dev",
+        ],
+      },
+      {
         id: "agile-scrum-jira-safe",
         badge: "Agile & SAFe",
-        title: "Chapter 3 · Agile, Scrum, Kanban, Jira & SAFe PI Planning",
+        title: "Agile, Scrum, Kanban, Jira & SAFe PI Planning",
         description:
           "End-to-end Scrum sprint mechanics, Jira mastery (Kanban vs. Scrum, User Stories, Tasks, Bugs, Story Points, Velocity, Zephyr), and how SAFe PI Planning connects to team-level Scrum.",
         lessonSlugs: [
@@ -65,13 +77,13 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     ],
   },
   "javascript-typescript": {
-    phase: "Phase 1 · Foundations",
-    tools: ["JavaScript ES2022+", "TypeScript", "Zod"],
+    phase: "Programming Languages",
+    tools: ["TypeScript", "JavaScript ES2022+", "Python 3.12", "Pytest & Pydantic"],
     sections: [
       {
         id: "javascript",
         badge: "JS",
-        title: "JavaScript from Scratch",
+        title: "Section 1A · JavaScript from Scratch",
         description:
           "Variables, operators, functions, arrays, objects, JSON, regex, closures, ES6 classes, Event Loop & async/await.",
         lessonSlugs: [
@@ -90,7 +102,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       {
         id: "typescript",
         badge: "TS",
-        title: "TypeScript for QE / SDET",
+        title: "Section 1B · TypeScript for Playwright, Mobilewright & Promptfoo",
         description:
           "Static typing, tsconfig strict mode, interfaces vs. types, narrowing, discriminated unions, satisfies, .d.ts, Zod runtime validation, generics & utility types.",
         lessonSlugs: [
@@ -101,10 +113,24 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
           "ts-oop-pillars-classes-abstract-and-pom",
         ],
       },
+      {
+        id: "python",
+        badge: "Python",
+        title: "Section 2 · Python for QE, SDET & AI Evaluation (DeepEval)",
+        description:
+          "Python fundamentals, collections & comprehensions, yield generators & decorators, OOP & ABC, type hints & Pydantic, asyncio, pathlib/dotenv/uv, Pytest, httpx & structured logging.",
+        lessonSlugs: [
+          "python-fundamentals-collections-and-comprehensions",
+          "python-functions-generators-decorators-and-context",
+          "python-oop-type-hints-and-pydantic",
+          "python-async-files-env-and-packaging",
+          "python-pytest-httpx-and-logging",
+        ],
+      },
     ],
   },
   "playwright-e2e-automation": {
-    phase: "Phase 2 · Core Automation",
+    phase: "Web Automation",
     tools: ["UI", "API", "A11y", "PostgreSQL DB", "Hybrid", "Docker & GitHub Actions"],
     sections: [
       {
@@ -170,11 +196,11 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     ],
   },
   "api-validation-postman-swagger": {
-    phase: "Phase 2 · Core Automation",
+    phase: "API Engineering",
     tools: ["Postman", "Swagger / OpenAPI", "Newman"],
   },
   "non-functional-a11y-performance": {
-    phase: "Phase 3 · Non-Functional",
+    phase: "Non-Functional QE",
     tools: ["WCAG POUR", "axe-core & WAVE", "k6"],
     sections: [
       {
@@ -204,7 +230,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     ],
   },
   "database-qe-postgresql": {
-    phase: "Phase 3 · Data Integrity",
+    phase: "Database QE",
     tools: ["Basic -> Adv SQL", "PostgreSQL 16", "Node pg"],
     sections: [
       {
@@ -246,7 +272,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     ],
   },
   "cicd-github-actions-docker": {
-    phase: "Phase 4 · DevOps & Scale",
+    phase: "DevOps & CI/CD",
     tools: ["GitHub Actions", "Docker", "Quality Gates"],
     sections: [
       {
@@ -276,7 +302,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     ],
   },
   "cloud-qe-aws": {
-    phase: "Phase 4 · Cloud Engineering",
+    phase: "Cloud QE",
     tools: ["AWS", "IAM · S3 · CloudWatch", "RDS"],
   },
   "ai-driven-qe": {
@@ -312,51 +338,9 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       },
     ],
   },
-  "cypress-e2e-automation": {
-    phase: "Phase 2 · Core Automation (Elective)",
-    tools: ["Cypress", "cy.intercept()", "cy.session()", "cy.origin()", "cy.task() DB", "Component Testing"],
-    electiveOf: "playwright-e2e-automation",
-    sections: [
-      {
-        id: "cypress-core",
-        badge: "Core",
-        title: "Cypress Architecture, Command Queue & Resilient UI",
-        description:
-          "In-browser same-loop architecture, Time-Travel runner, asynchronous Command Queue & retry-ability, Shadow DOM, cy.origin() SSO, Custom Commands, App Actions & cy.session().",
-        lessonSlugs: [
-          "cypress-architecture-setup-and-runner",
-          "cypress-command-queue-retryability-and-aliases",
-          "cypress-locators-interactions-shadowdom-and-origin",
-          "cypress-custom-commands-pom-fixtures-and-sessions",
-        ],
-      },
-      {
-        id: "cypress-network-api-db",
-        badge: "Network & DB",
-        title: "Network Interception, API & PostgreSQL Hybrid Testing",
-        description:
-          "Deterministic spying and stubbing with cy.intercept(), negative/RBAC API testing via cy.request(), and bridging to Node.js PostgreSQL queries via cy.task().",
-        lessonSlugs: [
-          "cypress-network-intercept-stubbing-and-spying",
-          "cypress-api-request-and-task-db-validation",
-        ],
-      },
-      {
-        id: "cypress-component-ci",
-        badge: "CT, CI & Strategy",
-        title: "Component Testing, Accessibility, CI & Playwright Comparison",
-        description:
-          "Real-browser Component Testing (cy.mount), cypress-axe WCAG checks, Docker/GitHub Actions CI, and an objective Playwright vs. Cypress migration guide.",
-        lessonSlugs: [
-          "cypress-component-a11y-and-ci",
-          "playwright-vs-cypress-decision-and-migration",
-        ],
-      },
-    ],
-  },
   "mobile-testing-mobilewright": {
-    phase: "Phase 2 · Core Automation",
-    tools: ["Mobile QA Basics", "iOS & Android", "Mobilewright", "Mobile MCP"],
+    phase: "Mobile Automation",
+    tools: ["Mobile QA Basics", "mobilecli", "screen & device", "WebViews", "Mobile MCP"],
     sections: [
       {
         id: "mobile-qa-foundations",
@@ -375,12 +359,53 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
         badge: "Mobilewright",
         title: "Chapter 2 · Native iOS & Android Automation with Mobilewright",
         description:
-          "Why Mobilewright replaces legacy Appium, Playwright-style screen/device fixtures, accessibility-tree locators, swipes & app lifecycle, mobile CI/CD, cloud device farms, and AI-Driven Mobile MCP.",
+          "Driverless mobilecli architecture, screen & device fixtures, accessibility-tree locators, swipes, Deep Links, Hybrid WebViews, Inspector/Codegen, CI/Cloud & Mobile MCP.",
         lessonSlugs: [
           "mobilewright-architecture-vs-appium-and-setup",
           "mobilewright-screen-locators-and-touch-actions",
           "mobilewright-gestures-device-lifecycle-and-cross-platform",
           "mobile-cicd-cloud-devices-and-mobile-mcp",
+          "mobilewright-webviews-inspector-codegen-and-pom",
+        ],
+      },
+    ],
+  },
+  "ai-evaluation-deepeval": {
+    phase: "AI Evaluation",
+    tools: ["DeepEval", "Pytest", "RAG Metrics", "G-Eval & DAG", "Red Teaming"],
+    sections: [
+      {
+        id: "deepeval-core-metrics",
+        badge: "Core & Metrics",
+        title: "Section 1 · Architecture, Test Cases & Built-In Metrics",
+        description:
+          "Pytest unit testing with assert_test(), LLMTestCase & ConversationalTestCase, End-to-End/Component/Trajectory scopes, RAG, Multi-Turn & Safety metrics.",
+        lessonSlugs: [
+          "deepeval-core-architecture-and-test-cases",
+          "deepeval-rag-multiturn-and-safety-metrics",
+        ],
+      },
+      {
+        id: "deepeval-judges-datasets-agents",
+        badge: "Judges & Agents",
+        title: "Section 2 · G-Eval, Goldens, Synthesizer & Agentic Tracing",
+        description:
+          "Custom G-Eval & DAG metrics, BaseMetric & DeepEvalBaseLLM, Golden datasets & Synthesizer, @observe tracing, ToolCorrectness, simulation & MCP evals.",
+        lessonSlugs: [
+          "deepeval-geval-dag-custom-metrics-and-judges",
+          "deepeval-datasets-goldens-and-synthesizer",
+          "deepeval-tracing-agentic-multimodal-and-mcp",
+        ],
+      },
+      {
+        id: "deepeval-redteam-ci",
+        badge: "Red Team & CI",
+        title: "Section 3 · LLM Red Teaming, OWASP Compliance & CI Gates",
+        description:
+          "red_team() adversarial attacks, 40+ vulnerabilities, OWASP LLM 2025 & Agents 2026, YAML suites, caching (-c), async throttling & Confident AI.",
+        lessonSlugs: [
+          "deepeval-red-teaming-and-ai-security",
+          "deepeval-cicd-optimization-and-confident-ai",
         ],
       },
     ],

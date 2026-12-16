@@ -5,7 +5,7 @@ export const track06PostgresqlSql: SeedTrack = {
   title: "Database Engineering for QE / SDET (PostgreSQL)",
   description:
     "Complete Basic-to-Advanced SQL & PostgreSQL mastery for SDETs: SELECT/WHERE/NULL/ORDER BY, DDL/DML/Data Types/UPSERT, Aggregations/CASE/Dates, Relational Keys/ACID, ALL JOINs/Subqueries/UNION/CTEs, Window Functions, EXPLAIN ANALYZE, JSONB, Node pg validation & parallel teardown.",
-  orderIndex: 7,
+  orderIndex: 8,
   isPublished: true,
   lessons: [
     {
@@ -430,7 +430,7 @@ LIMIT 15;`,
     {
       slug: "postgresql-window-functions-explain-jsonb-and-isolation",
       title: "PostgreSQL 16 Core Mastery: Window Functions, EXPLAIN ANALYZE, JSONB + GIN & Isolation Levels",
-      orderIndex: 7,
+      orderIndex: 8,
       isPublished: true,
       contentMd: `# PostgreSQL 16 Mastery: Window Functions, \`EXPLAIN ANALYZE\`, \`JSONB\` & Isolation Levels
 

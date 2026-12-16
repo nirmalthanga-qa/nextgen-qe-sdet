@@ -49,7 +49,7 @@ export default async function RootLayout({
         </div>
 
         <footer className="border-t border-slate-200 bg-white pt-4 pb-20 text-[15px] font-medium text-slate-600 md:py-4 lg:text-base dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
-          <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-between gap-2.5 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-10 xl:px-12">
+          <div className="flex w-full flex-col items-center justify-between gap-2.5 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8 xl:px-10">
             <span className="text-base font-bold tracking-tight text-slate-900 lg:text-lg dark:text-white">
               NextGen{" "}
               <span className="bg-gradient-to-r from-indigo-600 to-emerald-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-emerald-400">

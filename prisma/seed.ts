@@ -9,7 +9,7 @@ import { hashPassword } from "../src/lib/password";
 import { track01QaFoundations } from "./curriculum/track01-qa-foundations";
 import { track02JsTs } from "./curriculum/track02-js-ts";
 import { track03Playwright } from "./curriculum/track03-playwright";
-import { track03bCypress } from "./curriculum/track03b-cypress";
+import { track03cDeepEval } from "./curriculum/track03c-deepeval";
 import { track04MobileMobilewright } from "./curriculum/track04-mobile-mobilewright";
 import { track04ApiPostmanSwagger } from "./curriculum/track04-api-postman-swagger";
 import { phase3Tracks } from "./curriculum/phase3-nonfunctional-data";
@@ -197,7 +197,7 @@ async function seedCurriculum(allTracks: SeedTrack[]) {
   await prisma.track.deleteMany({
     where: {
       slug: {
-        in: ["playwright-automation", "api-performance-devops"],
+        in: ["playwright-automation", "api-performance-devops", "cypress-e2e-automation"],
       },
     },
   });
@@ -314,6 +314,10 @@ async function seedRevisionItems() {
 }
 
 async function seedInterviewQuestions() {
+  await prisma.interviewQuestion.deleteMany({
+    where: { category: "Cypress E2E Automation" },
+  });
+
   const existing = await prisma.interviewQuestion.findMany({
     select: { id: true, category: true, question: true },
   });
@@ -474,8 +478,8 @@ async function main() {
     track01QaFoundations,
     track02JsTs,
     track03Playwright,
-    track03bCypress,
     track04MobileMobilewright,
+    track03cDeepEval,
     track04ApiPostmanSwagger,
     ...phase3Tracks,
     ...phase4Tracks,

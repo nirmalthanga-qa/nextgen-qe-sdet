@@ -204,30 +204,6 @@ export default async function TrackDetailPage({
           {track.description}
         </p>
 
-        {/* Step 03 Dual-Stream Sibling Switcher */}
-        {(track.slug === "playwright-e2e-automation" ||
-          track.slug === "cypress-e2e-automation") && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 text-xs sm:text-sm dark:border-indigo-900/70 dark:bg-indigo-950/40">
-            <span className="font-medium text-slate-800 dark:text-slate-200">
-              {track.slug === "playwright-e2e-automation"
-                ? "You are on the primary Step 03 Playwright stream. Working with or interviewing for a Cypress team?"
-                : "You are on the Step 03 Cypress elective stream. Want our primary Playwright-first curriculum?"}
-            </span>
-            <Link
-              href={
-                track.slug === "playwright-e2e-automation"
-                  ? "/tracks/cypress-e2e-automation"
-                  : "/tracks/playwright-e2e-automation"
-              }
-              className="inline-flex items-center gap-1.5 font-semibold text-indigo-700 hover:underline dark:text-indigo-300"
-            >
-              {track.slug === "playwright-e2e-automation"
-                ? "Switch to Cypress Elective Stream →"
-                : "Switch to Playwright Primary Stream →"}
-            </Link>
-          </div>
-        )}
-
         {/* Quick-Jump Pillar Pills when Track has structured sections (e.g. Playwright UI/API/A11y/DB/Hybrid/CI) */}
         {groupedSections && (
           <nav

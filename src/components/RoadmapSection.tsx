@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -43,16 +42,10 @@ export function RoadmapSection({
   isSignedIn,
   headingAs = "h1",
 }: RoadmapSectionProps) {
-  const [step03Stream, setStep03Stream] = useState<"playwright" | "cypress">(
-    "playwright"
-  );
-
   const completedSet = new Set(completedLessonIds);
   const numberedTracks = tracks.filter(
     (t) => !isCapstoneTrack(t.slug) && !isElectiveStreamTrack(t.slug)
   );
-  const cypressTrack =
-    tracks.find((t) => t.slug === "cypress-e2e-automation") ?? null;
   const capstoneTrack = tracks.find((t) => isCapstoneTrack(t.slug)) ?? null;
 
   const totalLessons = tracks.reduce((sum, t) => sum + t.lessons.length, 0);
@@ -83,33 +76,29 @@ export function RoadmapSection({
         <div>
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-            Interactive Career Roadmap
+            Structured Learning Steps
           </p>
           <HeadingTag
             id="roadmap-heading"
             className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl dark:text-white"
           >
-            Your Path from QA Foundations to AI-Driven QE
+            Your Path from QE Concepts to AI-Driven QE
           </HeadingTag>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-            Follow the {numberedTracks.length} progressive engineering milestones to reach the{" "}
+            Follow the {numberedTracks.length} progressive engineering steps —
+            from{" "}
+            <strong className="font-semibold text-slate-900 dark:text-white">
+              ISTQB CTFL, TAE &amp; CT-AI
+            </strong>{" "}
+            through{" "}
+            <strong className="font-semibold text-slate-900 dark:text-white">
+              TypeScript, Python, Playwright, Mobilewright &amp; DeepEval
+            </strong>{" "}
+            to the{" "}
             <strong className="font-semibold text-slate-900 dark:text-white">
               AI-Driven QE Capstone
             </strong>
-            . At Step 03, start with our primary{" "}
-            <strong className="font-semibold text-indigo-700 dark:text-indigo-300">
-              Playwright
-            </strong>{" "}
-            stream or switch to the{" "}
-            <strong className="font-semibold text-emerald-700 dark:text-emerald-300">
-              Cypress
-            </strong>{" "}
-            elective stream — then level up into native iOS &amp; Android testing
-            with{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
-              Mobilewright
-            </strong>{" "}
-            at Step 04.
+            .
           </p>
         </div>
 
@@ -154,35 +143,27 @@ export function RoadmapSection({
 
       {/* Visual Connected Roadmap Spine */}
       <div className="relative mt-10">
-        {/* Continuous vertical road line: left rail on mobile, center spine on lg+ */}
+        {/* Continuous vertical road line */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-4 bottom-8 left-5 w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-indigo-500 via-indigo-400/80 to-emerald-500 lg:left-1/2 dark:from-indigo-500 dark:via-indigo-400/60 dark:to-emerald-400"
         />
 
-        {/* Start Marker Pill (Desktop) */}
+        {/* Start Marker Pill */}
         <div className="mb-6 hidden justify-center lg:flex">
           <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-4 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700 shadow-sm dark:border-indigo-800 dark:bg-slate-900 dark:text-indigo-300">
             Start Journey
           </span>
         </div>
 
-        {/* 8 Numbered Milestones */}
+        {/* Numbered Steps */}
         <ol className="space-y-6 lg:space-y-8">
           {numberedTracks.map((track, idx) => {
             const stepNum = String(idx + 1).padStart(2, "0");
-            const isDualStreamStep =
-              track.slug === "playwright-e2e-automation" &&
-              cypressTrack !== null;
-            const activeTrack =
-              isDualStreamStep && step03Stream === "cypress" && cypressTrack
-                ? cypressTrack
-                : track;
-
-            const meta = getTrackMeta(activeTrack.slug);
+            const meta = getTrackMeta(track.slug);
             const isLeft = idx % 2 === 0;
-            const trackTotal = activeTrack.lessons.length;
-            const trackDone = activeTrack.lessons.filter((l) =>
+            const trackTotal = track.lessons.length;
+            const trackDone = track.lessons.filter((l) =>
               completedSet.has(l.id)
             ).length;
             const trackPct =
@@ -195,7 +176,7 @@ export function RoadmapSection({
                 key={track.id}
                 className="relative pl-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:pl-0"
               >
-                {/* Milestone Medallion Node on the Spine */}
+                {/* Step Medallion Node */}
                 <div
                   aria-hidden="true"
                   className={`absolute top-6 left-5 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-4 font-mono text-xs font-extrabold shadow-md transition lg:top-1/2 lg:left-1/2 lg:-translate-y-1/2 ${
@@ -213,7 +194,7 @@ export function RoadmapSection({
                   )}
                 </div>
 
-                {/* Horizontal connector arm from center spine to card (Desktop) */}
+                {/* Horizontal connector arm */}
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute top-1/2 hidden h-0.5 w-6 -translate-y-1/2 bg-indigo-300 lg:block dark:bg-indigo-700 ${
@@ -221,7 +202,7 @@ export function RoadmapSection({
                   }`}
                 />
 
-                {/* Milestone Card */}
+                {/* Step Card */}
                 <div
                   className={
                     isLeft
@@ -229,17 +210,7 @@ export function RoadmapSection({
                       : "lg:col-start-2 lg:pl-2"
                   }
                 >
-                  <article
-                    data-testid={
-                      isDualStreamStep ? "step-03-dual-stream-card" : undefined
-                    }
-                    className={`group rounded-2xl border bg-white p-5 shadow-sm transition hover:shadow-md dark:bg-slate-900 ${
-                      isDualStreamStep
-                        ? "border-indigo-300 hover:border-indigo-500 dark:border-indigo-800 dark:hover:border-indigo-500"
-                        : "border-slate-200 hover:border-indigo-400 dark:border-slate-800 dark:hover:border-indigo-500/80"
-                    }`}
-                  >
-                    {/* Top Row: Phase + Status */}
+                  <article className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/80">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                         Step {stepNum} · {meta.phase}
@@ -257,78 +228,18 @@ export function RoadmapSection({
                       </span>
                     </div>
 
-                    {/* Step 03 Dual-Stream Switcher (Playwright Primary vs. Cypress Elective) */}
-                    {isDualStreamStep && (
-                      <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-700/80 dark:bg-slate-800/60">
-                        <p className="mb-2 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
-                          Choose Your Step 03 E2E Automation Stream:
-                        </p>
-                        <div
-                          role="group"
-                          aria-label="Step 03 automation framework stream"
-                          className="grid grid-cols-1 gap-2 sm:grid-cols-2"
-                        >
-                          <button
-                            type="button"
-                            onClick={() => setStep03Stream("playwright")}
-                            aria-pressed={step03Stream === "playwright"}
-                            className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition ${
-                              step03Stream === "playwright"
-                                ? "border-indigo-600 bg-indigo-600 text-white shadow-xs dark:border-indigo-500 dark:bg-indigo-500"
-                                : "border-slate-300 bg-white text-slate-800 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500"
-                            }`}
-                          >
-                            <span>Playwright</span>
-                            <span
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                                step03Stream === "playwright"
-                                  ? "bg-indigo-900 text-indigo-100"
-                                  : "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200"
-                              }`}
-                            >
-                              Primary
-                            </span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => setStep03Stream("cypress")}
-                            aria-pressed={step03Stream === "cypress"}
-                            className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition ${
-                              step03Stream === "cypress"
-                                ? "border-emerald-700 bg-emerald-700 text-white shadow-xs dark:border-emerald-500 dark:bg-emerald-700"
-                                : "border-slate-300 bg-white text-slate-800 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-500"
-                            }`}
-                          >
-                            <span>Cypress</span>
-                            <span
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                                step03Stream === "cypress"
-                                  ? "bg-emerald-950 text-emerald-100"
-                                  : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
-                              }`}
-                            >
-                              Elective
-                            </span>
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Title & Description */}
                     <h3 className="mt-3 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
                       <Link
-                        href={`/tracks/${activeTrack.slug}`}
+                        href={`/tracks/${track.slug}`}
                         className="hover:text-indigo-600 dark:hover:text-indigo-400"
                       >
-                        {activeTrack.title}
+                        {track.title}
                       </Link>
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {activeTrack.description}
+                      {track.description}
                     </p>
 
-                    {/* Tool Stack Pills */}
                     {meta.tools.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {meta.tools.map((tool) => (
@@ -342,7 +253,6 @@ export function RoadmapSection({
                       </div>
                     )}
 
-                    {/* Per-Track Progress Element */}
                     <div className="mt-4">
                       <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
                         <span>Track progress</span>
@@ -358,15 +268,14 @@ export function RoadmapSection({
                       </div>
                     </div>
 
-                    {/* Direct Clickable Lesson Links (compact preview of first 3 + link for more) */}
-                    {activeTrack.lessons.length > 0 && (
+                    {track.lessons.length > 0 && (
                       <ul className="mt-3.5 space-y-1.5 border-t border-slate-200/80 pt-3 dark:border-slate-800">
-                        {activeTrack.lessons.slice(0, 3).map((lesson) => {
+                        {track.lessons.slice(0, 3).map((lesson) => {
                           const done = completedSet.has(lesson.id);
                           return (
                             <li key={lesson.id}>
                               <Link
-                                href={`/tracks/${activeTrack.slug}/${lesson.slug}`}
+                                href={`/tracks/${track.slug}/${lesson.slug}`}
                                 className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-indigo-50/70 hover:text-indigo-700 sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300"
                               >
                                 <span className="flex min-w-0 items-center gap-2">
@@ -388,37 +297,34 @@ export function RoadmapSection({
                             </li>
                           );
                         })}
-                        {activeTrack.lessons.length > 3 && (
+                        {track.lessons.length > 3 && (
                           <li className="pt-0.5">
                             <Link
-                              href={`/tracks/${activeTrack.slug}`}
+                              href={`/tracks/${track.slug}`}
                               className="inline-flex items-center gap-1 px-2 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
                             >
-                              + {activeTrack.lessons.length - 3} more{" "}
-                              {activeTrack.lessons.length - 3 === 1
+                              + {track.lessons.length - 3} more{" "}
+                              {track.lessons.length - 3 === 1
                                 ? "lesson"
                                 : "lessons"}{" "}
-                              in Milestone {stepNum} →
+                              in Step {stepNum} →
                             </Link>
                           </li>
                         )}
                       </ul>
                     )}
 
-                    {/* Card Footer Link */}
                     <div className="mt-3.5 flex items-center justify-between border-t border-slate-200/80 pt-3 dark:border-slate-800">
                       <Link
-                        href={`/tracks/${activeTrack.slug}`}
+                        href={`/tracks/${track.slug}`}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 sm:text-sm dark:text-indigo-400 dark:hover:text-indigo-300"
                       >
-                        {isDualStreamStep
-                          ? `Open ${step03Stream === "cypress" ? "Cypress" : "Playwright"} Stream`
-                          : `Open Milestone ${stepNum}`}
+                        Open Step {stepNum}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
-                      {activeTrack.lessons[0] && (
+                      {track.lessons[0] && (
                         <Link
-                          href={`/tracks/${activeTrack.slug}/${activeTrack.lessons[0].slug}`}
+                          href={`/tracks/${track.slug}/${track.lessons[0].slug}`}
                           className="text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
                         >
                           Jump to Lesson →
@@ -432,7 +338,7 @@ export function RoadmapSection({
           })}
         </ol>
 
-        {/* Unnumbered Final Goal / Capstone Destination: AI-Driven QE */}
+        {/* Final Goal / Capstone Destination */}
         {capstoneTrack && (() => {
           const meta = getTrackMeta(capstoneTrack.slug);
           const capTotal = capstoneTrack.lessons.length;
@@ -444,7 +350,6 @@ export function RoadmapSection({
 
           return (
             <div className="relative mt-10 pl-12 lg:mt-12 lg:pl-0">
-              {/* Arrival Trophy Node */}
               <div
                 aria-hidden="true"
                 className="absolute top-6 left-5 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-4 border-emerald-200 bg-gradient-to-br from-indigo-600 to-emerald-600 text-white shadow-lg lg:static lg:mx-auto lg:mb-4 lg:translate-x-0 dark:border-emerald-900"
@@ -486,7 +391,6 @@ export function RoadmapSection({
                   ))}
                 </div>
 
-                {/* Capstone Progress Bar */}
                 <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all"

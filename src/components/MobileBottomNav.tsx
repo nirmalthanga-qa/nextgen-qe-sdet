@@ -23,7 +23,7 @@ export function MobileBottomNav({ user }: MobileBottomNavProps) {
     { href: "/", label: "Home", icon: Home, active: pathname === "/" },
     {
       href: "/roadmap",
-      label: "Roadmap",
+      label: "Learn",
       icon: Compass,
       active: pathname === "/roadmap" || pathname.startsWith("/tracks"),
     },

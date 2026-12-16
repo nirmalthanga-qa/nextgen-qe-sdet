@@ -5,7 +5,7 @@ export const track04ApiPostmanSwagger: SeedTrack = {
   title: "API Validation & Documentation (Postman & Swagger UI)",
   description:
     "Master REST & HTTP internals, headers/caching/pagination/CORS, OpenAPI 3.0 / Swagger contracts, Postman CRUD chaining & negative testing, AuthN/AuthZ (API Keys, JWT, OAuth 2.0, Cookies), JSON Schema validation, GraphQL/Webhooks, and Newman CI.",
-  orderIndex: 5,
+  orderIndex: 6,
   isPublished: true,
   lessons: [
     {
@@ -291,7 +291,7 @@ pm.test('Creates track (201) and chains createdTrackId to PATCH/DELETE', () => {
     {
       slug: "api-authentication-deep-dive",
       title: "API Authentication Patterns: API Keys, Basic Auth, JWT, OAuth 2.0 & Cookies",
-      orderIndex: 5,
+      orderIndex: 6,
       isPublished: true,
       contentMd: `# API Authentication Patterns Every QA Engineer Must Know
 

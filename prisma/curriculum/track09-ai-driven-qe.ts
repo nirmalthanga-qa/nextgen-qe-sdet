@@ -5,7 +5,7 @@ export const track09AiDrivenQe: SeedTrack = {
   title: "AI-Driven Quality Engineering",
   description:
     "Final Capstone Goal: Design and ship grounded AI testing systems—LLM prompt engineering, structured JSON/Zod outputs, pgvector RAG over specs & POMs, Playwright MCP (@playwright/mcp), Planner/Generator/Healer agents, n8n CI triage workflows, Guardrails/HITL, and AI Evals.",
-  orderIndex: 10,
+  orderIndex: 11,
   isPublished: true,
   lessons: [
     {

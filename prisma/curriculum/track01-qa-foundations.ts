@@ -1,10 +1,11 @@
 import type { SeedTrack } from "./types";
+import { track01CtAiLessons } from "./track01-istqb-ctai";
 
 export const track01QaFoundations: SeedTrack = {
   slug: "qa-foundations",
-  title: "Software QA Foundations & ISTQB",
+  title: "Software Quality Engineering Concepts",
   description:
-    "Deep, visual mastery of Web/DevTools fundamentals, testing levels & ISTQB techniques, crisp test cases & bug triage, Agile Scrum end-to-end sprints, Kanban vs. Scrum in Jira (Stories, Estimation, Velocity, Zephyr), and SAFe PI Planning connected to team-level Scrum.",
+    "Structured around ISTQB CTFL v4.0 (all 6 chapters), ISTQB Test Automation Engineering CTAL-TAE v2.0 (all 7 chapters + gTAA), and ISTQB AI Testing CT-AI v2.0 (all 7 chapters)—plus Web/DevTools, Agile Scrum, Jira & SAFe.",
   orderIndex: 1,
   isPublished: true,
   lessons: [
@@ -941,5 +942,6 @@ Rule of Thumb: >= 14/20 -> Strong Automation Candidate | 10-13 -> Selective | < 
         ],
       },
     },
+    ...track01CtAiLessons,
   ],
 };

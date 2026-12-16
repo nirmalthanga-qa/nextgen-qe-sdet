@@ -1,7 +1,7 @@
 import { expect, test } from "../../fixtures";
 
 test.describe("Learner UI Core Journeys @smoke", () => {
-  test("homepage compares Selenium Java vs modern JS frameworks, runs live search, and links to Roadmap", async ({
+  test("homepage renders Structured Steps Roadmap diagram, external right-side labs, header search, and theme toggle", async ({
     page,
   }) => {
     await page.goto("/");
@@ -9,28 +9,36 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /Why Modern Quality Engineering Runs on JavaScript & TypeScript/i,
+        name: /Master Modern Quality Engineering, Step by Step/i,
       })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", {
-        name: /Legacy Selenium \+ Java vs\. Modern JS\/TS Frameworks/i,
-      })
+      page.getByRole("heading", { name: /Structured Steps Roadmap/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", {
-        name: /6 Pros of Modern JavaScript & TypeScript Automation Tools/i,
-      })
+      page.getByRole("heading", { name: /Interactive Labs & Docs/i })
     ).toBeVisible();
 
-    // Centralized live search with persistent quick chips
-    await page.getByRole("button", { name: "Playwright", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Tracks & Lessons" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Interview Questions" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Revision Guide Concepts" })).toBeVisible();
+    // Right-side external lab links
+    const labsPanel = page.getByRole("complementary", {
+      name: /Interactive Labs & Docs/i,
+    });
+    for (const label of ["AI Lab", "Playground", "API Docs"]) {
+      await expect(
+        labsPanel.getByRole("link", { name: new RegExp(label, "i") })
+      ).toHaveAttribute("target", "_blank");
+    }
 
-    // Quick chip remains visible for 1-click switching
-    await expect(page.getByRole("button", { name: "Docker", exact: true })).toBeVisible();
+    // Header search bar (desktop)
+    const searchInput = page.getByRole("searchbox", {
+      name: /Search platform topics and features/i,
+    });
+    if (await searchInput.isVisible()) {
+      await searchInput.fill("Playwright");
+      await expect(
+        page.getByRole("region", { name: "Search results" })
+      ).toBeVisible();
+    }
 
     // Light / Dark theme toggle updates root html class
     const themeBtn = page.getByRole("button", { name: /Switch to (dark|light) mode/i });
@@ -64,14 +72,12 @@ test.describe("Learner UI Core Journeys @smoke", () => {
       .poll(async () => page.evaluate(() => window.scrollY), { timeout: 5000 })
       .toBeLessThan(20);
 
-    // Bottom Roadmap CTA navigates to dedicated /roadmap page
-    await page
-      .getByRole("link", { name: /Explore the Full Learning Roadmap/i })
-      .click();
+    // Start Learning Path CTA navigates to /roadmap
+    await page.getByRole("link", { name: /Start Learning Path/i }).click();
     await expect(page).toHaveURL(/\/roadmap$/);
   });
 
-  test("Roadmap renders connected milestones and switches Step 03 between Playwright (Primary) and Cypress (Elective)", async ({
+  test("Roadmap renders ISTQB Step 1, TypeScript/Python Step 2, Mobilewright, and DeepEval AI Evaluation", async ({
     page,
   }) => {
     await page.goto("/roadmap");
@@ -79,41 +85,27 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /Your Path from QA Foundations to AI-Driven QE/i,
+        name: /Your Path from QE Concepts to AI-Driven QE/i,
       })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Software Quality Engineering Concepts/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Pick a Programming Language \(TypeScript & Python\)/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /AI Evaluation Engineering \(DeepEval · Python\)/i })
     ).toBeVisible();
     await expect(page.getByText("Final Goal · Capstone")).toBeVisible();
 
-    const step03Card = page.getByTestId("step-03-dual-stream-card");
-    const playwrightBtn = step03Card.getByRole("button", { name: /Playwright/i });
-    const cypressBtn = step03Card.getByRole("button", { name: /Cypress/i });
-
-    // Defaults to Playwright (Primary)
-    await expect(playwrightBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(cypressBtn).toHaveAttribute("aria-pressed", "false");
+    // Verify Step 1 ISTQB CT-AI v2.0 section
+    await page.goto("/tracks/qa-foundations");
     await expect(
-      step03Card.getByRole("link", { name: /Open Playwright Stream/i })
+      page.getByRole("heading", { name: /ISTQB Certified Tester AI Testing \(CT-AI v2\.0\)/i })
     ).toBeVisible();
 
-    // Switch Step 03 to Cypress Elective stream
-    await cypressBtn.click();
-    await expect(cypressBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(playwrightBtn).toHaveAttribute("aria-pressed", "false");
-    await expect(
-      step03Card.getByRole("link", { name: /Open Cypress Stream/i })
-    ).toHaveAttribute("href", "/tracks/cypress-e2e-automation");
-
-    // Open Cypress track and verify official curriculum lessons render
-    await step03Card.getByRole("link", { name: /Open Cypress Stream/i }).click();
-    await expect(page).toHaveURL(/\/tracks\/cypress-e2e-automation$/);
-    await expect(
-      page.getByRole("heading", { level: 1, name: /Cypress Stream/i })
-    ).toBeVisible();
-    await expect(
-      page.getByText(/Network Control with cy\.intercept\(\)/i)
-    ).toBeVisible();
-
-    // Verify Step 04 Mobile Testing & Mobilewright track renders both chapters
+    // Verify Step 3 Mobile Testing & Mobilewright chapters
     await page.goto("/tracks/mobile-testing-mobilewright");
     await expect(
       page.getByRole("heading", { level: 1, name: /Mobile Testing & Native App Automation/i })
@@ -121,8 +113,11 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     await expect(
       page.getByRole("heading", { name: /Chapter 1 · Mobile QA Foundations/i })
     ).toBeVisible();
+
+    // Verify DeepEval track
+    await page.goto("/tracks/ai-evaluation-deepeval");
     await expect(
-      page.getByRole("heading", { name: /Chapter 2 · Native iOS & Android Automation with Mobilewright/i })
+      page.getByRole("heading", { level: 1, name: /AI Evaluation Engineering \(DeepEval/i })
     ).toBeVisible();
   });
 

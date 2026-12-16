@@ -2,7 +2,6 @@ import type { Difficulty } from "../../src/generated/prisma/client";
 import { interviewQuestionsPart1 } from "./interview-questions-part1";
 import { interviewQuestionsPart2 } from "./interview-questions-part2";
 import { interviewQuestionsPart3 } from "./interview-questions-part3";
-import { interviewQuestionsCypress } from "./interview-questions-cypress";
 import { interviewQuestionsMobile } from "./interview-questions-mobile";
 
 export interface SeedInterviewQuestion {
@@ -350,7 +349,6 @@ export const seedInterviewQuestionsList: SeedInterviewQuestion[] = [
   ...coreInterviewQuestions,
   ...interviewQuestionsPart1,
   ...interviewQuestionsPart2,
-  ...interviewQuestionsCypress,
   ...interviewQuestionsMobile,
   ...interviewQuestionsPart3,
 ];

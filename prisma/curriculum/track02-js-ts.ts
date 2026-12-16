@@ -1,10 +1,11 @@
 import type { SeedTrack } from "./types";
+import { track02PythonLessons } from "./track02-python";
 
 export const track02JsTs: SeedTrack = {
   slug: "javascript-typescript",
-  title: "JavaScript & TypeScript for QE / SDET",
+  title: "Pick a Programming Language (TypeScript & Python)",
   description:
-    "True from-scratch beginner path to Senior SDET mastery with visual diagrams, comparison tables, and hands-on examples: JS fundamentals, functions, arrays, objects, Event Loop & async/await, then strict TypeScript, narrowing, Zod, generics, and utility types.",
+    "Master TypeScript/JavaScript for Playwright (Web), Mobilewright (Mobile), and Promptfoo CLI—plus Python (Pytest, Pydantic, Asyncio) as the primary language for AI Evaluation with DeepEval.",
   orderIndex: 2,
   isPublished: true,
   lessons: [
@@ -976,5 +977,6 @@ async function smokeCheckPage(targetPage: BasePage): Promise<void> {
         ],
       },
     },
+    ...track02PythonLessons,
   ],
 };

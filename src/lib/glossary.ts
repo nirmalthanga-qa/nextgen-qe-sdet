@@ -826,7 +826,28 @@ export const QE_GLOSSARY: VocabEntry[] = [
     domain: "AI Security",
     meaning:
       "Adversarial QA testing where malicious text tries to hijack an AI app's instructions to leak hidden system prompts, secrets, or another user's private RAG data.",
-    patterns: ["prompt injection", "red-teaming", "jailbreak"],
+    patterns: ["prompt injection", "red-teaming", "jailbreak", "red_team"],
+  },
+  {
+    term: "Confusion Matrix, Precision & Recall",
+    domain: "ISTQB CT-AI",
+    meaning:
+      "Precision measures how many positive predictions were actually right (avoids false alarms); Recall measures how many real positives were caught (avoids missed defects).",
+    patterns: ["confusion matrix", "precision", "recall", "f1-score"],
+  },
+  {
+    term: "Pydantic & Pytest Fixtures (yield)",
+    domain: "Python QE",
+    meaning:
+      "Pydantic validates JSON payloads at runtime in Python (like Zod in TypeScript); Pytest `yield` fixtures run setup before `yield` and guaranteed teardown afterward.",
+    patterns: ["pydantic", "conftest.py", "pytest"],
+  },
+  {
+    term: "DeepEval (G-Eval & DAG Metrics)",
+    domain: "AI Evaluation",
+    meaning:
+      "A Pytest-native LLM evaluation framework scoring `LLMTestCase` outputs using RAG metrics, plain-English `GEval` judges, `DAGMetric` trees, and OWASP Red Teaming.",
+    patterns: ["deepeval", "g-eval", "geval", "dagmetric", "llmtestcase"],
   },
 ];
 
