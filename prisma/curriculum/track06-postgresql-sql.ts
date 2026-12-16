@@ -5,7 +5,7 @@ export const track06PostgresqlSql: SeedTrack = {
   title: "Database Engineering for QE / SDET (PostgreSQL)",
   description:
     "Complete Basic-to-Advanced SQL & PostgreSQL mastery for SDETs: SELECT/WHERE/NULL/ORDER BY, DDL/DML/Data Types/UPSERT, Aggregations/CASE/Dates, Relational Keys/ACID, ALL JOINs/Subqueries/UNION/CTEs, Window Functions, EXPLAIN ANALYZE, JSONB, Node pg validation & parallel teardown.",
-  orderIndex: 8,
+  orderIndex: 7,
   isPublished: true,
   lessons: [
     {
@@ -430,7 +430,7 @@ LIMIT 15;`,
     {
       slug: "postgresql-window-functions-explain-jsonb-and-isolation",
       title: "PostgreSQL 16 Core Mastery: Window Functions, EXPLAIN ANALYZE, JSONB + GIN & Isolation Levels",
-      orderIndex: 8,
+      orderIndex: 7,
       isPublished: true,
       contentMd: `# PostgreSQL 16 Mastery: Window Functions, \`EXPLAIN ANALYZE\`, \`JSONB\` & Isolation Levels
 
@@ -482,7 +482,7 @@ WHERE email = 'admin@nextgenqe.dev';`,
     {
       slug: "parameterized-sql-and-node-pg",
       title: "Parameterized Queries ($1) & PostgreSQL Validation in Node.js (pg)",
-      orderIndex: 8,
+      orderIndex: 7,
       isPublished: true,
       contentMd: `# Parameterized Queries & PostgreSQL Validation in Node.js
 

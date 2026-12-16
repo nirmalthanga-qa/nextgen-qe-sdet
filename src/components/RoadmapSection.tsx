@@ -1,19 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import {
   ArrowRight,
+  Bot,
   Check,
   CheckCircle2,
-  Flag,
-  Sparkles,
-  Trophy,
+  Compass,
+  ShieldCheck,
 } from "lucide-react";
-import {
-  getTrackMeta,
-  isCapstoneTrack,
-  isElectiveStreamTrack,
-} from "@/lib/trackMeta";
+import { getTrackLearningPath, getTrackMeta } from "@/lib/trackMeta";
 
 export interface RoadmapTrack {
   id: string;
@@ -33,6 +30,7 @@ interface RoadmapSectionProps {
   tracks: RoadmapTrack[];
   completedLessonIds: string[];
   isSignedIn: boolean;
+  initialPath?: "traditional" | "ai-eval";
   headingAs?: "h1" | "h2";
 }
 
@@ -40,16 +38,32 @@ export function RoadmapSection({
   tracks,
   completedLessonIds,
   isSignedIn,
+  initialPath = "traditional",
   headingAs = "h1",
 }: RoadmapSectionProps) {
-  const completedSet = new Set(completedLessonIds);
-  const numberedTracks = tracks.filter(
-    (t) => !isCapstoneTrack(t.slug) && !isElectiveStreamTrack(t.slug)
+  const [activePath, setActivePath] = useState<"traditional" | "ai-eval">(
+    initialPath
   );
-  const capstoneTrack = tracks.find((t) => isCapstoneTrack(t.slug)) ?? null;
 
-  const totalLessons = tracks.reduce((sum, t) => sum + t.lessons.length, 0);
-  const completedLessonsTotal = tracks.reduce(
+  const completedSet = new Set(completedLessonIds);
+
+  const traditionalTracks = tracks.filter(
+    (t) =>
+      getTrackLearningPath(t.slug) === "traditional" &&
+      t.slug !== "cloud-qe-aws"
+  );
+  const aiEvalTracks = tracks.filter(
+    (t) => getTrackLearningPath(t.slug) === "ai-eval"
+  );
+
+  const visibleTracks =
+    activePath === "traditional" ? traditionalTracks : aiEvalTracks;
+
+  const totalLessons = visibleTracks.reduce(
+    (sum, t) => sum + t.lessons.length,
+    0
+  );
+  const completedLessonsTotal = visibleTracks.reduce(
     (sum, t) =>
       sum + t.lessons.filter((l) => completedSet.has(l.id)).length,
     0
@@ -58,7 +72,7 @@ export function RoadmapSection({
     totalLessons > 0
       ? Math.round((completedLessonsTotal / totalLessons) * 100)
       : 0;
-  const completedTracksCount = tracks.filter(
+  const completedTracksCount = visibleTracks.filter(
     (t) =>
       t.lessons.length > 0 && t.lessons.every((l) => completedSet.has(l.id))
   ).length;
@@ -69,44 +83,41 @@ export function RoadmapSection({
     <section
       id="roadmap"
       aria-labelledby="roadmap-heading"
-      className="mx-auto max-w-6xl scroll-mt-20"
+      className="w-full scroll-mt-20"
     >
-      {/* Section Header + Overall Roadmap Progress Card */}
+      {/* Header + Progress Summary */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-            Structured Learning Steps
+            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+            Two Structured Learning Paths
           </p>
           <HeadingTag
             id="roadmap-heading"
             className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl dark:text-white"
           >
-            Your Path from QE Concepts to AI-Driven QE
+            Learn Quality Engineering &amp; AI Evaluation
           </HeadingTag>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-            Follow the {numberedTracks.length} progressive engineering steps —
-            from{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
-              ISTQB CTFL, TAE &amp; CT-AI
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+            Choose between{" "}
+            <strong className="font-semibold text-indigo-700 dark:text-indigo-300">
+              Traditional Quality Engineering ({traditionalTracks.length} Steps)
             </strong>{" "}
-            through{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
-              TypeScript, Python, Playwright, Mobilewright &amp; DeepEval
-            </strong>{" "}
-            to the{" "}
-            <strong className="font-semibold text-slate-900 dark:text-white">
-              AI-Driven QE Capstone
+            and{" "}
+            <strong className="font-semibold text-emerald-700 dark:text-emerald-300">
+              AI Evaluation &amp; Agentic Quality ({aiEvalTracks.length} Steps)
             </strong>
             .
           </p>
         </div>
 
-        {/* Overall Progress Tracker */}
+        {/* Selected Path Progress Tracker */}
         <div className="w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:w-96 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-2 text-xs font-semibold">
             <span className="text-slate-700 dark:text-slate-200">
-              Overall Roadmap Progress
+              {activePath === "traditional"
+                ? "Traditional QE Progress"
+                : "AI Evaluation Path Progress"}
             </span>
             <span className="text-indigo-600 dark:text-indigo-400">
               {overallPct}% · {completedLessonsTotal}/{totalLessons} lessons
@@ -114,7 +125,7 @@ export function RoadmapSection({
           </div>
           <div
             role="progressbar"
-            aria-label="Overall roadmap completion"
+            aria-label="Selected learning path completion"
             aria-valuenow={overallPct}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -127,7 +138,7 @@ export function RoadmapSection({
           </div>
           <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span>
-              {completedTracksCount}/{tracks.length} tracks completed
+              {completedTracksCount}/{visibleTracks.length} steps completed
             </span>
             {!isSignedIn && (
               <Link
@@ -141,24 +152,97 @@ export function RoadmapSection({
         </div>
       </div>
 
-      {/* Visual Connected Roadmap Spine */}
+      {/* Interactive 2-Path Selector */}
+      <div
+        role="tablist"
+        aria-label="Choose learning path"
+        className="mt-6 grid gap-4 md:grid-cols-2"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activePath === "traditional"}
+          onClick={() => setActivePath("traditional")}
+          className={`flex items-start gap-4 rounded-2xl border-2 p-5 text-left transition ${
+            activePath === "traditional"
+              ? "border-indigo-600 bg-indigo-50/70 shadow-sm dark:border-indigo-500 dark:bg-indigo-950/40"
+              : "border-slate-200 bg-white hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+          }`}
+        >
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white dark:bg-indigo-500">
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                Path 1 · {traditionalTracks.length} Steps
+              </span>
+              <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+                TypeScript · Playwright · Mobilewright
+              </span>
+            </div>
+            <h2 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
+              Traditional Quality Engineering
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              ISTQB CTFL &amp; CTAL-TAE, TypeScript, Playwright, Mobilewright,
+              Postman/Swagger, A11y &amp; k6, PostgreSQL, Git, Docker &amp; CI/CD,
+              and AI-Driven QE.
+            </p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activePath === "ai-eval"}
+          onClick={() => setActivePath("ai-eval")}
+          className={`flex items-start gap-4 rounded-2xl border-2 p-5 text-left transition ${
+            activePath === "ai-eval"
+              ? "border-emerald-600 bg-emerald-50/70 shadow-sm dark:border-emerald-500 dark:bg-emerald-950/40"
+              : "border-slate-200 bg-white hover:border-emerald-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
+          }`}
+        >
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white dark:bg-emerald-600">
+            <Bot className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                Path 2 · {aiEvalTracks.length} Steps
+              </span>
+              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+                Python · DeepEval · Promptfoo
+              </span>
+            </div>
+            <h2 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
+              AI Evaluation &amp; Agentic Quality
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              ISTQB CT-AI v2.0, Python (Pytest, Pydantic, Asyncio), and AI
+              Evaluation with DeepEval (Python) &amp; Promptfoo (TypeScript CLI).
+            </p>
+          </div>
+        </button>
+      </div>
+
+      {/* Connected Step Spine for Active Path */}
       <div className="relative mt-10">
-        {/* Continuous vertical road line */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-4 bottom-8 left-5 w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-indigo-500 via-indigo-400/80 to-emerald-500 lg:left-1/2 dark:from-indigo-500 dark:via-indigo-400/60 dark:to-emerald-400"
         />
 
-        {/* Start Marker Pill */}
         <div className="mb-6 hidden justify-center lg:flex">
           <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-4 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700 shadow-sm dark:border-indigo-800 dark:bg-slate-900 dark:text-indigo-300">
-            Start Journey
+            {activePath === "traditional"
+              ? "Path 1 · Traditional Quality Engineering"
+              : "Path 2 · AI Evaluation & Agentic Quality"}
           </span>
         </div>
 
-        {/* Numbered Steps */}
         <ol className="space-y-6 lg:space-y-8">
-          {numberedTracks.map((track, idx) => {
+          {visibleTracks.map((track, idx) => {
             const stepNum = String(idx + 1).padStart(2, "0");
             const meta = getTrackMeta(track.slug);
             const isLeft = idx % 2 === 0;
@@ -176,7 +260,6 @@ export function RoadmapSection({
                 key={track.id}
                 className="relative pl-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:pl-0"
               >
-                {/* Step Medallion Node */}
                 <div
                   aria-hidden="true"
                   className={`absolute top-6 left-5 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-4 font-mono text-xs font-extrabold shadow-md transition lg:top-1/2 lg:left-1/2 lg:-translate-y-1/2 ${
@@ -194,7 +277,6 @@ export function RoadmapSection({
                   )}
                 </div>
 
-                {/* Horizontal connector arm */}
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute top-1/2 hidden h-0.5 w-6 -translate-y-1/2 bg-indigo-300 lg:block dark:bg-indigo-700 ${
@@ -202,7 +284,6 @@ export function RoadmapSection({
                   }`}
                 />
 
-                {/* Step Card */}
                 <div
                   className={
                     isLeft
@@ -337,89 +418,6 @@ export function RoadmapSection({
             );
           })}
         </ol>
-
-        {/* Final Goal / Capstone Destination */}
-        {capstoneTrack && (() => {
-          const meta = getTrackMeta(capstoneTrack.slug);
-          const capTotal = capstoneTrack.lessons.length;
-          const capDone = capstoneTrack.lessons.filter((l) =>
-            completedSet.has(l.id)
-          ).length;
-          const capPct =
-            capTotal > 0 ? Math.round((capDone / capTotal) * 100) : 0;
-
-          return (
-            <div className="relative mt-10 pl-12 lg:mt-12 lg:pl-0">
-              <div
-                aria-hidden="true"
-                className="absolute top-6 left-5 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-4 border-emerald-200 bg-gradient-to-br from-indigo-600 to-emerald-600 text-white shadow-lg lg:static lg:mx-auto lg:mb-4 lg:translate-x-0 dark:border-emerald-900"
-              >
-                <Trophy className="h-5 w-5" />
-              </div>
-
-              <article className="mx-auto max-w-3xl rounded-2xl border-2 border-indigo-400/80 bg-gradient-to-br from-indigo-50 via-white to-emerald-50 p-6 shadow-md sm:p-8 dark:border-indigo-500/70 dark:from-indigo-950/60 dark:via-slate-900 dark:to-emerald-950/40">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white dark:bg-indigo-500">
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    Final Goal · Capstone
-                  </span>
-                  <span className="rounded-full border border-emerald-300 bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
-                    {capDone}/{capTotal} completed ({capPct}%)
-                  </span>
-                </div>
-
-                <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                  <Link
-                    href={`/tracks/${capstoneTrack.slug}`}
-                    className="hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    {capstoneTrack.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-200">
-                  {capstoneTrack.description}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {meta.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-lg border border-indigo-200 bg-white/90 px-2.5 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-800 dark:bg-slate-900/90 dark:text-indigo-300"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all"
-                    style={{ width: `${capPct}%` }}
-                  />
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                  <Link
-                    href={`/tracks/${capstoneTrack.slug}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
-                  >
-                    Explore AI-Driven QE Capstone
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-
-                  {capstoneTrack.lessons[0] && (
-                    <Link
-                      href={`/tracks/${capstoneTrack.slug}/${capstoneTrack.lessons[0].slug}`}
-                      className="text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
-                    >
-                      Start Capstone Lesson →
-                    </Link>
-                  )}
-                </div>
-              </article>
-            </div>
-          );
-        })()}
       </div>
     </section>
   );

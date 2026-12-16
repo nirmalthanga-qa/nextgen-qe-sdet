@@ -7,11 +7,14 @@ import { PrismaClient, Role } from "../src/generated/prisma/client";
 import { computeLocalEmbedding, toPgVectorLiteral } from "../src/lib/embeddings";
 import { hashPassword } from "../src/lib/password";
 import { track01QaFoundations } from "./curriculum/track01-qa-foundations";
+import { track01IstqbCtAi } from "./curriculum/track01-istqb-ctai";
 import { track02JsTs } from "./curriculum/track02-js-ts";
+import { track02Python } from "./curriculum/track02-python";
 import { track03Playwright } from "./curriculum/track03-playwright";
 import { track03cDeepEval } from "./curriculum/track03c-deepeval";
 import { track04MobileMobilewright } from "./curriculum/track04-mobile-mobilewright";
 import { track04ApiPostmanSwagger } from "./curriculum/track04-api-postman-swagger";
+import { track08bGitForQe } from "./curriculum/track08b-git-for-qe";
 import { phase3Tracks } from "./curriculum/phase3-nonfunctional-data";
 import { phase4Tracks } from "./curriculum/phase4-devops-cloud-ai";
 import { seedInterviewQuestionsList } from "./curriculum/interview-questions";
@@ -479,10 +482,13 @@ async function main() {
     track02JsTs,
     track03Playwright,
     track04MobileMobilewright,
-    track03cDeepEval,
     track04ApiPostmanSwagger,
     ...phase3Tracks,
+    track08bGitForQe,
     ...phase4Tracks,
+    track01IstqbCtAi,
+    track02Python,
+    track03cDeepEval,
   ];
   const curriculum = await seedCurriculum(allTracks);
   console.log(

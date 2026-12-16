@@ -70,7 +70,7 @@ export default async function AdminPage() {
   const lessonsCount = tracks.reduce((sum, t) => sum + t.lessons.length, 0);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <main className="mx-auto w-full max-w-[1520px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
       <AdminCmsClient
         adminName={user.name}
         metrics={{

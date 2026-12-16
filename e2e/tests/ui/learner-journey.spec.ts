@@ -77,7 +77,7 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     await expect(page).toHaveURL(/\/roadmap$/);
   });
 
-  test("Roadmap renders ISTQB Step 1, TypeScript/Python Step 2, Mobilewright, and DeepEval AI Evaluation", async ({
+  test("Roadmap switches between Traditional QE (10 Steps) and AI Evaluation & Agentic Quality (3 Steps)", async ({
     page,
   }) => {
     await page.goto("/roadmap");
@@ -85,39 +85,32 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /Your Path from QE Concepts to AI-Driven QE/i,
+        name: /Learn Quality Engineering & AI Evaluation/i,
       })
     ).toBeVisible();
+    await expect(page.getByText("Final Goal · Capstone")).toHaveCount(0);
+
+    // Path 1: Traditional Quality Engineering
     await expect(
       page.getByRole("link", { name: /Software Quality Engineering Concepts/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /Pick a Programming Language \(TypeScript & Python\)/i })
+      page.getByRole("link", { name: /Git Commands for Quality Engineers/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /AI Evaluation Engineering \(DeepEval · Python\)/i })
-    ).toBeVisible();
-    await expect(page.getByText("Final Goal · Capstone")).toBeVisible();
-
-    // Verify Step 1 ISTQB CT-AI v2.0 section
-    await page.goto("/tracks/qa-foundations");
-    await expect(
-      page.getByRole("heading", { name: /ISTQB Certified Tester AI Testing \(CT-AI v2\.0\)/i })
+      page.getByRole("link", { name: /AI-Driven Quality Engineering/i })
     ).toBeVisible();
 
-    // Verify Step 3 Mobile Testing & Mobilewright chapters
-    await page.goto("/tracks/mobile-testing-mobilewright");
+    // Switch to Path 2: AI Evaluation & Agentic Quality
+    await page.getByRole("tab", { name: /AI Evaluation & Agentic Quality/i }).click();
     await expect(
-      page.getByRole("heading", { level: 1, name: /Mobile Testing & Native App Automation/i })
+      page.getByRole("link", { name: /ISTQB AI Testing \(CT-AI v2\.0\)/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /Chapter 1 · Mobile QA Foundations/i })
+      page.getByRole("link", { name: /Programming Language: Python for AI Evaluation/i })
     ).toBeVisible();
-
-    // Verify DeepEval track
-    await page.goto("/tracks/ai-evaluation-deepeval");
     await expect(
-      page.getByRole("heading", { level: 1, name: /AI Evaluation Engineering \(DeepEval/i })
+      page.getByRole("link", { name: /AI Evaluation: DeepEval \(Python\) & Promptfoo \(TypeScript\)/i })
     ).toBeVisible();
   });
 

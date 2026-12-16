@@ -7,7 +7,7 @@ export const phase3Tracks: SeedTrack[] = [
     title: "Non-Functional Testing: Accessibility & Performance (k6)",
     description:
       "Ensure inclusive WCAG 2.1/2.2 AA experiences using POUR principles, semantic HTML, keyboard/screen-reader audits, WAVE & axe-core—paired with k6 smoke, load, stress, spike, and soak SLO gates.",
-    orderIndex: 7,
+    orderIndex: 6,
     isPublished: true,
     lessons: [
       {
@@ -382,7 +382,7 @@ export default function () {
       {
         slug: "k6-scenarios-executors-and-browser-vitals",
         title: "k6 Official Deep Dive: Scenarios, Open vs. Closed Executors & k6/browser Core Web Vitals",
-        orderIndex: 7,
+        orderIndex: 6,
         isPublished: true,
         contentMd: `# k6 Official Deep Dive: Scenarios, Executors & \`k6/browser\` Core Web Vitals
 

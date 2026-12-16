@@ -9,6 +9,7 @@ export interface TrackSectionDef {
 export interface TrackDisplayMeta {
   phase: string;
   tools: string[];
+  learningPath?: "traditional" | "ai-eval";
   isCapstone?: boolean;
   electiveOf?: string;
   sections?: TrackSectionDef[];
@@ -16,8 +17,9 @@ export interface TrackDisplayMeta {
 
 const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   "qa-foundations": {
-    phase: "QE Foundations",
-    tools: ["ISTQB CTFL v4.0", "ISTQB CTAL-TAE v2.0", "ISTQB CT-AI v2.0", "Scrum · Jira · SAFe"],
+    phase: "Step 1 · QE Concepts",
+    learningPath: "traditional",
+    tools: ["ISTQB CTFL v4.0", "ISTQB CTAL-TAE v2.0", "Scrum · Jira · SAFe"],
     sections: [
       {
         id: "qa-core-foundations",
@@ -37,7 +39,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       {
         id: "istqb-foundation-and-automation-specialist",
         badge: "CTFL & TAE",
-        title: "Section 1 & 2 · ISTQB CTFL v4.0 & CTAL-TAE v2.0",
+        title: "ISTQB CTFL v4.0 & CTAL-TAE v2.0",
         description:
           "Complete ISTQB Foundation (all 6 chapters) and Test Automation Engineering (all 7 chapters + gTAA architecture), static reviews, black-box & white-box techniques, risk-based testing, CI/CD & continuous improvement.",
         lessonSlugs: [
@@ -48,18 +50,6 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
           "istqb-whitebox-risk-quadrants-and-tools",
           "istqb-test-automation-specialist-syllabus-and-strategy",
           "manual-vs-automation-roi",
-        ],
-      },
-      {
-        id: "istqb-ct-ai",
-        badge: "CT-AI v2.0",
-        title: "Section 3 · ISTQB Certified Tester AI Testing (CT-AI v2.0)",
-        description:
-          "All 7 CT-AI chapters: Intro to AI, AI quality characteristics & acceptance criteria, Machine Learning data/metrics/neural networks, testing GenAI/LLMs, input data, model & ML dev testing.",
-        lessonSlugs: [
-          "ctai-intro-quality-characteristics-and-acceptance",
-          "ctai-machine-learning-data-metrics-and-neural-networks",
-          "ctai-testing-ai-llms-input-data-model-and-dev",
         ],
       },
       {
@@ -77,13 +67,14 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     ],
   },
   "javascript-typescript": {
-    phase: "Programming Languages",
-    tools: ["TypeScript", "JavaScript ES2022+", "Python 3.12", "Pytest & Pydantic"],
+    phase: "Step 2 · TypeScript",
+    learningPath: "traditional",
+    tools: ["TypeScript", "JavaScript ES2022+", "Zod", "Node.js"],
     sections: [
       {
         id: "javascript",
         badge: "JS",
-        title: "Section 1A · JavaScript from Scratch",
+        title: "JavaScript from Scratch",
         description:
           "Variables, operators, functions, arrays, objects, JSON, regex, closures, ES6 classes, Event Loop & async/await.",
         lessonSlugs: [
@@ -102,7 +93,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       {
         id: "typescript",
         badge: "TS",
-        title: "Section 1B · TypeScript for Playwright, Mobilewright & Promptfoo",
+        title: "TypeScript for Playwright & Mobilewright",
         description:
           "Static typing, tsconfig strict mode, interfaces vs. types, narrowing, discriminated unions, satisfies, .d.ts, Zod runtime validation, generics & utility types.",
         lessonSlugs: [
@@ -111,20 +102,6 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
           "typescript-generics-and-utility-types",
           "ts-discriminated-unions-satisfies-and-dts",
           "ts-oop-pillars-classes-abstract-and-pom",
-        ],
-      },
-      {
-        id: "python",
-        badge: "Python",
-        title: "Section 2 · Python for QE, SDET & AI Evaluation (DeepEval)",
-        description:
-          "Python fundamentals, collections & comprehensions, yield generators & decorators, OOP & ABC, type hints & Pydantic, asyncio, pathlib/dotenv/uv, Pytest, httpx & structured logging.",
-        lessonSlugs: [
-          "python-fundamentals-collections-and-comprehensions",
-          "python-functions-generators-decorators-and-context",
-          "python-oop-type-hints-and-pydantic",
-          "python-async-files-env-and-packaging",
-          "python-pytest-httpx-and-logging",
         ],
       },
     ],
@@ -306,9 +283,10 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     tools: ["AWS", "IAM · S3 · CloudWatch", "RDS"],
   },
   "ai-driven-qe": {
-    phase: "Final Goal · Capstone",
-    tools: ["LLMs", "RAG (pgvector)", "Playwright MCP", "LangGraph & Agents", "n8n", "Testing AI Apps"],
-    isCapstone: true,
+    phase: "Step 10 · AI-Driven QE",
+    learningPath: "traditional",
+    tools: ["LLMs", "RAG (pgvector)", "Playwright MCP", "LangGraph & Agents", "n8n"],
+    isCapstone: false,
     sections: [
       {
         id: "ai-foundations-grounding",
@@ -370,14 +348,30 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       },
     ],
   },
+  "git-for-quality-engineers": {
+    phase: "Step 8 · Git for QE",
+    learningPath: "traditional",
+    tools: ["Git CLI", "Branching & PRs", "Merge vs. Rebase", "git bisect", ".gitignore"],
+  },
+  "istqb-ct-ai": {
+    phase: "AI Eval Step 1",
+    learningPath: "ai-eval",
+    tools: ["ISTQB CT-AI v2.0", "ML Metrics", "GenAI & LLM Testing", "Data & Model Testing"],
+  },
+  "python-for-ai-evaluation": {
+    phase: "AI Eval Step 2",
+    learningPath: "ai-eval",
+    tools: ["Python 3.12", "Pytest", "Pydantic", "Asyncio", "httpx & logging"],
+  },
   "ai-evaluation-deepeval": {
-    phase: "AI Evaluation",
-    tools: ["DeepEval", "Pytest", "RAG Metrics", "G-Eval & DAG", "Red Teaming"],
+    phase: "AI Eval Step 3",
+    learningPath: "ai-eval",
+    tools: ["DeepEval (Python)", "Promptfoo (TypeScript)", "RAG Metrics", "G-Eval & DAG", "Red Teaming"],
     sections: [
       {
         id: "deepeval-core-metrics",
         badge: "Core & Metrics",
-        title: "Section 1 · Architecture, Test Cases & Built-In Metrics",
+        title: "Section 1 · DeepEval Architecture, Test Cases & Built-In Metrics",
         description:
           "Pytest unit testing with assert_test(), LLMTestCase & ConversationalTestCase, End-to-End/Component/Trajectory scopes, RAG, Multi-Turn & Safety metrics.",
         lessonSlugs: [
@@ -399,13 +393,14 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       },
       {
         id: "deepeval-redteam-ci",
-        badge: "Red Team & CI",
-        title: "Section 3 · LLM Red Teaming, OWASP Compliance & CI Gates",
+        badge: "Red Team & Promptfoo",
+        title: "Section 3 · OWASP Red Teaming, CI Gates & Promptfoo (TypeScript CLI)",
         description:
-          "red_team() adversarial attacks, 40+ vulnerabilities, OWASP LLM 2025 & Agents 2026, YAML suites, caching (-c), async throttling & Confident AI.",
+          "red_team() adversarial attacks, OWASP LLM 2025 & Agents 2026, YAML suites, caching (-c), Confident AI & Promptfoo TypeScript CLI evals.",
         lessonSlugs: [
           "deepeval-red-teaming-and-ai-security",
           "deepeval-cicd-optimization-and-confident-ai",
+          "promptfoo-typescript-cli-evals-and-ci",
         ],
       },
     ],
@@ -420,6 +415,10 @@ export function getTrackMeta(slug: string): TrackDisplayMeta {
       isCapstone: false,
     }
   );
+}
+
+export function getTrackLearningPath(slug: string): "traditional" | "ai-eval" {
+  return TRACK_META_BY_SLUG[slug]?.learningPath ?? "traditional";
 }
 
 export function isCapstoneTrack(slug: string): boolean {

@@ -2,10 +2,10 @@ import type { SeedTrack } from "./types";
 
 export const track03cDeepEval: SeedTrack = {
   slug: "ai-evaluation-deepeval",
-  title: "AI Evaluation Engineering (DeepEval · Python)",
+  title: "AI Evaluation: DeepEval (Python) & Promptfoo (TypeScript)",
   description:
-    "Unit-test LLMs, RAG pipelines, and AI agents in Pytest with DeepEval: LLMTestCase & ConversationalTestCase, RAG/Safety/Multi-Turn metrics, G-Eval & DAG custom judges, Golden datasets & Synthesizer, @observe tracing, OWASP LLM Red Teaming & CI/CD gates.",
-  orderIndex: 5,
+    "AI Evaluation & Agentic Quality Step 3: Unit-test LLMs, RAG pipelines & agents in Python/Pytest with DeepEval (RAG metrics, G-Eval, DAG, Synthesizer, @observe, OWASP Red Teaming) + TypeScript CLI regression gates with Promptfoo.",
+  orderIndex: 14,
   isPublished: true,
   lessons: [
     {
@@ -360,6 +360,46 @@ jobs:
           },
         ],
       },
+    },
+    {
+      slug: "promptfoo-typescript-cli-evals-and-ci",
+      title: "Promptfoo (TypeScript CLI): Declarative Matrix Evals, Assertions & Red Teaming",
+      orderIndex: 8,
+      isPublished: true,
+      contentMd: `### Why Promptfoo Pairs Naturally with DeepEval
+While **DeepEval** excels at Python/Pytest unit tests inside ML/AI codebases, **Promptfoo** runs via a fast **Node.js / TypeScript CLI** (\`npx promptfoo@latest eval\`) — making it effortless to plug into TypeScript Next.js / Playwright repos!
+
+\`\`\`mermaid
+flowchart LR
+  Cfg["promptfooconfig.yaml<br/>Prompts × Providers × Test Cases"] --> Run["npx promptfoo eval"]
+  Run --> Det["Deterministic Assertions<br/>contains · is-json · javascript"]
+  Run --> Judge["LLM-as-a-Judge Assertions<br/>llm-rubric · factuality"]
+  Det & Judge --> View["npx promptfoo view<br/>Side-by-Side Comparison Matrix"]
+\`\`\`
+
+---
+
+### DeepEval (Python) vs. Promptfoo (TypeScript CLI)
+| Feature | DeepEval (Python · Primary) | Promptfoo (TypeScript CLI) |
+| :--- | :--- | :--- |
+| **Runtime & Style** | Python + Pytest (\`assert_test()\`) | Node.js CLI + YAML/TS config |
+| **Best Use Case** | Component/Trajectory agent evals, \`@observe\` tracing, \`Synthesizer\`, Pytest CI | Side-by-side prompt/model comparison matrices, TypeScript CI gates, Red Teaming |
+| **Custom Assertions** | Subclass \`BaseMetric\`, \`GEval\`, \`DAGMetric\` | Inline JavaScript/TypeScript functions, \`is-json\`, \`llm-rubric\` |`,
+      codeSnippet: `# promptfooconfig.yaml — Run via: npx promptfoo@latest eval
+prompts:
+  - "Answer the QE question clearly for a fresher using context: {{context}}\\nQuestion: {{question}}"
+providers:
+  - google:gemini-2.5-flash
+  - openai:gpt-4o-mini
+tests:
+  - vars:
+      question: "How does Playwright isolate parallel tests?"
+      context: "Each test receives a fresh BrowserContext with isolated cookies and localStorage."
+    assert:
+      - type: icontains
+        value: "BrowserContext"
+      - type: llm-rubric
+        value: "Explains BrowserContext simply without inventing unrelated tools."`,
     },
   ],
 };

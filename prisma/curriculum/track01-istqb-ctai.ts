@@ -1,10 +1,17 @@
-import type { SeedLesson } from "./types";
+import type { SeedTrack } from "./types";
 
-export const track01CtAiLessons: SeedLesson[] = [
+export const track01IstqbCtAi: SeedTrack = {
+  slug: "istqb-ct-ai",
+  title: "ISTQB AI Testing (CT-AI v2.0)",
+  description:
+    "AI Evaluation & Agentic Quality Step 1: Complete ISTQB Certified Tester AI Testing (CT-AI v2.0) syllabus—AI fundamentals, quality characteristics & acceptance criteria, ML data/metrics/neural networks, testing GenAI/LLMs, input data, model & ML dev testing.",
+  orderIndex: 12,
+  isPublished: true,
+  lessons: [
   {
     slug: "ctai-intro-quality-characteristics-and-acceptance",
     title: "ISTQB CT-AI v2.0 (Ch. 1–2): Intro to AI, Quality Characteristics & Acceptance Criteria",
-    orderIndex: 17,
+    orderIndex: 1,
     isPublished: true,
     contentMd: `### ISTQB Certified Tester AI Testing (CT-AI v2.0) — Chapters 1 & 2
 Traditional software follows deterministic \`if / else\` rules written by programmers. **AI-based systems** learn statistical patterns from data, which means their behavior can be **probabilistic, self-adapting, and non-deterministic** — creating brand-new quality challenges for Software Quality Engineers.
@@ -63,7 +70,7 @@ acceptance_criteria:
   {
     slug: "ctai-machine-learning-data-metrics-and-neural-networks",
     title: "ISTQB CT-AI v2.0 (Ch. 3): Machine Learning, Data Splits, Classification Metrics & Neural Networks",
-    orderIndex: 18,
+    orderIndex: 2,
     isPublished: true,
     contentMd: `### Chapter 3: Machine Learning Essentials for Quality Engineers
 To test ML-powered features effectively, a QA engineer doesn't need to invent math algorithms — but you **must** understand how data splits, classification metrics, and neural networks behave so you can catch silent accuracy regressions!
@@ -118,7 +125,7 @@ print(f"F1-Score:  {f1_score(y_true, y_pred):.2f}")`,
   {
     slug: "ctai-testing-ai-llms-input-data-model-and-dev",
     title: "ISTQB CT-AI v2.0 (Ch. 4–7): Testing AI/LLMs, Input Data, Model & ML Development Testing",
-    orderIndex: 19,
+    orderIndex: 3,
     isPublished: true,
     contentMd: `### Chapters 4–7: Complete AI & ML Testing Lifecycle (ISTQB CT-AI v2.0)
 
@@ -221,4 +228,5 @@ def test_input_data_guardrails():
       ],
     },
   },
-];
+  ],
+};

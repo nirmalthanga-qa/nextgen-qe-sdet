@@ -1,10 +1,17 @@
-import type { SeedLesson } from "./types";
+import type { SeedTrack } from "./types";
 
-export const track02PythonLessons: SeedLesson[] = [
+export const track02Python: SeedTrack = {
+  slug: "python-for-ai-evaluation",
+  title: "Programming Language: Python for AI Evaluation",
+  description:
+    "AI Evaluation & Agentic Quality Step 2: Master Python from scratch for DeepEval & Pytest—fundamentals, collections & comprehensions, yield generators & decorators, OOP & ABC, type hints & Pydantic, asyncio, pathlib/dotenv/uv, Pytest, httpx & structured logging.",
+  orderIndex: 13,
+  isPublished: true,
+  lessons: [
   {
     slug: "python-fundamentals-collections-and-comprehensions",
     title: "Python Fundamentals, Data Structures & Comprehensions for QE",
-    orderIndex: 16,
+    orderIndex: 1,
     isPublished: true,
     contentMd: `### Why Python Is Essential for Modern SDETs & AI-QE Engineers
 While **TypeScript** powers Playwright (Web), Mobilewright (Mobile), and Promptfoo CLI, **Python is the primary language of AI Evaluation** (tools like **DeepEval** are Python-native and Pytest-style!). Knowing both TypeScript and Python lets you automate browsers, APIs, AND LLM evaluations effortlessly.
@@ -67,7 +74,7 @@ print(f"Detected {len(failures)} failure(s): {failures}")`,
   {
     slug: "python-functions-generators-decorators-and-context",
     title: "Python Functions, Generators (yield), Decorators & Context Managers",
-    orderIndex: 17,
+    orderIndex: 2,
     isPublished: true,
     contentMd: `### 3. Functions, Generators (\`yield\`), Decorators & Context Managers
 These four Python features power almost everything inside **Pytest** and **DeepEval**!
@@ -129,7 +136,7 @@ def load_json_fixture(file_path: Path) -> dict:
   {
     slug: "python-oop-type-hints-and-pydantic",
     title: "Python OOP, Type Hints, Dataclasses & Pydantic Validation",
-    orderIndex: 18,
+    orderIndex: 3,
     isPublished: true,
     contentMd: `### 4. OOP & Framework Architecture in Python
 | Concept | Syntax | SDET / Automation Role |
@@ -184,7 +191,7 @@ assert validated_user.role == UserRole.LEARNER`,
   {
     slug: "python-async-files-env-and-packaging",
     title: "Async Python (asyncio), File Paths (pathlib), Env Vars & Packaging (uv/pip)",
-    orderIndex: 19,
+    orderIndex: 4,
     isPublished: true,
     contentMd: `### 6. Asynchronous Python (\`asyncio\`) for Fast API & LLM Evals
 Just like \`async/await\` in TypeScript, Python uses **\`async def\`**, **\`await\`**, and **\`asyncio\`** — critical when firing concurrent LLM evaluation requests in DeepEval or async API checks:
@@ -230,7 +237,7 @@ async def run_parallel_smoke() -> None:
   {
     slug: "python-pytest-httpx-and-logging",
     title: "Pytest Mastery: Fixtures, Scopes, Parametrize, httpx & Structured Logging",
-    orderIndex: 20,
+    orderIndex: 5,
     isPublished: true,
     contentMd: `### 8. Core Python Testing Ecosystem (Pytest + httpx + logging)
 **Pytest** is the backbone of Python automation AND **DeepEval** (\`deepeval test run\` executes standard Pytest files!). Mastering these patterns makes DeepEval effortless:
@@ -320,4 +327,5 @@ def test_endpoint_status_contracts(api_client: httpx.Client, endpoint: str, expe
       ],
     },
   },
-];
+  ],
+};

@@ -143,7 +143,7 @@ export default async function TrackDetailPage({
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <main className="mx-auto w-full max-w-[1520px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"

@@ -5,7 +5,7 @@ export const track08CloudAws: SeedTrack = {
   title: "Cloud Infrastructure for QE / SDET (AWS)",
   description:
     "Test, observe, and troubleshoot cloud-native applications on AWS: IAM least privilege, S3 test report hosting, CloudWatch logs & alarms, RDS PostgreSQL staging environments, Lambda/API Gateway testing, and release verification.",
-  orderIndex: 10,
+  orderIndex: 11,
   isPublished: true,
   lessons: [
     {

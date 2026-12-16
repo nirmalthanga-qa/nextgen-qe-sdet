@@ -22,7 +22,14 @@ function getCodeSnippetLabel(trackSlug: string, lessonSlug: string): string {
       ? "TypeScript Example"
       : "JavaScript Example";
   }
-  if (trackSlug === "ai-evaluation-deepeval") return "DeepEval (Python / Pytest) Example";
+  if (trackSlug === "python-for-ai-evaluation") return "Python Example";
+  if (trackSlug === "istqb-ct-ai") return "ISTQB CT-AI Example";
+  if (trackSlug === "git-for-quality-engineers") return "Git CLI Workflow";
+  if (trackSlug === "ai-evaluation-deepeval") {
+    return lessonSlug.includes("promptfoo")
+      ? "Promptfoo (TypeScript CLI) Example"
+      : "DeepEval (Python / Pytest) Example";
+  }
   if (trackSlug === "playwright-e2e-automation") return "Playwright (TypeScript) Example";
   if (trackSlug === "cypress-e2e-automation") return "Cypress (TypeScript) Example";
   if (trackSlug === "mobile-testing-mobilewright") {
@@ -137,7 +144,7 @@ export default async function LessonReaderPage({
   }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto w-full max-w-[1520px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
       <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
         {/* Track Sidebar */}
         <aside aria-label="Track lessons" className="hidden lg:block">
