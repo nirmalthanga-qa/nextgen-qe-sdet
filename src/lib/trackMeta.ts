@@ -379,6 +379,27 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     phase: "AI Testing",
     learningPath: "ai-eval",
     tools: ["ISTQB CT-AI v2.0", "ML Metrics", "GenAI & LLM Testing", "Data & Model Testing"],
+    sections: [
+      {
+        id: "ctai-ch1-3-foundations-ml",
+        badge: "Chapters 1–3",
+        title: "AI Quality Characteristics, Acceptance Criteria & ML Fundamentals",
+        description:
+          "Ch. 1–2 AI quality attributes & acceptance criteria, and Ch. 3 Machine Learning data splits, classification metrics & neural networks.",
+        lessonSlugs: [
+          "ctai-intro-quality-characteristics-and-acceptance",
+          "ctai-machine-learning-data-metrics-and-neural-networks",
+        ],
+      },
+      {
+        id: "ctai-ch4-7-testing-ai-llms",
+        badge: "Chapters 4–7",
+        title: "Testing AI/LLMs, Input Data, Model & ML Development Testing",
+        description:
+          "Ch. 4–7 GenAI/LLM testing strategies, input data quality, model testing, ML development lifecycle & mastery check.",
+        lessonSlugs: ["ctai-testing-ai-llms-input-data-model-and-dev"],
+      },
+    ],
   },
   "python-for-ai-evaluation": {
     phase: "Python",
