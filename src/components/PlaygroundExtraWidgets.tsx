@@ -117,14 +117,18 @@ export function PlaygroundExtraWidgets() {
   return (
     <section aria-label="Additional Playwright UI challenges" className="mt-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Challenge 9: Checkboxes, Radios, Select, Multi-Select, Date & Range */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              9. Form Controls: Checkboxes, Radios, Selects, Date &amp; Slider
-            </h2>
-          </div>
+        {/* Challenge 09: Checkboxes, Radios, Select, Multi-Select, Date & Range */}
+        <article className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            Challenge 09 · Form Controls &amp; Inputs
+          </span>
+          <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            Checkboxes, Radios, Selects, Date &amp; Slider
+          </h2>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Practice <code>.check()</code>, <code>.selectOption()</code>, multi-select arrays, date inputs, and range sliders.
+          </p>
 
           <div className="mt-4 space-y-4 text-sm">
             <fieldset>
@@ -250,13 +254,17 @@ await page.getByRole("slider", { name: "CI Workers" }).fill("6");`}
         </article>
 
         {/* Challenge 10: Hover Tooltip & Right-Click Context Menu */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2">
-            <MousePointerClick className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              10. Hover Tooltip &amp; Right-Click Context Menu
-            </h2>
-          </div>
+        <article className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+            <MousePointerClick className="h-4 w-4" aria-hidden="true" />
+            Challenge 10 · Hover &amp; Context Menu
+          </span>
+          <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            Hover Tooltip &amp; Right-Click Context Menu
+          </h2>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Reveal tooltips with <code>.hover()</code> and open custom context menus using <code>click(&#123; button: &quot;right&quot; &#125;)</code>.
+          </p>
 
           <div className="mt-4 space-y-4">
             <div className="relative inline-block">
@@ -329,13 +337,17 @@ await page.getByRole("menuitem", { name: "Run @smoke" }).click();`}
         </article>
 
         {/* Challenge 11: Autocomplete Combobox & Keyboard Shortcuts */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2">
-            <Keyboard className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              11. Autocomplete Combobox &amp; Keyboard Shortcuts
-            </h2>
-          </div>
+        <article className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+            <Keyboard className="h-4 w-4" aria-hidden="true" />
+            Challenge 11 · Combobox &amp; Keyboard
+          </span>
+          <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            Autocomplete Combobox &amp; Keyboard Shortcuts
+          </h2>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Filter ARIA <code>combobox</code> options and trigger global hotkeys via <code>page.keyboard.press(&quot;Shift+P&quot;)</code>.
+          </p>
 
           <div className="mt-4 space-y-3 text-sm">
             <label className="block">
@@ -399,13 +411,17 @@ await expect(page.getByText("Shortcut Triggered!")).toBeVisible();`}
         </article>
 
         {/* Challenge 12: Accessible Modal Dialog & Toast Notification */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              12. Accessible Modal Dialog (Esc to Close) &amp; Toast
-            </h2>
-          </div>
+        <article className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            Challenge 12 · Modal Dialog &amp; Live Toast
+          </span>
+          <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            Accessible Modal Dialog (Esc to Close) &amp; Toast
+          </h2>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Scope actions inside <code>getByRole(&quot;dialog&quot;)</code> and verify <code>role=&quot;status&quot;</code> toast feedback.
+          </p>
 
           <div className="mt-4 space-y-3">
             <button
@@ -491,13 +507,17 @@ await expect(page.getByRole("status")).toContainText("Approved for prod");`}
         </article>
 
         {/* Challenge 13: Double-Click Inline Edit & Disabled/Enabled Gate */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2">
-            <CheckSquare className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              13. Double-Click Inline Edit &amp; Disabled Button Gate
-            </h2>
-          </div>
+        <article className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+            <CheckSquare className="h-4 w-4" aria-hidden="true" />
+            Challenge 13 · Double-Click &amp; Actionability
+          </span>
+          <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            Double-Click Inline Edit &amp; Disabled Button Gate
+          </h2>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Trigger inline editing with <code>.dblclick()</code> and assert <code>toBeDisabled()</code> → <code>toBeEnabled()</code>.
+          </p>
 
           <div className="mt-4 space-y-4 text-xs">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
@@ -568,13 +588,17 @@ await expect(deployBtn).toBeEnabled();`}
         </article>
 
         {/* Challenge 14: Browser Storage & Network Mocking Target */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2">
-            <Database className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              14. Browser Storage (localStorage) &amp; Network Mock Target
-            </h2>
-          </div>
+        <article className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+            <Database className="h-4 w-4" aria-hidden="true" />
+            Challenge 14 · Storage &amp; page.route()
+          </span>
+          <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            Browser Storage (localStorage) &amp; Network Mock Target
+          </h2>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Inspect <code>localStorage</code> state and intercept <code>/api/health</code> with <code>page.route()</code>.
+          </p>
 
           <div className="mt-4 space-y-3 text-xs">
             <div className="grid gap-2 sm:grid-cols-2">
