@@ -254,31 +254,6 @@ export function PlaygroundClient() {
 
   return (
     <div className="space-y-8">
-      {/* Quick-Jump Bar */}
-      <nav
-        aria-label="Playground challenges"
-        className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
-      >
-        {[
-          { href: "#dynamic-table", label: "1. Dynamic Table" },
-          { href: "#iframe-challenge", label: "2. iFrame" },
-          { href: "#shadow-dom-challenge", label: "3. Shadow DOM" },
-          { href: "#dialogs-challenge", label: "4. JS Dialogs" },
-          { href: "#files-challenge", label: "5. Upload & Download" },
-          { href: "#drag-drop-challenge", label: "6. Drag & Drop" },
-          { href: "#tabs-challenge", label: "7. Multi-Tab Popup" },
-          { href: "#async-challenge", label: "8. Async Wait" },
-        ].map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:bg-indigo-950/80 dark:hover:text-indigo-200"
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-
       <div className="grid gap-6 lg:grid-cols-2">
         {/* 1. DYNAMIC TABLE & STRICT MODE */}
         <section
