@@ -155,18 +155,20 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     ).toBeVisible();
   });
 
-  test("Playwright track differentiates all 6 engineering pillars (UI, API, A11y, DB, Hybrid, CI/CD)", async ({
+  test("Playwright track organizes all 8 chapters from Core Setup to Scaling & CI/CD", async ({
     page,
   }) => {
     await page.goto("/tracks/playwright-e2e-automation");
 
     for (const heading of [
-      "UI Automation",
-      "API Automation",
-      "Accessibility (A11y) Automation",
-      "Database Validations (PostgreSQL)",
-      "Hybrid Framework (UI + API + DB + A11y)",
-      "CI/CD for Playwright (Docker & GitHub Actions)",
+      "1. Core Architecture & Setup (Basics)",
+      "2. Locators, Auto-Waiting & Assertions (Basics to Intermediate)",
+      "3. Handling Complex UI Interactions (Intermediate)",
+      "4. Authentication & State Management (Intermediate)",
+      "5. Network Interception & API Testing (Intermediate to Advanced)",
+      "6. Framework Architecture & Fixtures (Advanced)",
+      "7. Debugging, Visual Testing & Accessibility (Advanced)",
+      "8. Scaling, CI/CD & Modern Ecosystem (Advanced)",
     ]) {
       await expect(page.getByRole("heading", { name: heading })).toBeVisible();
     }

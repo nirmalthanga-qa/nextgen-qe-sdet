@@ -69,69 +69,118 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   "javascript-typescript": {
     phase: "TypeScript & JS",
     learningPath: "traditional",
-    tools: ["TypeScript", "JavaScript ES2022+", "Zod", "Node.js"],
+    tools: ["JavaScript ES6+", "Async/Await", "TypeScript", "Node.js"],
     sections: [
       {
-        id: "javascript",
-        badge: "JS",
-        title: "JavaScript from Scratch",
+        id: "js-fundamentals",
+        badge: "Ch 1",
+        title: "1. JavaScript Fundamentals",
         description:
-          "Variables, operators, functions, arrays, objects, JSON, regex, closures, ES6 classes, Event Loop & async/await.",
+          "Variables & scoping (var/let/const, hoisting, TDZ), primitives vs. references, == vs. ===, loops, functions, strings/regex & try/catch.",
         lessonSlugs: [
           "js-getting-started-variables-and-types",
           "js-operators-conditionals-and-loops",
           "js-functions-parameters-and-arrows",
+          "js-strings-regex-dates-and-errors",
+        ],
+      },
+      {
+        id: "modern-js-es6",
+        badge: "Ch 2",
+        title: "2. Modern JavaScript (ES6+)",
+        description:
+          "Array methods (map/filter/reduce), Object.entries/Map/Set, destructuring & spread, optional chaining (?. / ??), ESM vs. CJS & JSON.",
+        lessonSlugs: [
           "js-arrays-and-functional-methods",
           "js-objects-destructuring-and-json",
-          "js-strings-regex-dates-and-errors",
-          "js-execution-scope-closures",
           "js-classes-modules-and-nodejs",
+        ],
+      },
+      {
+        id: "async-js",
+        badge: "Ch 3",
+        title: "3. Asynchronous JavaScript (Critical for Automation)",
+        description:
+          "Event Loop & Call Stack (macro vs. microtasks), Promises, async/await and Promise.all/allSettled/race.",
+        lessonSlugs: [
           "async-await-and-event-loop",
           "js-collections-prototypes-and-promises",
         ],
       },
       {
-        id: "typescript",
-        badge: "TS",
-        title: "TypeScript for Playwright & Mobilewright",
+        id: "oop-architecture",
+        badge: "Ch 4",
+        title: "4. OOP & Framework Architecture Patterns",
         description:
-          "Static typing, tsconfig strict mode, interfaces vs. types, narrowing, discriminated unions, satisfies, .d.ts, Zod runtime validation, generics & utility types.",
+          "Classes & inheritance for Page Object Model (POM), closures, higher-order functions and this context.",
+        lessonSlugs: [
+          "js-execution-scope-closures",
+          "ts-oop-pillars-classes-abstract-and-pom",
+        ],
+      },
+      {
+        id: "ts-essentials-node",
+        badge: "Ch 5–6",
+        title: "5–6. TypeScript Essentials for SDETs & Node.js Basics",
+        description:
+          "Interfaces vs. types, unions, enums & as const, access modifiers, generics (<T>), utility types, narrowing, tsconfig, npm, fs/path & dotenv.",
         lessonSlugs: [
           "ts-getting-started-and-core-types",
           "typescript-core-and-narrowing",
           "typescript-generics-and-utility-types",
           "ts-discriminated-unions-satisfies-and-dts",
-          "ts-oop-pillars-classes-abstract-and-pom",
         ],
       },
     ],
   },
   "playwright-e2e-automation": {
     phase: "Web Automation",
-    tools: ["UI", "API", "A11y", "PostgreSQL DB", "Hybrid", "Docker & GitHub Actions"],
+    tools: ["Locators & POM", "API & Network", "Fixtures", "A11y & Visual", "Sharding & MCP"],
     sections: [
       {
-        id: "ui",
-        badge: "UI",
-        title: "UI Automation",
+        id: "pw-ch1-setup",
+        badge: "Ch 1",
+        title: "1. Core Architecture & Setup (Basics)",
         description:
-          "Architecture & CLI, user-facing locators, Strict Mode & .filter(), iFrames, Shadow DOM, dialogs, multiple tabs/windows, external links, POM, custom fixtures, storageState, network mocking & mobile emulation.",
+          "Driverless architecture, Browser → BrowserContext → Page isolation, playwright.config.ts, hooks, annotations & tags.",
+        lessonSlugs: ["playwright-setup-architecture-and-cli"],
+      },
+      {
+        id: "pw-ch2-locators",
+        badge: "Ch 2",
+        title: "2. Locators, Auto-Waiting & Assertions (Basics to Intermediate)",
+        description:
+          "User-facing locators, .filter() chaining, Shadow DOM & iframe, actionability checks and web-first assertions.",
         lessonSlugs: [
-          "playwright-setup-architecture-and-cli",
           "playwright-architecture-and-locators",
           "playwright-advanced-locators-and-interactions",
-          "playwright-iframes-shadowdom-dialogs-tabs",
-          "locators-fixtures-and-storagestate",
-          "playwright-visual-and-emulation",
-          "playwright-clock-retries-steps-and-dependencies",
         ],
       },
       {
-        id: "api",
-        badge: "API",
-        title: "API Automation",
+        id: "pw-ch3-interactions",
+        badge: "Ch 3",
+        title: "3. Handling Complex UI Interactions (Intermediate)",
         description:
-          "APIRequestContext, request/response payloads, response bodies & headers, path/query parameters, Zod contracts, API chaining, Bearer/Cookie RBAC authorization, parameterization, GraphQL queries/mutations/mocking, file upload & download.",
+          "Dialogs, file uploads/downloads, multi-tab & multi-user BrowserContexts, mobile/geolocation/locale emulation.",
+        lessonSlugs: [
+          "playwright-iframes-shadowdom-dialogs-tabs",
+          "playwright-visual-and-emulation",
+        ],
+      },
+      {
+        id: "pw-ch4-auth",
+        badge: "Ch 4",
+        title: "4. Authentication & State Management (Intermediate)",
+        description:
+          "Reusing storageState via setup dependencies and multi-role authentication (Admin vs. Standard User).",
+        lessonSlugs: ["locators-fixtures-and-storagestate"],
+      },
+      {
+        id: "pw-ch5-network-api",
+        badge: "Ch 5",
+        title: "5. Network Interception & API Testing (Intermediate to Advanced)",
+        description:
+          "APIRequestContext, page.route() mocking/modification, GraphQL, waitForResponse() & HAR replay.",
         lessonSlugs: [
           "playwright-api-requests-payloads-and-params",
           "playwright-api-chaining-auth-and-params",
@@ -139,35 +188,31 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
         ],
       },
       {
-        id: "a11y",
-        badge: "A11y",
-        title: "Accessibility (A11y) Automation",
+        id: "pw-ch6-architecture",
+        badge: "Ch 6",
+        title: "6. Framework Architecture & Fixtures (Advanced)",
         description:
-          "Automated WCAG 2.1 AA scans with @axe-core/playwright across Light & Dark themes, keyboard/skip-link checks, soft assertions & violation attachments.",
+          "Page Object Model, custom test.extend() fixtures, project dependencies, PostgreSQL validation & data-driven testing.",
+        lessonSlugs: [
+          "playwright-clock-retries-steps-and-dependencies",
+          "playwright-db-validations-postgresql",
+          "playwright-api-chaining-and-db",
+        ],
+      },
+      {
+        id: "pw-ch7-debug-a11y",
+        badge: "Ch 7",
+        title: "7. Debugging, Visual Testing & Accessibility (Advanced)",
+        description:
+          "Trace Viewer, UI Mode, @axe-core/playwright WCAG scans, ARIA snapshots, toHaveScreenshot() & Clock API.",
         lessonSlugs: ["playwright-a11y-and-debugging"],
       },
       {
-        id: "db",
-        badge: "DB",
-        title: "Database Validations (PostgreSQL)",
+        id: "pw-ch8-scaling-ai",
+        badge: "Ch 8",
+        title: "8. Scaling, CI/CD & Modern Ecosystem (Advanced)",
         description:
-          "Worker-scoped PostgreSQL pg.Pool fixtures, parameterized SQL assertions ($1, $2), relational integrity checks, and isolated test teardown.",
-        lessonSlugs: ["playwright-db-validations-postgresql"],
-      },
-      {
-        id: "hybrid",
-        badge: "Hybrid",
-        title: "Hybrid Framework (UI + API + DB + A11y)",
-        description:
-          "Combining API setup, live UI journeys, WCAG gates, PostgreSQL assertions, and guaranteed API cleanup inside one enterprise TypeScript folder structure.",
-        lessonSlugs: ["playwright-api-chaining-and-db"],
-      },
-      {
-        id: "cicd",
-        badge: "CI/CD",
-        title: "CI/CD for Playwright (Docker & GitHub Actions)",
-        description:
-          "Dockerized Playwright runners (--ipc=host), GitHub Actions Postgres service containers, matrix sharding (--shard=1/4), trace artifacts & merged blob HTML reports.",
+          "Parallelism, --shard=1/4 & merged blob reports, Docker/GitHub Actions, Playwright MCP & Playwright CLI.",
         lessonSlugs: ["playwright-ci-sharding-and-reports"],
       },
     ],
@@ -175,17 +220,62 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   "api-validation-postman-swagger": {
     phase: "API Engineering",
     tools: ["Postman", "Swagger / OpenAPI", "Newman"],
+    sections: [
+      {
+        id: "api-part1-fundamentals",
+        badge: "Part 1 · Ch 1",
+        title: "Part 1 · 1. API & Postman Fundamentals (Basics)",
+        description:
+          "HTTP methods, status codes, headers/caching/CORS, workspace organization, variable precedence & OAuth/JWT/API Key auth.",
+        lessonSlugs: [
+          "rest-http-status-and-idempotency",
+          "http-headers-caching-pagination-and-cors",
+          "api-authentication-deep-dive",
+        ],
+      },
+      {
+        id: "api-part1-scripting",
+        badge: "Part 1 · Ch 2",
+        title: "Part 1 · 2. Scripting, Assertions & Request Chaining (Intermediate)",
+        description:
+          "Pre-request & post-response lifecycle, pm.test/pm.expect, Ajv JSON Schema validation, request chaining & CSV/JSON iterations.",
+        lessonSlugs: [
+          "postman-crud-chaining-and-negative-testing",
+          "authn-authz-and-schema-validation",
+        ],
+      },
+      {
+        id: "api-part1-automation",
+        badge: "Part 1 · Ch 3–4",
+        title: "Part 1 · 3–4. Mocking, Debugging, GraphQL & Newman CI (Advanced)",
+        description:
+          "Mock servers, Postman Console & Proxy, GraphQL & webhooks, Postman CLI/Newman CI reports & Monitors.",
+        lessonSlugs: [
+          "graphql-and-webhooks-for-qa",
+          "newman-cli-and-ci-reporting",
+          "postman-mocks-monitors-sendrequest-and-cli",
+        ],
+      },
+      {
+        id: "api-part2-openapi",
+        badge: "Part 2 · Swagger",
+        title: "Part 2 · API Documentation & Specs (Swagger UI / OpenAPI)",
+        description:
+          "OpenAPI 3.0/3.1 spec anatomy, Swagger UI Try It Out, $ref schema inspection, error contracts & spec-driven drift testing.",
+        lessonSlugs: ["swagger-contracts-and-postman-chaining"],
+      },
+    ],
   },
   "non-functional-a11y-performance": {
     phase: "Non-Functional QE",
-    tools: ["WCAG POUR", "axe-core & WAVE", "k6"],
+    tools: ["WCAG 2.2 AA", "axe-core", "Grafana k6"],
     sections: [
       {
         id: "accessibility",
-        badge: "A11y",
-        title: "Accessibility Testing (WCAG 2.1 / 2.2 AA)",
+        badge: "Part 1 · a11y",
+        title: "Part 1 · Accessibility Testing (Standards, axe-core, Keyboard, Contrast & Screen Readers)",
         description:
-          "POUR principles, semantic HTML vs. ARIA, automated axe-core Light/Dark scans, keyboard focus traps, contrast ratios & screen readers.",
+          "WCAG 2.1/2.2 POUR principles, semantic HTML & ARIA, @axe-core/playwright scanning, keyboard focus/skip links, 4.5:1 contrast & NVDA/VoiceOver.",
         lessonSlugs: [
           "wcag-pour-and-a11y-tooling",
           "keyboard-focus-contrast-and-screen-readers",
@@ -193,10 +283,10 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       },
       {
         id: "performance-k6",
-        badge: "k6 Perf",
-        title: "Performance Engineering with Grafana k6",
+        badge: "Part 2 · k6",
+        title: "Part 2 · Performance Testing (k6 Fundamentals, Lifecycle, Executors, Metrics & Browser Vitals)",
         description:
-          "Smoke/Load/Stress/Spike/Soak types, p95/p99 percentiles, 4-phase k6 lifecycle, checks vs. thresholds SLO gates, SharedArray & custom Trends.",
+          "Smoke/Load/Stress/Spike/Soak, p95/p99 percentiles, 4 k6 lifecycle stages, checks vs. thresholds, open/closed executors, SharedArray & k6 Browser.",
         lessonSlugs: [
           "performance-testing-types-and-metrics",
           "k6-thresholds-and-slo-gates",
@@ -208,56 +298,47 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   },
   "database-qe-postgresql": {
     phase: "Database QE",
-    tools: ["Basic -> Adv SQL", "PostgreSQL 16", "Node pg"],
+    tools: ["Core SQL", "PostgreSQL 16", "Node pg"],
     sections: [
       {
-        id: "basic-sql",
-        badge: "Basic SQL",
-        title: "Chapter 1 · SQL from Scratch (Basic → Intermediate)",
+        id: "part1-core-db",
+        badge: "Part 1 · Core DB",
+        title: "Part 1 · Core Database Concepts (Fundamentals, SQL Querying, Transactions & TDM)",
         description:
-          "SELECT, WHERE, LIKE/ILIKE, NULL three-valued logic, ORDER BY/LIMIT, DDL vs. DML, PostgreSQL data types, DELETE vs. TRUNCATE vs. DROP, UPSERT/RETURNING, Aggregates, GROUP BY, HAVING, CASE WHEN, COALESCE & Dates.",
+          "RDBMS vs. NoSQL, keys & normalization, ER diagrams, DDL/DML/TCL, JOINs, aggregations, CTEs, ACID isolation levels, locking & test data management.",
         lessonSlugs: [
+          "rdbms-keys-acid-and-indexes",
           "sql-basics-select-where-order-limit",
           "sql-ddl-dml-crud-and-datatypes",
           "sql-aggregations-group-by-case-and-functions",
-        ],
-      },
-      {
-        id: "intermediate-sql",
-        badge: "Intermediate SQL",
-        title: "Chapter 2 · Relational Modeling, All JOINs, Subqueries, Set Ops & CTEs",
-        description:
-          "PK/FK constraints, ER diagrams, ACID & indexes, SQL logical execution order, INNER/LEFT/RIGHT/FULL OUTER/CROSS/SELF JOINs, EXISTS vs. NOT IN NULL trap, UNION/INTERSECT/EXCEPT, Views & readable CTEs.",
-        lessonSlugs: [
-          "rdbms-keys-acid-and-indexes",
-          "postgresql-validation-and-joins",
           "sql-joins-deep-dive-subqueries-and-set-ops",
+          "test-data-seeding-isolation-and-teardown",
         ],
       },
       {
-        id: "advanced-pg-qa",
-        badge: "Advanced & QA",
-        title: "Chapter 3 · Advanced PostgreSQL 16 & SDET Automation",
+        id: "part2-postgresql",
+        badge: "Part 2 · PostgreSQL",
+        title: "Part 2 · PostgreSQL Specifics (JSONB, Window Functions, EXPLAIN ANALYZE & Node pg)",
         description:
-          "Window Functions (ROW_NUMBER/RANK/LAG), EXPLAIN ANALYZE, MVCC Isolation Levels, JSONB + GIN Indexes, parameterized Node pg.Pool queries ($1) & parallel worker test isolation/teardown.",
+          "psql tooling, UUID/TIMESTAMPTZ/JSONB, window functions, UPSERT/RETURNING, EXPLAIN ANALYZE, B-Tree/GIN indexes, MVCC, Node pg & Testcontainers.",
         lessonSlugs: [
+          "postgresql-validation-and-joins",
           "postgresql-window-functions-explain-jsonb-and-isolation",
           "parameterized-sql-and-node-pg",
-          "test-data-seeding-isolation-and-teardown",
         ],
       },
     ],
   },
   "cicd-github-actions-docker": {
     phase: "DevOps & CI/CD",
-    tools: ["GitHub Actions", "Docker", "Quality Gates"],
+    tools: ["Docker", "GitHub Actions", "Quality Gates"],
     sections: [
       {
         id: "docker",
-        badge: "Docker",
-        title: "Containerization with Docker & Compose",
+        badge: "Part 1 · Docker",
+        title: "Part 1 · Containerization (Docker Fundamentals, Dockerfiles, Compose & /dev/shm)",
         description:
-          "Containers vs. VMs, Dockerfiles, layer caching, .dockerignore, multi-service Compose DNS, healthchecks, volumes & --ipc=host.",
+          "Images vs. containers, ports/volumes/networks, layer caching, .dockerignore, multi-stage builds, Compose healthchecks, --ipc=host & Testcontainers.",
         lessonSlugs: [
           "docker-images-containers-and-dockerfile",
           "docker-compose-and-github-actions-gates",
@@ -265,10 +346,10 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       },
       {
         id: "github-actions",
-        badge: "CI/CD",
-        title: "GitHub Actions Quality Pipelines",
+        badge: "Part 2 · GitHub Actions",
+        title: "Part 2 · CI/CD (Workflows, Caching, Matrix Sharding, Service Containers & OIDC)",
         description:
-          "Workflow triggers, Postgres service containers, Secrets vs. Vars, npm caching, if: always() failure artifacts, matrix sharding & CD.",
+          "Triggers, actions/cache, if: always() artifacts, strategy.matrix & sharding, services:, Secrets/Vars, Environments, OIDC & reusable workflows.",
         lessonSlugs: [
           "github-actions-architecture-and-triggers",
           "secrets-caching-artifacts-and-gates",
@@ -284,31 +365,31 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   },
   "ai-driven-qe": {
     phase: "AI-Driven QE",
+    tools: ["Playwright MCP & CLI", "Planner/Generator/Healer", "n8n", "HITL"],
     learningPath: "traditional",
-    tools: ["LLMs", "RAG (pgvector)", "Playwright MCP", "LangGraph & Agents", "n8n"],
     isCapstone: false,
     sections: [
       {
-        id: "ai-foundations-grounding",
-        badge: "AI Core",
-        title: "Chapter 1 · LLMs, pgvector RAG, Playwright MCP & Guardrails",
+        id: "ai-part1-authoring",
+        badge: "Part 1 · AI Authoring",
+        title: "Part 1 · AI-Assisted Test Authoring, Playwright MCP/CLI & Planner/Generator/Healer",
         description:
-          "Prompt engineering at temperature=0, strict Zod structured outputs, PostgreSQL pgvector RAG grounding, live browser grounding with @playwright/mcp, HITL safety guardrails & Golden Dataset AI Evals.",
+          "Structured QA prompting, context grounding, Playwright MCP vs. CLI, Planner/Generator/Healer agents, seed tests, mutation checks & AI security.",
         lessonSlugs: [
           "llm-fundamentals-prompting-and-structured-outputs",
           "embeddings-pgvector-and-rag-for-qe",
           "grounded-agents-with-playwright-mcp",
+          "building-ai-qe-agents-step-by-step",
           "guardrails-hitl-and-ai-evals",
         ],
       },
       {
-        id: "building-agents-and-n8n",
-        badge: "Build & n8n",
-        title: "Chapter 2 · Building AI QE Agents, LangGraph, n8n & Testing AI Apps",
+        id: "ai-part2-n8n-workflows",
+        badge: "Part 2 · n8n + MCP",
+        title: "Part 2 · Building End-to-End Agentic QA Workflows (n8n + MCP + HITL + Jira → CI/CD)",
         description:
-          "Hands-on TypeScript AI Agent orchestrator, Planner/Generator/Executor/Healer loops, LangChain/LangGraph vs. Plain SDK vs. n8n, Jira → CI/CD orchestration, and QE for AI (Promptfoo, LLM-as-a-Judge & Prompt Injection).",
+          "n8n AI Agent nodes & $fromAI(), MCP toolchain integration, 3 HITL gates, Jira → Test Cases → Draft PR → Self-Healing → Bug Deduplication & observability.",
         lessonSlugs: [
-          "building-ai-qe-agents-step-by-step",
           "multi-agent-workflows-and-n8n-triage",
           "n8n-end-to-end-jira-to-cicd-automation",
           "agent-frameworks-langchain-langgraph-and-testing-ai-apps",
@@ -318,40 +399,47 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   },
   "mobile-testing-mobilewright": {
     phase: "Mobile Automation",
-    tools: ["Mobile QA Basics", "mobilecli", "screen & device", "WebViews", "Docker & CI/CD"],
+    tools: ["mobilecli", "screen & device", "WebViews", "Docker & CI/CD", "Mobile MCP"],
     sections: [
       {
-        id: "mobile-qa-foundations",
-        badge: "Mobile Basics",
-        title: "Chapter 1 · Mobile QA Foundations (Web vs. Native, Devices & Scenarios)",
+        id: "mobile-ch1-2-arch-locators",
+        badge: "Ch 1–2",
+        title: "1–2. Core Architecture, Setup, Locators, Auto-Waiting & Assertions",
         description:
-          "Core differences between Web, Mobile Web, Native & Hybrid/WebView apps, iOS Simulators vs. Android Emulators vs. Real Devices, fragmentation, gestures, OS permissions, lifecycle & offline testing.",
+          "Driverless mobilecli architecture, screen & device fixtures, mobilewright doctor, accessibility-first locators & retrying assertions.",
         lessonSlugs: [
           "web-apps-vs-mobile-native-and-hybrid-apps",
           "simulators-emulators-real-devices-and-fragmentation",
-          "mobile-specific-testing-scenarios-and-checklists",
+          "mobilewright-architecture-vs-appium-and-setup",
+          "mobilewright-screen-locators-and-touch-actions",
         ],
       },
       {
-        id: "mobilewright-automation",
-        badge: "Mobilewright",
-        title: "Chapter 2 · Native iOS & Android Automation with Mobilewright",
+        id: "mobile-ch3-6-device-webview-debug",
+        badge: "Ch 3–6",
+        title: "3–6. Device Control, Hybrid WebViews, POM, Inspector & Codegen",
         description:
-          "Driverless mobilecli architecture, screen & device fixtures, accessibility-tree locators, swipes, Deep Links, Hybrid WebViews, Inspector/Codegen & Mobile MCP.",
+          "Deep links, locales, GPS & system dialogs, Playwright-compatible WebView switching, Screen Objects, Inspector, Codegen & failure artifacts.",
         lessonSlugs: [
-          "mobilewright-architecture-vs-appium-and-setup",
-          "mobilewright-screen-locators-and-touch-actions",
+          "mobile-specific-testing-scenarios-and-checklists",
           "mobilewright-gestures-device-lifecycle-and-cross-platform",
-          "mobile-cicd-cloud-devices-and-mobile-mcp",
           "mobilewright-webviews-inspector-codegen-and-pom",
         ],
       },
       {
+        id: "mobile-ch7-8-scaling-mcp",
+        badge: "Ch 7–8",
+        title: "7–8. Scaling, Cloud Device Farms & Mobilewright MCP",
+        description:
+          "Concurrent workers, sharded blob reports, real device farms (BrowserStack/Sauce Labs) & Mobilewright MCP for AI coding agents.",
+        lessonSlugs: ["mobile-cicd-cloud-devices-and-mobile-mcp"],
+      },
+      {
         id: "mobilewright-docker-ci",
         badge: "Docker & CI/CD",
-        title: "Chapter 3 · Dockerization & GitHub Actions CI/CD for Mobilewright",
+        title: "Dockerization & GitHub Actions CI/CD for Mobilewright",
         description:
-          "Containerizing Android Emulators with KVM + Docker Compose, macOS iOS Simulator runners, artifact retention & merged blob reports.",
+          "Separate Dockerized Android Emulator (KVM + Docker Compose) and macOS iOS Simulator GitHub Actions pipelines with artifact retention.",
         lessonSlugs: ["mobilewright-docker-and-github-actions-cicd"],
       },
     ],
@@ -359,7 +447,36 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   "git-for-quality-engineers": {
     phase: "Git for QE",
     learningPath: "traditional",
-    tools: ["Git CLI", "Branching & PRs", "Merge vs. Rebase", "git bisect", ".gitignore"],
+    tools: ["Git CLI", "Branching & PRs", "git bisect", "Rebase & Hygiene"],
+    sections: [
+      {
+        id: "git-ch1-2-workflow",
+        badge: "Ch 1–2",
+        title: "1–2. Core Setup, Daily Workflow, Branching & Merging",
+        description:
+          "git config, shallow clones, Working Tree → Staging → Repo, git switch -c, fast-forward vs. 3-way merge, remote tracking & PR hygiene.",
+        lessonSlugs: [
+          "git-basics-clone-status-add-commit",
+          "git-branching-merging-rebase-and-conflicts",
+        ],
+      },
+      {
+        id: "git-ch3-5-history-undo-rebase",
+        badge: "Ch 3–5",
+        title: "3–5. Inspecting History, Undoing Changes, Rebasing & Cherry-Picking",
+        description:
+          "git log, git diff, git blame, git bisect run, stash, restore, reset vs. revert, reflog, interactive rebase & cherry-pick.",
+        lessonSlugs: ["git-undo-stash-reset-revert-and-cherry-pick"],
+      },
+      {
+        id: "git-ch6-7-hygiene-ci",
+        badge: "Ch 6–7",
+        title: "6–7. Conflict Resolution, SDET Hygiene, Hooks & CI/CD Integration",
+        description:
+          "Resolving merge conflicts, .gitignore discipline for reports/artifacts, Git LFS, secret hygiene, Husky pre-commit hooks & git worktree.",
+        lessonSlugs: ["git-bisect-blame-gitignore-and-sdet-hygiene"],
+      },
+    ],
   },
   "istqb-ct-ai": {
     phase: "AI Testing",
@@ -370,6 +487,43 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     phase: "Python",
     learningPath: "ai-eval",
     tools: ["Python 3.12", "Pytest", "Pydantic", "Asyncio", "httpx & logging"],
+    sections: [
+      {
+        id: "py-ch1-2-core",
+        badge: "Ch 1–2",
+        title: "1–2. Python Fundamentals, Core Data Structures & Comprehensions",
+        description:
+          "Dynamic typing, control flow, f-strings/regex, try/except, list/tuple/dict/set, comprehensions, *args/**kwargs & shallow vs. deep copy.",
+        lessonSlugs: ["python-fundamentals-collections-and-comprehensions"],
+      },
+      {
+        id: "py-ch3-4-func-oop",
+        badge: "Ch 3–4",
+        title: "3–4. Functions, Generators (yield), Decorators & OOP Architecture",
+        description:
+          "Positional/keyword args, yield for Pytest fixtures, @decorators, context managers (with), classes, ABC & dunder methods.",
+        lessonSlugs: [
+          "python-functions-generators-decorators-and-context",
+          "python-oop-type-hints-and-pydantic",
+        ],
+      },
+      {
+        id: "py-ch5-7-types-async-env",
+        badge: "Ch 5–7",
+        title: "5–7. Type Hints, Pydantic, Asyncio, Files & Environment Management",
+        description:
+          "@dataclass, TypedDict, Pydantic schemas, asyncio.gather(), pathlib, json/PyYAML, dotenv, venv/uv/pyproject.toml & modules.",
+        lessonSlugs: ["python-async-files-env-and-packaging"],
+      },
+      {
+        id: "py-ch8-pytest",
+        badge: "Ch 8",
+        title: "8. Core Testing Ecosystem (Pytest, httpx & Logging)",
+        description:
+          "Pytest fixtures & scopes, conftest.py, markers, @pytest.mark.parametrize, requests/httpx API clients & structured logging.",
+        lessonSlugs: ["python-pytest-httpx-and-logging"],
+      },
+    ],
   },
   "ai-evaluation-deepeval": {
     phase: "DeepEval (Python)",
@@ -377,22 +531,22 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     tools: ["DeepEval (Python)", "Pytest", "RAG Metrics", "G-Eval & DAG", "Red Teaming"],
     sections: [
       {
-        id: "deepeval-core-metrics",
-        badge: "Core & Metrics",
-        title: "Section 1 · DeepEval Architecture, Test Cases & Built-In Metrics",
+        id: "deepeval-ch1-2",
+        badge: "Ch 1–2",
+        title: "1–2. Core Architecture, Fundamentals & Built-in Metrics",
         description:
-          "Pytest unit testing with assert_test(), LLMTestCase & ConversationalTestCase, End-to-End/Component/Trajectory scopes, RAG, Multi-Turn & Safety metrics.",
+          "assert_test(), LLMTestCase & ConversationalTestCase, End-to-End/Component/Trajectory scopes, RAG, Multi-Turn & Safety metrics.",
         lessonSlugs: [
           "deepeval-core-architecture-and-test-cases",
           "deepeval-rag-multiturn-and-safety-metrics",
         ],
       },
       {
-        id: "deepeval-judges-datasets-agents",
-        badge: "Judges & Agents",
-        title: "Section 2 · G-Eval, Goldens, Synthesizer & Agentic Tracing",
+        id: "deepeval-ch3-5",
+        badge: "Ch 3–5",
+        title: "3–5. Custom Metrics (G-Eval/DAG), Goldens, Synthesizer & Agentic Tracing",
         description:
-          "Custom G-Eval & DAG metrics, BaseMetric & DeepEvalBaseLLM, Golden datasets & Synthesizer, @observe tracing, ToolCorrectness, simulation & MCP evals.",
+          "G-Eval, DAG metrics, BaseMetric & DeepEvalBaseLLM, EvaluationDataset & Synthesizer, @observe tracing, simulation, voice & MCP evals.",
         lessonSlugs: [
           "deepeval-geval-dag-custom-metrics-and-judges",
           "deepeval-datasets-goldens-and-synthesizer",
@@ -400,11 +554,11 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
         ],
       },
       {
-        id: "deepeval-redteam-ci",
-        badge: "Red Team & CI",
-        title: "Section 3 · OWASP Red Teaming, CI Gates & Confident AI",
+        id: "deepeval-ch6-7",
+        badge: "Ch 6–7",
+        title: "6–7. LLM Red Teaming, AI Security, CI/CD & Scaling",
         description:
-          "red_team() adversarial attacks, OWASP LLM 2025 & Agents 2026, YAML suites, caching (-c) & Confident AI dashboards.",
+          "red_team() 40+ vulnerabilities, OWASP LLM 2025 & Agents 2026, YAML red-team suites, async_mode, caching (-c) & Confident AI.",
         lessonSlugs: [
           "deepeval-red-teaming-and-ai-security",
           "deepeval-cicd-optimization-and-confident-ai",
@@ -418,34 +572,32 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     tools: ["Promptfoo CLI", "Node/TS SDK", "ApiProvider", "Red Teaming", "GitHub Actions"],
     sections: [
       {
-        id: "promptfoo-yaml-assertions",
-        badge: "CLI & Assertions",
-        title: "Section 1 · Declarative YAML Matrices & Layered Assertions",
+        id: "promptfoo-ch1-3",
+        badge: "Ch 1–3",
+        title: "1–3. Declarative YAML, Programmatic TS API (evaluate()), ApiProvider & Assertions",
         description:
-          "Prompts × Providers × Tests evaluation matrices, deterministic vs. custom JS/TS evaluators, and LLM-as-a-Judge rubrics.",
+          "promptfooconfig.yaml & CLI matrix, promptfoo.evaluate() in Vitest/Jest, custom ApiProvider & ProviderResponse, deterministic vs. llm-rubric & transforms.",
         lessonSlugs: [
           "promptfoo-fundamentals-and-declarative-yaml",
           "promptfoo-assertions-deterministic-and-llm-judges",
-        ],
-      },
-      {
-        id: "promptfoo-sdk-providers",
-        badge: "TypeScript SDK",
-        title: "Section 2 · Programmatic TS SDK, ApiProvider, Transforms & Tracing",
-        description:
-          "promptfoo.evaluate() in Vitest/Jest, custom ApiProvider returning ProviderResponse, output transforms, caching, extensions & OpenTelemetry tracing.",
-        lessonSlugs: [
           "promptfoo-programmatic-typescript-sdk",
           "promptfoo-custom-apiprovider-and-provider-response",
-          "promptfoo-transforms-caching-and-extensions",
         ],
       },
       {
-        id: "promptfoo-redteam-ci",
-        badge: "Red Team & CI",
-        title: "Section 3 · OWASP LLM Red Teaming & GitHub Actions Quality Gates",
+        id: "promptfoo-ch4-5",
+        badge: "Ch 4–5",
+        title: "4–5. Datasets, Caching, Extensions & OpenTelemetry Tracing",
         description:
-          "Automated jailbreak/PII/prompt-injection probes and blocking PR merges with Promptfoo CI thresholds & JUnit/JSON artifacts.",
+          "Externalized CSV/JSONL data, prompt versioning, disk caching & namespaces, beforeAll/afterAll extensions & OpenTelemetry agent trace evals.",
+        lessonSlugs: ["promptfoo-transforms-caching-and-extensions"],
+      },
+      {
+        id: "promptfoo-ch6-7",
+        badge: "Ch 6–7",
+        title: "6–7. Automated Red Teaming, Guardrails & CI/CD Quality Gates",
+        description:
+          "promptfoo redteam init/run, OWASP LLM/RAG/MCP plugins & strategies, GitHub Actions --fail-on-error gates, JUnit/JSON artifacts & secret stripping.",
         lessonSlugs: [
           "promptfoo-red-teaming-and-security-probes",
           "promptfoo-github-actions-ci-and-reporting",
