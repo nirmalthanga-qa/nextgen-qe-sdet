@@ -3,7 +3,6 @@ import { FrameworkComparisonCollapse } from "@/components/FrameworkComparisonCol
 import {
   ArrowDown,
   ArrowRight,
-  BookOpen,
   Bot,
   Code2,
   Container,
@@ -14,9 +13,7 @@ import {
   Gauge,
   GitBranch,
   Globe,
-  Layers,
   Map as MapIcon,
-  MessageSquareText,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -27,25 +24,20 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [tracks, revisionCount, interviewCount] = await Promise.all([
-    prisma.track.findMany({
-      where: { isPublished: true },
-      orderBy: { orderIndex: "asc" },
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        lessons: {
-          where: { isPublished: true },
-          select: { id: true, slug: true },
-        },
+  const tracks = await prisma.track.findMany({
+    where: { isPublished: true },
+    orderBy: { orderIndex: "asc" },
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      lessons: {
+        where: { isPublished: true },
+        select: { id: true, slug: true },
       },
-    }),
-    prisma.revisionItem.count(),
-    prisma.interviewQuestion.count(),
-  ]);
+    },
+  });
 
-  const totalLessons = tracks.reduce((sum, t) => sum + t.lessons.length, 0);
   const countBySlug = new Map(tracks.map((t) => [t.slug, t.lessons.length]));
 
   const traditionalSteps = [
@@ -199,94 +191,52 @@ export default async function HomePage() {
     <main className="mx-auto w-full max-w-[1520px] space-y-10 px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
       {/* Compact Focused Hero */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-800/80 dark:bg-indigo-950/70 dark:text-indigo-200">
-              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              2 Focused Learning Paths · Traditional QE &amp; AI Evaluation
-            </div>
-
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-              Master Modern{" "}
-              <span className="bg-gradient-to-r from-indigo-600 to-emerald-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-emerald-400">
-                Quality Engineering
-              </span>
-              , Step by Step
-            </h1>
-
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              Choose{" "}
-              <strong className="font-semibold text-slate-900 dark:text-white">
-                Traditional Quality Engineering
-              </strong>{" "}
-              (ISTQB, TypeScript, Playwright, Mobilewright, API, k6, PostgreSQL,
-              Git, Docker &amp; AI-Driven QE) or{" "}
-              <strong className="font-semibold text-slate-900 dark:text-white">
-                AI Evaluation &amp; Agentic Quality
-              </strong>{" "}
-              (CT-AI v2.0, Python, DeepEval &amp; Promptfoo).
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                href="/roadmap"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
-              >
-                <MapIcon className="h-4 w-4" aria-hidden="true" />
-                Start Learning Path
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a
-                href="https://sdetpracticehub.nirmal-thanga.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
-              >
-                Visit SDET Practice Lab
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-800/80 dark:bg-indigo-950/70 dark:text-indigo-200">
+            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+            2 Focused Learning Paths · Traditional QE &amp; AI Evaluation
           </div>
 
-          {/* Compact Platform Stats */}
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[340px] lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-center dark:border-slate-800 dark:bg-slate-950">
-              <dt className="flex items-center justify-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                Tracks
-              </dt>
-              <dd className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
-                {tracks.length}
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-center dark:border-slate-800 dark:bg-slate-950">
-              <dt className="flex items-center justify-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                Lessons
-              </dt>
-              <dd className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
-                {totalLessons}
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-center dark:border-slate-800 dark:bg-slate-950">
-              <dt className="flex items-center justify-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Revision
-              </dt>
-              <dd className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
-                {revisionCount}
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-center dark:border-slate-800 dark:bg-slate-950">
-              <dt className="flex items-center justify-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
-                Interview Q&amp;A
-              </dt>
-              <dd className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
-                {interviewCount}
-              </dd>
-            </div>
-          </dl>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
+            Master Modern{" "}
+            <span className="bg-gradient-to-r from-indigo-600 to-emerald-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-emerald-400">
+              Quality Engineering
+            </span>
+            , Step by Step
+          </h1>
+
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+            Choose{" "}
+            <strong className="font-semibold text-slate-900 dark:text-white">
+              Traditional Quality Engineering
+            </strong>{" "}
+            (ISTQB, TypeScript, Playwright, Mobilewright, API, k6, PostgreSQL,
+            Git, Docker &amp; AI-Driven QE) or{" "}
+            <strong className="font-semibold text-slate-900 dark:text-white">
+              AI Evaluation &amp; Agentic Quality
+            </strong>{" "}
+            (CT-AI v2.0, Python, DeepEval &amp; Promptfoo).
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/roadmap"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+            >
+              <MapIcon className="h-4 w-4" aria-hidden="true" />
+              Start Learning Path
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a
+              href="https://sdetpracticehub.nirmal-thanga.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              Visit SDET Practice Lab
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 
