@@ -115,27 +115,15 @@ export function PlaygroundExtraWidgets() {
   }
 
   return (
-    <section aria-labelledby="extra-playground-heading" className="mt-10 space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-          Complete UI Element Coverage
-        </p>
-        <h2
-          id="extra-playground-heading"
-          className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white"
-        >
-          More Essential Playwright UI Challenges (9–14)
-        </h2>
-      </div>
-
+    <section aria-label="Additional Playwright UI challenges" className="mt-6">
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Challenge 9: Checkboxes, Radios, Select, Multi-Select, Date & Range */}
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               9. Form Controls: Checkboxes, Radios, Selects, Date &amp; Slider
-            </h3>
+            </h2>
           </div>
 
           <div className="mt-4 space-y-4 text-sm">
@@ -265,9 +253,9 @@ await page.getByRole("slider", { name: "CI Workers" }).fill("6");`}
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <MousePointerClick className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               10. Hover Tooltip &amp; Right-Click Context Menu
-            </h3>
+            </h2>
           </div>
 
           <div className="mt-4 space-y-4">
@@ -344,9 +332,9 @@ await page.getByRole("menuitem", { name: "Run @smoke" }).click();`}
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <Keyboard className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               11. Autocomplete Combobox &amp; Keyboard Shortcuts
-            </h3>
+            </h2>
           </div>
 
           <div className="mt-4 space-y-3 text-sm">
@@ -414,9 +402,9 @@ await expect(page.getByText("Shortcut Triggered!")).toBeVisible();`}
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               12. Accessible Modal Dialog (Esc to Close) &amp; Toast
-            </h3>
+            </h2>
           </div>
 
           <div className="mt-4 space-y-3">
@@ -506,9 +494,9 @@ await expect(page.getByRole("status")).toContainText("Approved for prod");`}
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <CheckSquare className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               13. Double-Click Inline Edit &amp; Disabled Button Gate
-            </h3>
+            </h2>
           </div>
 
           <div className="mt-4 space-y-4 text-xs">
@@ -583,9 +571,9 @@ await expect(deployBtn).toBeEnabled();`}
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <Database className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               14. Browser Storage (localStorage) &amp; Network Mock Target
-            </h3>
+            </h2>
           </div>
 
           <div className="mt-4 space-y-3 text-xs">
