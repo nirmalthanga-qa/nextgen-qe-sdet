@@ -227,6 +227,22 @@ async function seedCurriculum(allTracks: SeedTrack[]) {
     },
   });
 
+  // Remove legacy Python lessons that were moved from javascript-typescript to python-for-ai-evaluation
+  await prisma.lesson.deleteMany({
+    where: {
+      track: { slug: "javascript-typescript" },
+      slug: {
+        in: [
+          "python-fundamentals-collections-and-comprehensions",
+          "python-functions-generators-decorators-and-context",
+          "python-oop-type-hints-and-pydantic",
+          "python-async-files-env-and-packaging",
+          "python-pytest-httpx-and-logging",
+        ],
+      },
+    },
+  });
+
   let trackCount = 0;
   let lessonCount = 0;
   let quizCount = 0;
