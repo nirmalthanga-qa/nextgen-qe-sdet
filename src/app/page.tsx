@@ -191,7 +191,7 @@ export default async function HomePage() {
     <main className="mx-auto w-full max-w-[1520px] space-y-10 px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
       {/* Compact Focused Hero */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-800/80 dark:bg-indigo-950/70 dark:text-indigo-200">
             <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
             2 Focused Learning Paths · Traditional QE &amp; AI Evaluation
@@ -205,7 +205,7 @@ export default async function HomePage() {
             , Step by Step
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+          <p className="mt-3 max-w-5xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
             Choose{" "}
             <strong className="font-semibold text-slate-900 dark:text-white">
               Traditional Quality Engineering
