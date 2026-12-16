@@ -114,7 +114,7 @@ export default async function TrackDetailPage({
               )}
             </span>
             <div className="min-w-0">
-              <p className="text-base font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+              <p className="break-words text-base font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
                 {lesson.title}
               </p>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -143,7 +143,7 @@ export default async function TrackDetailPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-[1520px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
+    <main className="mx-auto w-full max-w-[1520px] overflow-x-clip px-4 py-8 sm:px-6 sm:py-12 lg:px-8 xl:px-10">
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"

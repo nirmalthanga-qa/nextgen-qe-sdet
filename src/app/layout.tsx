@@ -36,7 +36,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
+      <body className="flex min-h-screen flex-col overflow-x-clip bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
@@ -50,7 +50,7 @@ export default async function RootLayout({
 
         <AppHeader user={user} />
 
-        <div id="main-content" className="flex-1">
+        <div id="main-content" className="w-full min-w-0 flex-1">
           {children}
         </div>
 

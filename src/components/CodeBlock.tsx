@@ -25,8 +25,8 @@ export function CodeBlock({
   }
 
   return (
-    <div className="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-sm">
-      <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-2.5">
+    <div className="mt-6 w-full max-w-full min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-4 py-2.5">
         <span className="flex items-center gap-2 text-xs font-semibold text-slate-300">
           <Code2 className="h-4 w-4 text-indigo-400" aria-hidden="true" />
           {label}
@@ -53,7 +53,7 @@ export function CodeBlock({
       <pre
         tabIndex={0}
         aria-label={`${label} code block`}
-        className="overflow-x-auto p-4 text-sm leading-relaxed text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+        className="max-w-full overflow-x-auto p-4 text-xs leading-relaxed text-slate-100 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
       >
         <code className="font-mono">{code}</code>
       </pre>

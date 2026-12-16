@@ -172,6 +172,22 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     ]) {
       await expect(page.getByRole("link", { name: new RegExp(lessonTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toBeVisible();
     }
+
+    // Zero horizontal overflow on Track page (desktop & mobile)
+    const trackOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(trackOverflow).toBe(false);
+
+    // Zero horizontal overflow on Lesson page (desktop & mobile)
+    await page.goto("/tracks/playwright-e2e-automation/pw-ch1-core-architecture-and-setup");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /1\. Core Architecture & Setup/i })
+    ).toBeVisible();
+    const lessonOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(lessonOverflow).toBe(false);
   });
 
   test("Revision Hub filters concepts and toggles Flashcard Mode", async ({ page }) => {

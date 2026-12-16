@@ -38,7 +38,7 @@ function renderInline(text: string): ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.875em] text-indigo-700 dark:bg-slate-800 dark:text-indigo-300"
+          className="break-words [overflow-wrap:anywhere] rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.875em] text-indigo-700 dark:bg-slate-800 dark:text-indigo-300"
         >
           {token.slice(1, -1)}
         </code>
