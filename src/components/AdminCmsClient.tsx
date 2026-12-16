@@ -1058,14 +1058,14 @@ export function AdminCmsClient({
                       setLessonContent(lesson.contentMd);
                       setLessonCode(lesson.codeSnippet ?? "");
                     }}
-                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-slate-700 dark:text-indigo-300"
+                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-slate-700 dark:text-indigo-300 dark:hover:bg-indigo-950/80"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteLesson(lesson)}
-                    className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300"
+                    className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/60"
                   >
                     Delete
                   </button>
@@ -1216,14 +1216,14 @@ export function AdminCmsClient({
                       setRevDefinition(item.definition);
                       setRevExample(item.example);
                     }}
-                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-slate-700 dark:text-indigo-300"
+                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-slate-700 dark:text-indigo-300 dark:hover:bg-indigo-950/80"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteRevisionItem(item)}
-                    className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300"
+                    className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/60"
                   >
                     Delete
                   </button>
@@ -1411,14 +1411,14 @@ export function AdminCmsClient({
                       setIqFollowUp(item.followUpTip ?? "");
                       setIqCode(item.codeExample ?? "");
                     }}
-                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-slate-700 dark:text-indigo-300"
+                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-slate-700 dark:text-indigo-300 dark:hover:bg-indigo-950/80"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteIqItem(item)}
-                    className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300"
+                    className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/60"
                   >
                     Delete
                   </button>

@@ -34,6 +34,75 @@ test.describe("WCAG 2.1 AA Automated Accessibility Suite @a11y", () => {
     ).toBeFocused();
   });
 
+  test("Compare Tools button passes WCAG 2.1 AA contrast while hovered & expanded via keyboard in Light & Dark modes", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.addStyleTag({
+      content: "*, *::before, *::after { transition-duration: 0s !important; }",
+    });
+
+    const compareBtn = page.getByRole("button", { name: /Compare Tools/i });
+    for (const theme of ["light", "dark"] as const) {
+      await page.evaluate((target) => {
+        document.documentElement.classList.toggle("dark", target === "dark");
+      }, theme);
+
+      await compareBtn.hover();
+      const hoverScan = await new AxeBuilder({ page })
+        .include("section[aria-labelledby='comparison-collapse-heading']")
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(
+        hoverScan.violations,
+        `Hover contrast violations on Compare Tools (${theme} mode)`
+      ).toEqual([]);
+    }
+
+    // Keyboard activation (Enter) expands comparison table & passes WCAG in both themes
+    await compareBtn.focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("button", { name: /Hide Comparison/i })
+    ).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      page.getByRole("heading", { name: /Why Playwright Is Better Than Selenium/i })
+    ).toBeVisible();
+
+    for (const theme of ["light", "dark"] as const) {
+      await page.evaluate((target) => {
+        document.documentElement.classList.toggle("dark", target === "dark");
+      }, theme);
+      const expandedScan = await new AxeBuilder({ page })
+        .include("section[aria-labelledby='comparison-collapse-heading']")
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(
+        expandedScan.violations,
+        `Expanded comparison violations (${theme} mode)`
+      ).toEqual([]);
+    }
+  });
+
+  test("keyboard ArrowRight switches between Phase 01 and Phase 02 tabs on /roadmap and /revision", async ({
+    page,
+  }) => {
+    await page.goto("/roadmap");
+    const tradTab = page.getByRole("tab", { name: /Traditional Quality Engineering/i });
+    const aiTab = page.getByRole("tab", { name: /AI Evaluation & Agentic Quality/i });
+    await tradTab.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(aiTab).toHaveAttribute("aria-selected", "true");
+
+    await page.goto("/revision");
+    const revTradTab = page.getByRole("tab", { name: /Traditional Quality Engineering/i });
+    const revAiTab = page.getByRole("tab", { name: /AI Evaluation & Agentic Quality/i });
+    await revTradTab.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(revAiTab).toHaveAttribute("aria-selected", "true");
+  });
+
   for (const route of ROUTES_TO_SCAN) {
     test(`${route.name} (${route.path}) has 0 WCAG 2.1 AA violations in Light & Dark modes`, async ({
       page,

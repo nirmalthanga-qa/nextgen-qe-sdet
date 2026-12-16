@@ -163,6 +163,16 @@ export function RevisionHubClient({
       <div
         role="tablist"
         aria-label="Choose revision path"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            setActivePath((prev) => (prev === "traditional" ? "ai-eval" : "traditional"));
+            setActiveSection("");
+            setCardIndex(0);
+            setRevealed(false);
+            setShuffledOrder(null);
+          }
+        }}
         className="grid gap-3 md:grid-cols-2"
       >
         <button

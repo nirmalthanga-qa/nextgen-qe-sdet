@@ -156,6 +156,12 @@ export function RoadmapSection({
       <div
         role="tablist"
         aria-label="Choose learning path"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            setActivePath((prev) => (prev === "traditional" ? "ai-eval" : "traditional"));
+          }
+        }}
         className="mt-6 grid gap-4 md:grid-cols-2"
       >
         <button
