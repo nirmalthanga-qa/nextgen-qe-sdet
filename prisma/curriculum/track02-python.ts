@@ -5,7 +5,7 @@ export const track02Python: SeedTrack = {
   title: "Programming Language: Python for AI Evaluation",
   description:
     "AI Evaluation & Agentic Quality Step 2: Master Python from scratch for DeepEval & Pytest—fundamentals, collections & comprehensions, yield generators & decorators, OOP & ABC, type hints & Pydantic, asyncio, pathlib/dotenv/uv, Pytest, httpx & structured logging.",
-  orderIndex: 13,
+  orderIndex: 12,
   isPublished: true,
   lessons: [
   {

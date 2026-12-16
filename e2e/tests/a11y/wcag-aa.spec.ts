@@ -4,19 +4,21 @@ import { expect, test } from "../../fixtures";
 const ROUTES_TO_SCAN = [
   { name: "Homepage", path: "/" },
   { name: "Learning Roadmap", path: "/roadmap" },
+  { name: "Course Curriculum", path: "/curriculum" },
   { name: "Playwright Track", path: "/tracks/playwright-e2e-automation" },
   { name: "Mobile Testing & Mobilewright Track", path: "/tracks/mobile-testing-mobilewright" },
   { name: "Git Commands for QE Track", path: "/tracks/git-for-quality-engineers" },
   { name: "ISTQB CT-AI v2.0 Track", path: "/tracks/istqb-ct-ai" },
   { name: "Python for AI Evaluation Track", path: "/tracks/python-for-ai-evaluation" },
   { name: "DeepEval AI Evaluation Track", path: "/tracks/ai-evaluation-deepeval" },
+  { name: "Promptfoo AI Evaluation Track", path: "/tracks/ai-evaluation-promptfoo" },
   { name: "Revision Hub", path: "/revision" },
   { name: "Interview Q&A Bank", path: "/interview-questions" },
   { name: "AI-Driven QE Lab", path: "/ai-lab" },
   { name: "Playwright Playground", path: "/playground" },
   {
-    name: "AWS Lesson with Fresher Vocabulary Box",
-    path: "/tracks/cloud-qe-aws/testing-serverless-and-resilience-on-aws",
+    name: "QA Foundations Lesson with Fresher Vocabulary Box",
+    path: "/tracks/qa-foundations/web-and-browser-fundamentals-for-qa",
   },
   { name: "Login Page", path: "/login" },
 ];

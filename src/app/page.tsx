@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FrameworkComparisonCollapse } from "@/components/FrameworkComparisonCollapse";
 import {
   ArrowDown,
   ArrowRight,
@@ -45,12 +46,6 @@ export default async function HomePage() {
   ]);
 
   const totalLessons = tracks.reduce((sum, t) => sum + t.lessons.length, 0);
-  const firstTrack = tracks[0];
-  const firstLessonHref =
-    firstTrack && firstTrack.lessons[0]
-      ? `/tracks/${firstTrack.slug}/${firstTrack.lessons[0].slug}`
-      : "/roadmap";
-
   const countBySlug = new Map(tracks.map((t) => [t.slug, t.lessons.length]));
 
   const traditionalSteps = [
@@ -63,28 +58,28 @@ export default async function HomePage() {
     },
     {
       num: "02",
-      title: "Programming Language (TypeScript)",
+      title: "Programming Language: TypeScript & JavaScript",
       subtitle: "JS/TS Fundamentals, Async, OOP & Zod",
       href: "/tracks/javascript-typescript",
       icon: Code2,
     },
     {
       num: "03",
-      title: "Web Automation (Playwright)",
+      title: "Web Automation: Playwright",
       subtitle: "Locators, POM, Routes, Trace & MCP",
       href: "/tracks/playwright-e2e-automation",
       icon: Globe,
     },
     {
       num: "04",
-      title: "Mobile Automation (Mobilewright)",
-      subtitle: "mobilecli, screen/device & WebViews",
+      title: "Mobile Automation: Mobilewright",
+      subtitle: "mobilecli, Device Testing, WebViews & CI",
       href: "/tracks/mobile-testing-mobilewright",
       icon: Smartphone,
     },
     {
       num: "05",
-      title: "API Validation & Documentation",
+      title: "API Validation and Documentation",
       subtitle: "REST, GraphQL, Postman & Swagger UI",
       href: "/tracks/api-validation-postman-swagger",
       icon: FileCode2,
@@ -98,8 +93,8 @@ export default async function HomePage() {
     },
     {
       num: "07",
-      title: "Database (PostgreSQL)",
-      subtitle: "SQL, Joins, CTEs, Window & EXPLAIN",
+      title: "Database",
+      subtitle: "PostgreSQL, Joins, CTEs, Window & EXPLAIN",
       href: "/tracks/database-qe-postgresql",
       icon: Database,
     },
@@ -112,7 +107,7 @@ export default async function HomePage() {
     },
     {
       num: "09",
-      title: "Containerization & CI/CD",
+      title: "Containerization and CI/CD",
       subtitle: "Docker, Compose & GitHub Actions",
       href: "/tracks/cicd-github-actions-docker",
       icon: Container,
@@ -129,7 +124,7 @@ export default async function HomePage() {
   const aiEvalSteps = [
     {
       num: "01",
-      title: "ISTQB CT-AI v2.0",
+      title: "ISTQB AI Testing (CT-AI v2.0)",
       subtitle: "AI Quality, ML Metrics, Data & Model Testing",
       href: "/tracks/istqb-ct-ai",
       lessons: countBySlug.get("istqb-ct-ai") ?? 0,
@@ -137,7 +132,7 @@ export default async function HomePage() {
     },
     {
       num: "02",
-      title: "Programming Language (Python)",
+      title: "Programming Language: Python for AI Evaluation",
       subtitle: "Pytest, Pydantic, Yield Fixtures & Asyncio",
       href: "/tracks/python-for-ai-evaluation",
       lessons: countBySlug.get("python-for-ai-evaluation") ?? 0,
@@ -145,11 +140,19 @@ export default async function HomePage() {
     },
     {
       num: "03",
-      title: "DeepEval (Python) & Promptfoo (TS)",
-      subtitle: "RAG Metrics, G-Eval, Red Teaming & CI Gates",
+      title: "Python-based AI Evaluation Tool: DeepEval",
+      subtitle: "LLMTestCase, RAG Metrics, G-Eval & Red Teaming",
       href: "/tracks/ai-evaluation-deepeval",
       lessons: countBySlug.get("ai-evaluation-deepeval") ?? 0,
       icon: Bot,
+    },
+    {
+      num: "04",
+      title: "TypeScript-based AI Evaluation Tool: Promptfoo",
+      subtitle: "YAML/CLI, Node/TS SDK, ApiProvider & CI Gates",
+      href: "/tracks/ai-evaluation-promptfoo",
+      lessons: countBySlug.get("ai-evaluation-promptfoo") ?? 0,
+      icon: Terminal,
     },
   ];
 
@@ -233,12 +236,15 @@ export default async function HomePage() {
                 Start Learning Path
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link
-                href={firstLessonHref}
+              <a
+                href="https://sdetpracticehub.nirmal-thanga.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
               >
-                Jump to Step 1
-              </Link>
+                Visit SDET Practice Lab
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -284,6 +290,9 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Collapsible Comparison Table (Selenium vs Cypress vs Playwright) */}
+      <FrameworkComparisonCollapse />
+
       {/* Main Split Layout: Two-Path Structured Steps Roadmap Diagram (Left) + External Labs (Right) */}
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         <section
@@ -316,17 +325,17 @@ export default async function HomePage() {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="rounded-full bg-indigo-600 px-3 py-0.5 text-xs font-bold text-white dark:bg-indigo-500">
-                  Path 1
+                  Phase 01
                 </span>
                 <h3 className="text-base font-extrabold text-slate-900 sm:text-lg dark:text-white">
-                  Traditional Quality Engineering (10 Steps)
+                  Traditional Quality Engineering (10 Topics)
                 </h3>
               </div>
               <Link
                 href="/roadmap?path=traditional"
                 className="text-xs font-semibold text-indigo-700 hover:underline dark:text-indigo-300"
               >
-                Explore Path 1 →
+                Explore Phase 01 →
               </Link>
             </div>
 
@@ -419,21 +428,21 @@ export default async function HomePage() {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="rounded-full bg-emerald-700 px-3 py-0.5 text-xs font-bold text-white dark:bg-emerald-700">
-                  Path 2
+                  Phase 02
                 </span>
                 <h3 className="text-base font-extrabold text-slate-900 sm:text-lg dark:text-white">
-                  AI Evaluation &amp; Agentic Quality (3 Steps)
+                  AI Evaluation &amp; Agentic Quality (4 Topics)
                 </h3>
               </div>
               <Link
                 href="/roadmap?path=ai-eval"
                 className="text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
               >
-                Explore Path 2 →
+                Explore Phase 02 →
               </Link>
             </div>
 
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {aiEvalSteps.map((step, idx) => {
                 const Icon = step.icon;
                 return (
@@ -460,9 +469,9 @@ export default async function HomePage() {
                         {step.subtitle}
                       </p>
                     </Link>
-                    {idx < 2 && (
+                    {idx < 3 && (
                       <ArrowRight
-                        className="hidden h-4 w-4 shrink-0 self-center text-emerald-500 md:ml-1.5 md:block"
+                        className="hidden h-4 w-4 shrink-0 self-center text-emerald-500 lg:ml-1 lg:block"
                         aria-hidden="true"
                       />
                     )}

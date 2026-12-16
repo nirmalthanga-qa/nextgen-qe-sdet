@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   BookOpen,
+  GraduationCap,
   Home,
   LogOut,
   Map as MapIcon,
@@ -45,6 +46,12 @@ export function AppHeader({ user }: AppHeaderProps) {
       label: "Learn",
       icon: MapIcon,
       match: pathname === "/roadmap" || pathname.startsWith("/tracks"),
+    },
+    {
+      href: "/curriculum",
+      label: "Curriculum",
+      icon: GraduationCap,
+      match: pathname.startsWith("/curriculum"),
     },
     {
       href: "/revision",

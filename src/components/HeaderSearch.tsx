@@ -59,6 +59,7 @@ interface SearchResponse {
 
 const APP_FEATURES = [
   { label: "Learn Roadmap", href: "/roadmap", icon: Compass, external: false },
+  { label: "Course Curriculum", href: "/curriculum", icon: BookOpen, external: false },
   { label: "Revision Hub", href: "/revision", icon: BookOpen, external: false },
   { label: "Interview Q&A", href: "/interview-questions", icon: MessageSquareText, external: false },
   { label: "AI Lab", href: "/ai-lab", icon: Sparkles, external: true },

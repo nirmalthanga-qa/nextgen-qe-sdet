@@ -2,7 +2,7 @@ import type { SeedTrack } from "./types";
 
 export const track04MobileMobilewright: SeedTrack = {
   slug: "mobile-testing-mobilewright",
-  title: "Mobile Testing & Native App Automation (Mobilewright)",
+  title: "Mobile Automation: Mobilewright",
   description:
     "Master mobile QA fundamentals—Web vs. Mobile Web vs. Native vs. Hybrid apps, Simulators vs. Emulators vs. Real Devices, gestures, OS permissions, lifecycle & offline testing—then automate iOS & Android apps with Playwright-style TypeScript using Mobilewright and Mobile MCP.",
   orderIndex: 4,
@@ -486,6 +486,67 @@ test("switches cleanly from native deep link into embedded WebView checkout", as
   await webPage.getByRole("button", { name: "Pay Now" }).click();
   await expect(webPage.getByText("Order Confirmed")).toBeVisible();
 });`,
+    },
+    {
+      slug: "mobilewright-docker-and-github-actions-cicd",
+      title: "Docker & CI/CD · Dockerized Android Emulator + GitHub Actions Pipeline for Mobilewright",
+      orderIndex: 9,
+      isPublished: true,
+      contentMd: `### 1. Containerizing Mobilewright (Android Emulator in Docker vs. macOS iOS Runners)
+Dockerizing mobile automation brings **reproducible SDK versions, deterministic ADB tooling, and zero "works on my machine" drift**—with one key OS rule every QE engineer must know:
+- **Android (Linux Containers + KVM):** Android Emulators run inside Linux Docker containers when hardware virtualization (\`/dev/kvm\`) is mounted (on Linux CI runners or local Linux/WSL2 hosts).
+- **iOS (macOS Runners Only):** Apple's Xcode Simulator requires macOS/Darwin—it **cannot** run inside Linux Docker containers, so GitHub Actions uses \`macos-15\` runners for iOS while Linux Docker handles Android!
+
+\`\`\`mermaid
+flowchart LR
+  Commit["Git Push / Pull Request"] --> AndroidDocker["Linux Runner (KVM) + Docker Compose<br/>Android Emulator + Mobilewright"]
+  Commit --> MacIOS["macOS-15 Runner (Native Xcode)<br/>iOS Simulator + Mobilewright"]
+  AndroidDocker --> Merge["npx mobilewright merge-reports"]
+  MacIOS --> Merge
+  Merge --> Gate["Unified PR Quality Gate + HTML Artifact"]
+\`\`\`
+
+---
+
+### 2. Multi-Container Compose Architecture & Ephemeral Cleanliness
+In \`docker-compose.mobile.yml\`, separate the **Android Emulator sidecar** from your **Mobilewright test runner** so tests wait for \`adb wait-for-device\` and \`sys.boot_completed=1\` before executing:
+- Mount your compiled \`.apk\` build artifact into \`/apps/app-release.apk\` (read-only).
+- Pass \`ADB_SERVER_SOCKET=tcp:android-emulator:5037\` or connect via ADB over TCP (\`adb connect android-emulator:5555\`).
+- Always upload \`test-results/\`, \`playwright-report/\`, and failure screenshots/videos with \`if: always()\` in GitHub Actions so CI failures are immediately debuggable!`,
+      codeSnippet: `# Dockerfile.mobilewright — Deterministic Node.js + Android SDK / ADB runner
+FROM node:22-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \\
+    android-tools-adb curl ca-certificates \\
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+
+# Verify Mobilewright CLI & native bridge health at image build time
+RUN npx mobilewright --version
+
+CMD ["sh", "-c", "adb connect \${ANDROID_ADB_HOST:-android-emulator:5555} && adb wait-for-device && npx mobilewright test --project=android-emulator --reporter=blob"]
+
+# --- .github/workflows/mobilewright-docker-ci.yml ---
+# jobs:
+#   android-docker:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - name: Enable KVM for hardware-accelerated Android Emulator
+#         run: |
+#           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+#           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+#       - name: Run Mobilewright Android suite in Docker Compose
+#         run: docker compose -f docker-compose.mobile.yml up --abort-on-container-exit --exit-code-from mobilewright-runner
+#       - uses: actions/upload-artifact@v4
+#         if: always()
+#         with:
+#           name: mobilewright-android-blob-report
+#           path: blob-report/`,
     },
   ],
 };

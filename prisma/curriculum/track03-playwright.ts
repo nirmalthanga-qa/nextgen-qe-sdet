@@ -5,7 +5,7 @@ import { playwrightHybridCiLessons } from "./track03-pw-hybrid-ci";
 
 export const track03Playwright: SeedTrack = {
   slug: "playwright-e2e-automation",
-  title: "End-to-End Automation Engineering (Playwright)",
+  title: "Web Automation: Playwright",
   description:
     "Master all 6 Playwright engineering pillars step-by-step: UI Automation (locators, iFrames, Shadow DOM, dialogs, tabs, POM, fixtures, Clock API), API Automation (payloads, Zod contracts, chaining, RBAC, upload/download), Accessibility (WCAG 2.1 AA), PostgreSQL DB Validations, Hybrid Architecture & Sharded Docker/GitHub Actions CI/CD.",
   orderIndex: 3,

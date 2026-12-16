@@ -4,7 +4,7 @@ import { track06PostgresqlSql } from "./track06-postgresql-sql";
 export const phase3Tracks: SeedTrack[] = [
   {
     slug: "non-functional-a11y-performance",
-    title: "Non-Functional Testing: Accessibility & Performance (k6)",
+    title: "Non-Functional Testing",
     description:
       "Ensure inclusive WCAG 2.1/2.2 AA experiences using POUR principles, semantic HTML, keyboard/screen-reader audits, WAVE & axe-core—paired with k6 smoke, load, stress, spike, and soak SLO gates.",
     orderIndex: 6,

@@ -6,9 +6,9 @@ import { getServerSession } from "@/lib/session";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NextGen QE & SDET — Learning Platform",
+  title: "NextGen QE Learning Platform",
   description:
-    "Mobile-first learning platform and Admin CMS for Software QA, TypeScript, Playwright, Postman, k6, Accessibility, Docker, CI/CD, and AI-Driven QE.",
+    "Structured Quality Engineering & AI Evaluation learning platform covering ISTQB, TypeScript, Python, Playwright, Mobilewright, DeepEval, Promptfoo, API, k6, PostgreSQL, Git, Docker & CI/CD.",
 };
 
 const THEME_INIT_SCRIPT = `
@@ -56,7 +56,7 @@ export default async function RootLayout({
                 QE
               </span>{" "}
               <span className="font-semibold text-slate-700 dark:text-slate-200">
-                &amp; SDET Learning Platform
+                Learning Platform
               </span>
             </span>
             <span>

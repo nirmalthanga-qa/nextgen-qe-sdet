@@ -175,7 +175,7 @@ export function RoadmapSection({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-                Path 1 · {traditionalTracks.length} Steps
+                Phase 01 · {traditionalTracks.length} Topics
               </span>
               <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
                 TypeScript · Playwright · Mobilewright
@@ -209,7 +209,7 @@ export function RoadmapSection({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                Path 2 · {aiEvalTracks.length} Steps
+                Phase 02 · {aiEvalTracks.length} Topics
               </span>
               <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
                 Python · DeepEval · Promptfoo
@@ -219,8 +219,8 @@ export function RoadmapSection({
               AI Evaluation &amp; Agentic Quality
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              ISTQB CT-AI v2.0, Python (Pytest, Pydantic, Asyncio), and AI
-              Evaluation with DeepEval (Python) &amp; Promptfoo (TypeScript CLI).
+              ISTQB CT-AI v2.0, Python (Pytest, Pydantic, Asyncio), DeepEval
+              (Python) &amp; Promptfoo (TypeScript).
             </p>
           </div>
         </button>

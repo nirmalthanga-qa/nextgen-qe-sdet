@@ -1,7 +1,7 @@
 export const openApiSpec = {
   openapi: "3.0.3",
   info: {
-    title: "NextGen QE & SDET Learning Platform API",
+    title: "NextGen QE Learning Platform API",
     version: "1.0.0",
     description:
       "REST API for the NextGen QE & SDET Learning Platform, Admin CMS, and QA Automation AUT (Playwright, Postman, k6, Swagger).",

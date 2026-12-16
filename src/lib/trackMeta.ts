@@ -17,7 +17,7 @@ export interface TrackDisplayMeta {
 
 const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   "qa-foundations": {
-    phase: "Step 1 · QE Concepts",
+    phase: "QE Concepts",
     learningPath: "traditional",
     tools: ["ISTQB CTFL v4.0", "ISTQB CTAL-TAE v2.0", "Scrum · Jira · SAFe"],
     sections: [
@@ -67,7 +67,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     ],
   },
   "javascript-typescript": {
-    phase: "Step 2 · TypeScript",
+    phase: "TypeScript & JS",
     learningPath: "traditional",
     tools: ["TypeScript", "JavaScript ES2022+", "Zod", "Node.js"],
     sections: [
@@ -283,7 +283,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
     tools: ["AWS", "IAM · S3 · CloudWatch", "RDS"],
   },
   "ai-driven-qe": {
-    phase: "Step 10 · AI-Driven QE",
+    phase: "AI-Driven QE",
     learningPath: "traditional",
     tools: ["LLMs", "RAG (pgvector)", "Playwright MCP", "LangGraph & Agents", "n8n"],
     isCapstone: false,
@@ -318,7 +318,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
   },
   "mobile-testing-mobilewright": {
     phase: "Mobile Automation",
-    tools: ["Mobile QA Basics", "mobilecli", "screen & device", "WebViews", "Mobile MCP"],
+    tools: ["Mobile QA Basics", "mobilecli", "screen & device", "WebViews", "Docker & CI/CD"],
     sections: [
       {
         id: "mobile-qa-foundations",
@@ -337,7 +337,7 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
         badge: "Mobilewright",
         title: "Chapter 2 · Native iOS & Android Automation with Mobilewright",
         description:
-          "Driverless mobilecli architecture, screen & device fixtures, accessibility-tree locators, swipes, Deep Links, Hybrid WebViews, Inspector/Codegen, CI/Cloud & Mobile MCP.",
+          "Driverless mobilecli architecture, screen & device fixtures, accessibility-tree locators, swipes, Deep Links, Hybrid WebViews, Inspector/Codegen & Mobile MCP.",
         lessonSlugs: [
           "mobilewright-architecture-vs-appium-and-setup",
           "mobilewright-screen-locators-and-touch-actions",
@@ -346,27 +346,35 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
           "mobilewright-webviews-inspector-codegen-and-pom",
         ],
       },
+      {
+        id: "mobilewright-docker-ci",
+        badge: "Docker & CI/CD",
+        title: "Chapter 3 · Dockerization & GitHub Actions CI/CD for Mobilewright",
+        description:
+          "Containerizing Android Emulators with KVM + Docker Compose, macOS iOS Simulator runners, artifact retention & merged blob reports.",
+        lessonSlugs: ["mobilewright-docker-and-github-actions-cicd"],
+      },
     ],
   },
   "git-for-quality-engineers": {
-    phase: "Step 8 · Git for QE",
+    phase: "Git for QE",
     learningPath: "traditional",
     tools: ["Git CLI", "Branching & PRs", "Merge vs. Rebase", "git bisect", ".gitignore"],
   },
   "istqb-ct-ai": {
-    phase: "AI Eval Step 1",
+    phase: "AI Testing",
     learningPath: "ai-eval",
     tools: ["ISTQB CT-AI v2.0", "ML Metrics", "GenAI & LLM Testing", "Data & Model Testing"],
   },
   "python-for-ai-evaluation": {
-    phase: "AI Eval Step 2",
+    phase: "Python",
     learningPath: "ai-eval",
     tools: ["Python 3.12", "Pytest", "Pydantic", "Asyncio", "httpx & logging"],
   },
   "ai-evaluation-deepeval": {
-    phase: "AI Eval Step 3",
+    phase: "DeepEval (Python)",
     learningPath: "ai-eval",
-    tools: ["DeepEval (Python)", "Promptfoo (TypeScript)", "RAG Metrics", "G-Eval & DAG", "Red Teaming"],
+    tools: ["DeepEval (Python)", "Pytest", "RAG Metrics", "G-Eval & DAG", "Red Teaming"],
     sections: [
       {
         id: "deepeval-core-metrics",
@@ -393,14 +401,54 @@ const TRACK_META_BY_SLUG: Record<string, TrackDisplayMeta> = {
       },
       {
         id: "deepeval-redteam-ci",
-        badge: "Red Team & Promptfoo",
-        title: "Section 3 · OWASP Red Teaming, CI Gates & Promptfoo (TypeScript CLI)",
+        badge: "Red Team & CI",
+        title: "Section 3 · OWASP Red Teaming, CI Gates & Confident AI",
         description:
-          "red_team() adversarial attacks, OWASP LLM 2025 & Agents 2026, YAML suites, caching (-c), Confident AI & Promptfoo TypeScript CLI evals.",
+          "red_team() adversarial attacks, OWASP LLM 2025 & Agents 2026, YAML suites, caching (-c) & Confident AI dashboards.",
         lessonSlugs: [
           "deepeval-red-teaming-and-ai-security",
           "deepeval-cicd-optimization-and-confident-ai",
-          "promptfoo-typescript-cli-evals-and-ci",
+        ],
+      },
+    ],
+  },
+  "ai-evaluation-promptfoo": {
+    phase: "Promptfoo (TypeScript)",
+    learningPath: "ai-eval",
+    tools: ["Promptfoo CLI", "Node/TS SDK", "ApiProvider", "Red Teaming", "GitHub Actions"],
+    sections: [
+      {
+        id: "promptfoo-yaml-assertions",
+        badge: "CLI & Assertions",
+        title: "Section 1 · Declarative YAML Matrices & Layered Assertions",
+        description:
+          "Prompts × Providers × Tests evaluation matrices, deterministic vs. custom JS/TS evaluators, and LLM-as-a-Judge rubrics.",
+        lessonSlugs: [
+          "promptfoo-fundamentals-and-declarative-yaml",
+          "promptfoo-assertions-deterministic-and-llm-judges",
+        ],
+      },
+      {
+        id: "promptfoo-sdk-providers",
+        badge: "TypeScript SDK",
+        title: "Section 2 · Programmatic TS SDK, ApiProvider, Transforms & Tracing",
+        description:
+          "promptfoo.evaluate() in Vitest/Jest, custom ApiProvider returning ProviderResponse, output transforms, caching, extensions & OpenTelemetry tracing.",
+        lessonSlugs: [
+          "promptfoo-programmatic-typescript-sdk",
+          "promptfoo-custom-apiprovider-and-provider-response",
+          "promptfoo-transforms-caching-and-extensions",
+        ],
+      },
+      {
+        id: "promptfoo-redteam-ci",
+        badge: "Red Team & CI",
+        title: "Section 3 · OWASP LLM Red Teaming & GitHub Actions Quality Gates",
+        description:
+          "Automated jailbreak/PII/prompt-injection probes and blocking PR merges with Promptfoo CI thresholds & JUnit/JSON artifacts.",
+        lessonSlugs: [
+          "promptfoo-red-teaming-and-security-probes",
+          "promptfoo-github-actions-ci-and-reporting",
         ],
       },
     ],

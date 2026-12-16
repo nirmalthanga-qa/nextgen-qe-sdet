@@ -2,7 +2,7 @@ import type { SeedTrack } from "./types";
 
 export const track04ApiPostmanSwagger: SeedTrack = {
   slug: "api-validation-postman-swagger",
-  title: "API Validation & Documentation (Postman & Swagger UI)",
+  title: "API Validation and Documentation",
   description:
     "Master REST & HTTP internals, headers/caching/pagination/CORS, OpenAPI 3.0 / Swagger contracts, Postman CRUD chaining & negative testing, AuthN/AuthZ (API Keys, JWT, OAuth 2.0, Cookies), JSON Schema validation, GraphQL/Webhooks, and Newman CI.",
   orderIndex: 5,

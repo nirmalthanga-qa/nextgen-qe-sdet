@@ -2,7 +2,7 @@ import type { SeedTrack } from "./types";
 
 export const track07CicdDocker: SeedTrack = {
   slug: "cicd-github-actions-docker",
-  title: "CI/CD & Containerization for SDETs (GitHub Actions & Docker)",
+  title: "Containerization and CI/CD",
   description:
     "End-to-end SDET DevOps engineering beyond Playwright: Dockerfiles, layer caching, Docker Compose service stacks, GitHub Actions multi-job pipelines, quality gates, secrets/vars, matrix strategies, and release automation.",
   orderIndex: 9,

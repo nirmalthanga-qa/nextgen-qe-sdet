@@ -5,7 +5,7 @@ export const track01IstqbCtAi: SeedTrack = {
   title: "ISTQB AI Testing (CT-AI v2.0)",
   description:
     "AI Evaluation & Agentic Quality Step 1: Complete ISTQB Certified Tester AI Testing (CT-AI v2.0) syllabus—AI fundamentals, quality characteristics & acceptance criteria, ML data/metrics/neural networks, testing GenAI/LLMs, input data, model & ML dev testing.",
-  orderIndex: 12,
+  orderIndex: 11,
   isPublished: true,
   lessons: [
   {

@@ -2,7 +2,7 @@ import type { SeedTrack } from "./types";
 
 export const track06PostgresqlSql: SeedTrack = {
   slug: "database-qe-postgresql",
-  title: "Database Engineering for QE / SDET (PostgreSQL)",
+  title: "Database",
   description:
     "Complete Basic-to-Advanced SQL & PostgreSQL mastery for SDETs: SELECT/WHERE/NULL/ORDER BY, DDL/DML/Data Types/UPSERT, Aggregations/CASE/Dates, Relational Keys/ACID, ALL JOINs/Subqueries/UNION/CTEs, Window Functions, EXPLAIN ANALYZE, JSONB, Node pg validation & parallel teardown.",
   orderIndex: 7,

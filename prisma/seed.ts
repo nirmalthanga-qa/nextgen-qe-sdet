@@ -12,6 +12,7 @@ import { track02JsTs } from "./curriculum/track02-js-ts";
 import { track02Python } from "./curriculum/track02-python";
 import { track03Playwright } from "./curriculum/track03-playwright";
 import { track03cDeepEval } from "./curriculum/track03c-deepeval";
+import { track03dPromptfoo } from "./curriculum/track03d-promptfoo";
 import { track04MobileMobilewright } from "./curriculum/track04-mobile-mobilewright";
 import { track04ApiPostmanSwagger } from "./curriculum/track04-api-postman-swagger";
 import { track08bGitForQe } from "./curriculum/track08b-git-for-qe";
@@ -200,7 +201,12 @@ async function seedCurriculum(allTracks: SeedTrack[]) {
   await prisma.track.deleteMany({
     where: {
       slug: {
-        in: ["playwright-automation", "api-performance-devops", "cypress-e2e-automation"],
+        in: [
+          "playwright-automation",
+          "api-performance-devops",
+          "cypress-e2e-automation",
+          "cloud-qe-aws",
+        ],
       },
     },
   });
@@ -215,6 +221,7 @@ async function seedCurriculum(allTracks: SeedTrack[]) {
           "agile-scrum-safe-jira-zephyr",
           "network-interception-files-and-iframes",
           "playwright-anti-flakiness-and-ddt",
+          "promptfoo-typescript-cli-evals-and-ci",
         ],
       },
     },
@@ -489,6 +496,7 @@ async function main() {
     track01IstqbCtAi,
     track02Python,
     track03cDeepEval,
+    track03dPromptfoo,
   ];
   const curriculum = await seedCurriculum(allTracks);
   console.log(

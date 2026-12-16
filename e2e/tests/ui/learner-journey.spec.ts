@@ -19,6 +19,29 @@ test.describe("Learner UI Core Journeys @smoke", () => {
       page.getByRole("heading", { name: /Interactive Labs & Docs/i })
     ).toBeVisible();
 
+    // Visit SDET Practice Lab external link replaces Jump to Step 1
+    const practiceLabLink = page.getByRole("link", { name: /Visit SDET Practice Lab/i });
+    await expect(practiceLabLink).toHaveAttribute(
+      "href",
+      "https://sdetpracticehub.nirmal-thanga.com/"
+    );
+    await expect(practiceLabLink).toHaveAttribute("target", "_blank");
+    await expect(page.getByRole("link", { name: /Jump to Step 1/i })).toHaveCount(0);
+
+    // Collapsible Comparison Table (collapsed by default, expands on click)
+    await expect(
+      page.getByRole("heading", {
+        name: /Comparison of Selenium vs\. Cypress vs\. Playwright/i,
+      })
+    ).toBeVisible();
+    const comparisonToggle = page.getByRole("button", { name: /Compare Tools/i });
+    await expect(comparisonToggle).toHaveAttribute("aria-expanded", "false");
+    await comparisonToggle.click();
+    await expect(
+      page.getByRole("button", { name: /Hide Comparison/i })
+    ).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText(/Auto-Waiting & Isolation/i)).toBeVisible();
+
     // Right-side external lab links
     const labsPanel = page.getByRole("complementary", {
       name: /Interactive Labs & Docs/i,
@@ -77,7 +100,7 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     await expect(page).toHaveURL(/\/roadmap$/);
   });
 
-  test("Roadmap switches between Traditional QE (10 Steps) and AI Evaluation & Agentic Quality (3 Steps)", async ({
+  test("Roadmap switches between Traditional QE (10 Topics) and AI Evaluation & Agentic Quality (4 Topics)", async ({
     page,
   }) => {
     await page.goto("/roadmap");
@@ -110,7 +133,25 @@ test.describe("Learner UI Core Journeys @smoke", () => {
       page.getByRole("link", { name: /Programming Language: Python for AI Evaluation/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /AI Evaluation: DeepEval \(Python\) & Promptfoo \(TypeScript\)/i })
+      page.getByRole("link", { name: /Python-based AI Evaluation Tool: DeepEval/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /TypeScript-based AI Evaluation Tool: Promptfoo/i })
+    ).toBeVisible();
+  });
+
+  test("Course Curriculum page renders Phase 01 (10 Topics) and Phase 02 (4 Topics)", async ({
+    page,
+  }) => {
+    await page.goto("/curriculum");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Course Curriculum/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Traditional Quality Engineering \(10 Topics\)/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /AI Evaluation & Agentic Quality \(4 Topics\)/i })
     ).toBeVisible();
   });
 
