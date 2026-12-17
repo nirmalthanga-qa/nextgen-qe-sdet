@@ -50,6 +50,22 @@ test.describe("WCAG 2.1 AA Automated Accessibility Suite @a11y", () => {
       }, theme);
 
       await compareBtn.hover();
+    // Focused HeaderSearch input in Dark Mode must keep dark background & readable text
+    const headerSearch = page.getByRole("searchbox", {
+      name: /Search platform topics and features/i,
+    });
+    if (await headerSearch.isVisible()) {
+      await headerSearch.click();
+      await headerSearch.fill("Playwright");
+      const searchScan = await new AxeBuilder({ page })
+        .include("header")
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(
+        searchScan.violations,
+        "Focused header search bar contrast violations in dark mode"
+      ).toEqual([]);
+    }
       const hoverScan = await new AxeBuilder({ page })
         .include("section[aria-labelledby='comparison-collapse-heading']")
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

@@ -164,7 +164,7 @@ export function HeaderSearch() {
           }}
           placeholder="Search topics, Q&A, tools... (/)"
           aria-label="Search platform topics and features"
-          className="h-9 w-full rounded-lg border border-slate-300 bg-slate-50 pr-8 pl-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-indigo-400"
+          className="h-9 w-full rounded-lg border border-slate-300 bg-slate-50 pr-8 pl-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-indigo-400 dark:focus:bg-slate-950"
         />
         {loading ? (
           <Loader2
