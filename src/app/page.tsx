@@ -185,6 +185,18 @@ export default async function HomePage() {
       iconBg:
         "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
     },
+    {
+      title: "GraphQL IDE",
+      href: "/api/graphql",
+      badge: "Live GraphiQL",
+      description:
+        "Run real PostgreSQL-backed GraphQL queries, nested relations, introspection & RBAC mutations.",
+      icon: Code2,
+      accent:
+        "border-fuchsia-200 hover:border-fuchsia-400 dark:border-fuchsia-900/70 dark:hover:border-fuchsia-500",
+      iconBg:
+        "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/70 dark:text-fuchsia-300",
+    },
   ];
 
   return (

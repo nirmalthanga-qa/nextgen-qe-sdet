@@ -419,6 +419,42 @@ export const openApiSpec = {
         },
       },
     },
+    "/api/graphql": {
+      get: {
+        tags: ["GraphQL"],
+        summary: "Interactive GraphiQL IDE for exploring the Prisma-backed GraphQL schema",
+        responses: {
+          "200": { description: "GraphiQL HTML Explorer" },
+        },
+      },
+      post: {
+        tags: ["GraphQL"],
+        summary: "Execute GraphQL queries, nested Track/Lesson relations, introspection & RBAC mutations",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                required: ["query"],
+                properties: {
+                  query: {
+                    type: "string",
+                    example:
+                      'query { track(slug: "playwright-e2e-automation") { title lessonCount lessons { slug title } } }',
+                  },
+                  variables: { type: "object" },
+                  operationName: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          "200": { description: "GraphQL response ({ data, errors })" },
+        },
+      },
+    },
     "/api/admin/overview": {
       get: {
         tags: ["Admin"],
