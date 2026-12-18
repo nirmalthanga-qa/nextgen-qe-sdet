@@ -47,10 +47,9 @@ export default async function AdminPage() {
     );
   }
 
-  const [usersCount, quizzesCount, tracks, revisionItems, interviewQuestions] =
+  const [usersCount, tracks, revisionItems, interviewQuestions] =
     await Promise.all([
       prisma.user.count(),
-      prisma.quiz.count(),
       prisma.track.findMany({
         orderBy: { orderIndex: "asc" },
         include: {
@@ -78,7 +77,6 @@ export default async function AdminPage() {
           tracks: tracks.length,
           lessons: lessonsCount,
           revisionItems: revisionItems.length,
-          quizzes: quizzesCount,
         }}
         initialTracks={tracks}
         initialRevisionItems={revisionItems}

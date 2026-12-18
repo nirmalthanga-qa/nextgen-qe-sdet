@@ -68,7 +68,6 @@ interface AdminCmsClientProps {
     tracks: number;
     lessons: number;
     revisionItems: number;
-    quizzes: number;
   };
   initialTracks: AdminTrack[];
   initialRevisionItems: AdminRevisionItem[];

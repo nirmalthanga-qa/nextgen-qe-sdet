@@ -68,6 +68,24 @@ interface TriageResponse {
   n8nDelivery: { forwarded: boolean; status: string };
 }
 
+interface EvalCheck {
+  name: string;
+  category: string;
+  passed: boolean;
+  score: number;
+  reason: string;
+}
+
+interface EvalResponse {
+  framework: "deepeval" | "promptfoo";
+  providerUsed?: string;
+  providerNote?: string;
+  overallPass: boolean;
+  overallScore: number;
+  checks: EvalCheck[];
+  generatedConfigSnippet: string;
+}
+
 const SAMPLE_RAG_QUERIES = [
   "How do I prevent flaky tests in Playwright CI?",
   "How does SAFe PI Planning connect to team Scrum?",
@@ -105,9 +123,9 @@ export function AiLabClient({
   indexedChunks: number;
   llmStatus: LlmConfigStatus;
 }) {
-  const [activeTab, setActiveTab] = useState<"rag" | "generator" | "triage">(
-    "rag"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "rag" | "generator" | "triage" | "eval"
+  >("rag");
   const [provider, setProvider] = useState<"local" | "gemini" | "openai">(
     "local"
   );
@@ -136,6 +154,26 @@ export function AiLabClient({
   const [errorLog, setErrorLog] = useState(SAMPLE_FAILURE_LOGS[0].log);
   const [triageLoading, setTriageLoading] = useState(false);
   const [triageResult, setTriageResult] = useState<TriageResponse | null>(null);
+
+  // Tab 4: AI Eval & Guardrails Simulator state
+  const [evalFramework, setEvalFramework] = useState<"deepeval" | "promptfoo">(
+    "deepeval"
+  );
+  const [evalScenario, setEvalScenario] = useState(
+    "Grounded Playwright Retry Advice"
+  );
+  const [evalPrompt, setEvalPrompt] = useState(
+    "How should I stabilize flaky tests in Playwright CI?"
+  );
+  const [evalContext, setEvalContext] = useState(
+    "Use web-first assertions like expect(locator).toBeVisible(), avoid waitForTimeout, enable retries: 2 on CI, and collect trace: 'on-first-retry'."
+  );
+  const [evalOutput, setEvalOutput] = useState(
+    "To stabilize flaky tests in Playwright CI, replace waitForTimeout with web-first assertions like expect(locator).toBeVisible(), configure retries: 2 in playwright.config.ts, and enable trace: 'on-first-retry'."
+  );
+  const [evalRequireJson, setEvalRequireJson] = useState(false);
+  const [evalLoading, setEvalLoading] = useState(false);
+  const [evalResult, setEvalResult] = useState<EvalResponse | null>(null);
 
   async function runRagSearch(e?: FormEvent, customQuery?: string) {
     e?.preventDefault();
@@ -208,6 +246,32 @@ export function AiLabClient({
       }
     } finally {
       setTriageLoading(false);
+    }
+  }
+
+  async function runAiEval(e: FormEvent) {
+    e.preventDefault();
+    setEvalLoading(true);
+    try {
+      const res = await fetch("/api/ai/eval", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          framework: evalFramework,
+          scenarioName: evalScenario,
+          promptInput: evalPrompt,
+          expectedContext: evalContext,
+          modelOutput: evalOutput,
+          requiredJsonSchema: evalRequireJson,
+          maxWords: 120,
+          provider,
+        }),
+      });
+      if (res.ok) {
+        setEvalResult(await res.json());
+      }
+    } finally {
+      setEvalLoading(false);
     }
   }
 
@@ -323,6 +387,11 @@ export function AiLabClient({
             { id: "rag", label: "1. pgvector Semantic RAG", icon: Database },
             { id: "generator", label: "2. Grounded Test Generator", icon: Bot },
             { id: "triage", label: "3. n8n CI Failure Triage", icon: Webhook },
+            {
+              id: "eval",
+              label: "4. AI Eval (DeepEval / Promptfoo)",
+              icon: ShieldCheck,
+            },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
@@ -746,6 +815,215 @@ export function AiLabClient({
               <CodeBlock
                 code={JSON.stringify(triageResult.n8nPayload, null, 2)}
                 label={`n8n Webhook JSON Payload — ${triageResult.n8nDelivery.status}`}
+              />
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* TAB 4: AI EVAL & GUARDRAILS SIMULATOR */}
+      {activeTab === "eval" && (
+        <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              AI Evaluation &amp; Guardrails Simulator (DeepEval / Promptfoo)
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              Score an LLM response for Faithfulness, Answer Relevancy, PII /
+              Prompt-Injection Guardrails, and JSON/SLA compliance, then export
+              a CI-ready DeepEval Pytest or Promptfoo YAML gate.
+            </p>
+          </div>
+
+          <form onSubmit={runAiEval} className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="eval-framework"
+                  className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+                >
+                  Target Eval Framework
+                </label>
+                <select
+                  id="eval-framework"
+                  value={evalFramework}
+                  onChange={(e) =>
+                    setEvalFramework(
+                      e.target.value as "deepeval" | "promptfoo"
+                    )
+                  }
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900"
+                >
+                  <option value="deepeval">DeepEval (Python + Pytest)</option>
+                  <option value="promptfoo">
+                    Promptfoo (TypeScript / YAML)
+                  </option>
+                </select>
+              </div>
+              <div>
+                <label
+                  htmlFor="eval-scenario"
+                  className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+                >
+                  Scenario Name
+                </label>
+                <input
+                  id="eval-scenario"
+                  type="text"
+                  value={evalScenario}
+                  onChange={(e) => setEvalScenario(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="eval-prompt"
+                  className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+                >
+                  User Prompt Input
+                </label>
+                <textarea
+                  id="eval-prompt"
+                  rows={2}
+                  value={evalPrompt}
+                  onChange={(e) => setEvalPrompt(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="eval-context"
+                  className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+                >
+                  Expected / Retrieval Context (Ground Truth)
+                </label>
+                <textarea
+                  id="eval-context"
+                  rows={2}
+                  value={evalContext}
+                  onChange={(e) => setEvalContext(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="eval-output"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+              >
+                Candidate Model Output
+              </label>
+              <textarea
+                id="eval-output"
+                rows={3}
+                value={evalOutput}
+                onChange={(e) => setEvalOutput(e.target.value)}
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+                <input
+                  type="checkbox"
+                  checked={evalRequireJson}
+                  onChange={(e) => setEvalRequireJson(e.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                />
+                Enforce Strict JSON Contract Assertion
+              </label>
+
+              <button
+                type="submit"
+                disabled={evalLoading}
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+              >
+                {evalLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                )}
+                Run AI Eval Gate
+              </button>
+            </div>
+          </form>
+
+          {evalResult && (
+            <div className="space-y-4 border-t border-slate-200 pt-5 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    Composite Eval Gate Score
+                  </p>
+                  <p className="text-2xl font-extrabold text-slate-900 dark:text-white">
+                    {evalResult.overallScore}%
+                  </p>
+                </div>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold ${
+                    evalResult.overallPass
+                      ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300"
+                      : "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-300"
+                  }`}
+                >
+                  {evalResult.overallPass ? (
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  {evalResult.overallPass
+                    ? "CI Eval Gate: PASS"
+                    : "CI Eval Gate: FAIL"}
+                </span>
+              </div>
+
+              <div className="grid gap-3 md:grid-cols-2">
+                {evalResult.checks.map((check) => (
+                  <div
+                    key={check.name}
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                        {check.category}
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                          check.passed
+                            ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300"
+                            : "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-300"
+                        }`}
+                      >
+                        {check.passed ? "PASS" : "FAIL"} · {check.score}%
+                      </span>
+                    </div>
+                    <h3 className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+                      {check.name}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      {check.reason}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {evalResult.providerNote && (
+                <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  Engine: {evalResult.providerNote}
+                </p>
+              )}
+
+              <CodeBlock
+                code={evalResult.generatedConfigSnippet}
+                label={
+                  evalResult.framework === "deepeval"
+                    ? "Exported DeepEval Pytest Suite (test_eval.py)"
+                    : "Exported Promptfoo Config (promptfooconfig.yaml)"
+                }
               />
             </div>
           )}

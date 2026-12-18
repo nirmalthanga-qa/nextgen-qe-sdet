@@ -1,7 +1,7 @@
 import { expect, test } from "../../fixtures";
 
-test.describe("Playwright Practice Playground — All 8 Live Challenges @playground", () => {
-  test("automates Dynamic Table, iFrame, Shadow DOM, Dialogs, Upload/Download, Drag & Drop, Multi-Tab & Async Wait", async ({
+test.describe("Playwright Practice Playground — All 14 Live Challenges @playground", () => {
+  test("automates Dynamic Table, iFrame, Shadow DOM, Dialogs, Upload/Download, Drag & Drop, Multi-Tab, Async Wait, and Challenges 09-14", async ({
     page,
     context,
   }) => {
@@ -90,6 +90,61 @@ test.describe("Playwright Practice Playground — All 8 Live Challenges @playgro
       await expect(page.getByTestId("async-toast")).toContainText(
         "confirmed cleanly"
       );
+    });
+
+    await test.step("9. Form Controls (checkbox, radio, select, multi-select, date, slider)", async () => {
+      await page.getByLabel("firefox").check();
+      await page.getByLabel("headed").check();
+      await page.getByLabel("Environment (Single Select)").selectOption("prod");
+      await page.getByLabel("Test Tags (Multi-Select)").selectOption(["@smoke", "@a11y"]);
+      await page.getByLabel("Release Date (Date Input)").fill("2026-12-31");
+      await page.getByRole("slider", { name: "CI Workers" }).fill("6");
+      await expect(page.getByTestId("form-summary")).toContainText("prod");
+    });
+
+    await test.step("10. Hover Tooltip & Right-Click Context Menu", async () => {
+      await page.getByRole("button", { name: /Hover or Focus/i }).hover();
+      await expect(page.getByRole("tooltip")).toBeVisible();
+      await page.getByTestId("context-menu-zone").click({ button: "right" });
+      await page.getByRole("menuitem", { name: "Run @smoke" }).click();
+    });
+
+    await test.step("11. Autocomplete Combobox selection", async () => {
+      const combobox = page.getByRole("combobox", { name: /Search QE Tool/i });
+      await combobox.fill("Promptfoo");
+      await page.getByRole("option", { name: /Promptfoo/i }).click();
+      await expect(combobox).toHaveValue(/Promptfoo/i);
+    });
+
+    await test.step("12. Accessible Modal Dialog & Live Toast", async () => {
+      await page.getByRole("button", { name: "Open QA Sign-Off Modal" }).click();
+      const dialog = page.getByRole("dialog", { name: "Release QA Sign-Off" });
+      await dialog.getByLabel("Sign-off Note").fill("Approved for prod");
+      await dialog.getByRole("button", { name: "Approve Release" }).click();
+      await expect(page.getByRole("status").filter({ hasText: "Approved for prod" })).toBeVisible();
+    });
+
+    await test.step("13. Double-Click Inline Edit & Disabled/Enabled Gate", async () => {
+      await page.getByTestId("dblclick-target").dblclick();
+      await page.getByLabel("Inline suite name").fill("Nightly Regression");
+      await page.keyboard.press("Enter");
+      await expect(page.getByTestId("dblclick-target")).toContainText("Nightly Regression");
+
+      const deployBtn = page.getByRole("button", { name: "Trigger Production Deploy" });
+      await expect(deployBtn).toBeDisabled();
+      await page.getByLabel(/confirm all CI gates/i).check();
+      await expect(deployBtn).toBeEnabled();
+    });
+
+    await test.step("14. localStorage & page.route() Network Mock", async () => {
+      await page.getByRole("button", { name: "Save to localStorage" }).click();
+      await page.getByRole("button", { name: "Read Key" }).click();
+
+      await page.route("**/api/health", (route) =>
+        route.fulfill({ status: 200, json: { status: "mocked-ok" } })
+      );
+      await page.getByRole("button", { name: "Fetch /api/health" }).click();
+      await expect(page.getByTestId("api-health-status")).toContainText("mocked-ok");
     });
   });
 });

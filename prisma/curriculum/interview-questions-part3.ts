@@ -263,7 +263,7 @@ const results = await Promise.allSettled(
 
   // --- CI/CD, Docker & AWS Cloud (+2 -> 15 total) ---
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "Compare Rolling, Blue-Green, Canary Deployments, and Feature Flags — what is QA's role in each?",
@@ -273,7 +273,7 @@ const results = await Promise.allSettled(
 - **Feature Flags (Decoupling Deploy from Release):** Deploy dark code safely to production, enable the flag only for internal QA accounts first, verify live, then roll out progressively!`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "Explain Docker `CMD` vs. `ENTRYPOINT`, `COPY` vs. `ADD`, and why Multi-Stage Builds matter for SDET CI pipelines.",

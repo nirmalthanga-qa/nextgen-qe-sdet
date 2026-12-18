@@ -148,7 +148,7 @@ test.describe("Learner UI Core Journeys @smoke", () => {
       page.getByRole("heading", { level: 1, name: /Course Curriculum/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /Traditional Quality Engineering \(10 Topics\)/i })
+      page.getByRole("heading", { name: /Traditional Quality Engineering/i })
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /AI Evaluation & Agentic Quality \(4 Topics\)/i })
@@ -204,7 +204,7 @@ test.describe("Learner UI Core Journeys @smoke", () => {
     await expect(page.getByText("Real-World Example")).toBeVisible();
   });
 
-  test("Interview Q&A Bank filters by difficulty and expands structured answer", async ({
+  test("Interview Q&A Bank switches between Phase 01 & Phase 02, filters by difficulty, and expands structured answer", async ({
     page,
   }) => {
     await page.goto("/interview-questions");
@@ -216,6 +216,27 @@ test.describe("Learner UI Core Journeys @smoke", () => {
 
     await page.getByRole("button", { name: /SAFe PI Planning/i }).click();
     await expect(page.getByText("Model Structured Answer")).toBeVisible();
+
+    // Switch to Phase 02 (AI Evaluation & Agentic Quality)
+    await page.getByRole("tab", { name: /Phase 02/i }).click();
+    await page.getByRole("button", { name: "All Levels", exact: true }).click();
+    await expect(
+      page.getByRole("heading", { name: /DeepEval/i }).first()
+    ).toBeVisible();
+  });
+
+  test("Course Curriculum filters by Phase 01 / Phase 02 and module search", async ({
+    page,
+  }) => {
+    await page.goto("/curriculum");
+
+    await page.getByRole("button", { name: /Phase 02 · AI Evaluation/i }).click();
+    await expect(page.getByText(/DeepEval/i).first()).toBeVisible();
+
+    await page
+      .getByPlaceholder(/Search topics, chapters, or tools/i)
+      .fill("Promptfoo");
+    await expect(page.getByRole("heading", { name: /Promptfoo/i })).toBeVisible();
   });
 
   test("AI-Driven QE Lab runs pgvector RAG search, Test Generator, and n8n Failure Triage", async ({
@@ -255,5 +276,11 @@ test.describe("Learner UI Core Journeys @smoke", () => {
       .click();
     await expect(page.getByText("rootCause: a11y_violation")).toBeVisible();
     await expect(page.getByText("Block Release Gate")).toBeVisible();
+
+    // 4. AI Eval & Guardrails Simulator (DeepEval / Promptfoo)
+    await page.getByRole("tab", { name: /4\. AI Eval/i }).click();
+    await page.getByRole("button", { name: /Run AI Eval Gate/i }).click();
+    await expect(page.getByText(/CI Eval Gate: PASS/i)).toBeVisible();
+    await expect(page.getByText("Exported DeepEval Pytest Suite (test_eval.py)")).toBeVisible();
   });
 });

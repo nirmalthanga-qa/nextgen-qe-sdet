@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  Bot,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Circle,
   Lightbulb,
   Search,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -66,12 +68,21 @@ function getCodeLabel(category: string): string {
   return "Practical Code Example";
 }
 
+function isAiEvalInterviewCategory(category: string): boolean {
+  return /CT-AI|Python for AI|DeepEval|Promptfoo/i.test(category);
+}
+
 export function InterviewQuestionsClient({
   questions,
   categories,
   initialQuery,
   initialCategory,
 }: InterviewQuestionsClientProps) {
+  const [activePath, setActivePath] = useState<"traditional" | "ai-eval">(
+    initialCategory && isAiEvalInterviewCategory(initialCategory)
+      ? "ai-eval"
+      : "traditional"
+  );
   const [query, setQuery] = useState(initialQuery);
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [difficulty, setDifficulty] = useState<
@@ -128,9 +139,30 @@ export function InterviewQuestionsClient({
     });
   }
 
+  const traditionalQuestions = useMemo(
+    () => questions.filter((q) => !isAiEvalInterviewCategory(q.category)),
+    [questions]
+  );
+  const aiEvalQuestions = useMemo(
+    () => questions.filter((q) => isAiEvalInterviewCategory(q.category)),
+    [questions]
+  );
+
+  const pathQuestions =
+    activePath === "traditional" ? traditionalQuestions : aiEvalQuestions;
+  const pathCategories = useMemo(
+    () =>
+      categories.filter((c) =>
+        activePath === "traditional"
+          ? !isAiEvalInterviewCategory(c)
+          : isAiEvalInterviewCategory(c)
+      ),
+    [categories, activePath]
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return questions.filter((item) => {
+    return pathQuestions.filter((item) => {
       if (activeCategory && item.category !== activeCategory) return false;
       if (difficulty !== "ALL" && item.difficulty !== difficulty) return false;
       if (!q) return true;
@@ -141,7 +173,7 @@ export function InterviewQuestionsClient({
         (item.followUpTip?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [questions, query, activeCategory, difficulty]);
+  }, [pathQuestions, query, activeCategory, difficulty]);
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -159,6 +191,86 @@ export function InterviewQuestionsClient({
 
   return (
     <div className="space-y-6">
+      {/* 2-Path Interview Switcher: Phase 01 vs Phase 02 */}
+      <div
+        role="tablist"
+        aria-label="Choose interview path"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            setActivePath((prev) =>
+              prev === "traditional" ? "ai-eval" : "traditional"
+            );
+            setActiveCategory("");
+          }
+        }}
+        className="grid gap-3 md:grid-cols-2"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activePath === "traditional"}
+          onClick={() => {
+            setActivePath("traditional");
+            setActiveCategory("");
+          }}
+          className={`flex items-center justify-between gap-3 rounded-2xl border-2 px-5 py-4 text-left transition ${
+            activePath === "traditional"
+              ? "border-indigo-600 bg-indigo-50/70 shadow-xs dark:border-indigo-500 dark:bg-indigo-950/40"
+              : "border-slate-200 bg-white hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white dark:bg-indigo-500">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                Phase 01 · Interview Q&amp;A
+              </p>
+              <p className="text-sm font-extrabold text-slate-900 sm:text-base dark:text-white">
+                Traditional Quality Engineering
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+            {traditionalQuestions.length}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activePath === "ai-eval"}
+          onClick={() => {
+            setActivePath("ai-eval");
+            setActiveCategory("");
+          }}
+          className={`flex items-center justify-between gap-3 rounded-2xl border-2 px-5 py-4 text-left transition ${
+            activePath === "ai-eval"
+              ? "border-emerald-600 bg-emerald-50/70 shadow-xs dark:border-emerald-500 dark:bg-emerald-950/40"
+              : "border-slate-200 bg-white hover:border-emerald-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white dark:bg-emerald-600">
+              <Bot className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                Phase 02 · Interview Q&amp;A
+              </p>
+              <p className="text-sm font-extrabold text-slate-900 sm:text-base dark:text-white">
+                AI Evaluation &amp; Agentic Quality
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            {aiEvalQuestions.length}
+          </span>
+        </button>
+      </div>
+
       {/* Readiness Progress Card */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
@@ -265,10 +377,10 @@ export function InterviewQuestionsClient({
                 : "border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             }`}
           >
-            All Topics ({questions.length})
+            All Topics ({pathQuestions.length})
           </button>
 
-          {categories.map((cat) => {
+          {pathCategories.map((cat) => {
             const active = activeCategory === cat;
             return (
               <button
@@ -291,7 +403,7 @@ export function InterviewQuestionsClient({
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs dark:border-slate-800">
           <p aria-live="polite" className="font-medium text-slate-500 dark:text-slate-400">
             Showing <strong className="text-slate-900 dark:text-white">{filtered.length}</strong> of{" "}
-            {questions.length} interview questions
+            {pathQuestions.length} interview questions
           </p>
           <div className="flex items-center gap-3">
             <button

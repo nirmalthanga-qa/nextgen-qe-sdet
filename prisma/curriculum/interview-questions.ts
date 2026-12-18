@@ -4,6 +4,7 @@ import { interviewQuestionsPart2 } from "./interview-questions-part2";
 import { interviewQuestionsPart3 } from "./interview-questions-part3";
 import { interviewQuestionsMobile } from "./interview-questions-mobile";
 import { interviewQuestionsMnc } from "./interview-questions-mnc";
+import { interviewQuestionsPhase2AndGit } from "./interview-questions-phase2-git";
 
 export interface SeedInterviewQuestion {
   category: string;
@@ -300,14 +301,14 @@ HAVING COUNT(l.id) = 0;`,
 
   // 9. CI/CD, Docker & AWS Cloud
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question: "Why do Playwright containers sometimes crash in Docker on heavy pages, and how do you optimize Dockerfile build speed?",
     answerMd: `- **Chromium Crashes in Docker:** Docker defaults shared memory \`/dev/shm\` to just **64MB**, which crashes Chromium tabs on complex pages. Fix it by passing **\`--ipc=host\`** (or \`shm_size: '1gb'\` in \`docker-compose.yml\`).
 - **Fast Builds via Layer Caching:** Add \`.dockerignore\` (skip \`node_modules\`, \`.next\`, \`.git\`), and always \`COPY package*.json ./\` + \`RUN npm ci\` **before** \`COPY . .\` so editing test files reuses the cached dependency layer!`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question: "In GitHub Actions, how do you guarantee test failure artifacts upload, keep secrets safe, and handle AWS permissions?",
     answerMd: `- **Always Upload Evidence:** Put **\`if: always()\`** on \`actions/upload-artifact\` so traces, screenshots, and HTML reports still upload when tests fail!
@@ -315,7 +316,7 @@ HAVING COUNT(l.id) = 0;`,
 - **AWS Security:** Use **GitHub OIDC** to assume a short-lived, least-privilege **IAM Role** (scoped strictly to your S3 report bucket and staging CloudWatch logs) instead of committing static AWS Access Keys.`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "LEAD",
     question: "A staging API returns intermittent 500s on AWS during your Playwright/k6 run. How do you investigate as a Senior SDET?",
     answerMd: `1. Capture the failing HTTP status, endpoint, timestamp, and **\`x-amzn-requestid\` / \`x-request-id\`** header from Playwright trace or k6 logs.
@@ -352,5 +353,6 @@ export const seedInterviewQuestionsList: SeedInterviewQuestion[] = [
   ...interviewQuestionsPart2,
   ...interviewQuestionsMobile,
   ...interviewQuestionsPart3,
+  ...interviewQuestionsPhase2AndGit,
   ...interviewQuestionsMnc,
 ];

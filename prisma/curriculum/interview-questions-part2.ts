@@ -5,7 +5,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
   // CI/CD, DOCKER & AWS CLOUD (+10 NEW — Total 13)
   // =========================================================================
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "LEAD",
     question:
       "A GitHub Actions pipeline takes 45 minutes and developers are starting to bypass it. How do you refactor it under 5–8 minutes?",
@@ -15,7 +15,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 4. **Horizontal Sharding + Path Filters:** Shard Playwright across 4–6 runners (\`--shard=1/4 --reporter=blob\`) and use path filters in monorepos so commits only test impacted services.`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "How do you secure GitHub Actions CI/CD pipelines against supply-chain attacks and credential leaks?",
@@ -25,7 +25,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 4. **Never Run Untrusted Fork PRs with Write Secrets:** Separate \`pull_request\` (read-only) from \`pull_request_target\`, and scan Docker images with Trivy/Grype on every build.`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "Explain Multi-Stage Docker Builds, non-root containers, and Docker `HEALTHCHECK` for production apps and QA runners.",
@@ -34,7 +34,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 - **\`HEALTHCHECK\` + \`depends_on: condition: service_healthy\`:** Ensures app and Playwright containers never boot before PostgreSQL \`pg_isready\` passes!`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "How do you run isolated multi-service integration tests (App + PostgreSQL + Redis/n8n) concurrently in Docker without port or data collisions?",
@@ -43,7 +43,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 - Bind-mount report folders (\`./playwright-report:/app/playwright-report\`) so HTML reports and traces persist after containers exit.`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "Explain Continuous Integration vs. Continuous Delivery vs. Continuous Deployment — and QA's exact role in each.",
@@ -52,7 +52,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 - **Continuous Deployment:** Every green commit ships automatically all the way to **Production** — requiring rock-solid automated quality gates, Canary rollouts (5% → 100%), CloudWatch error alarms, and automatic rollback!`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "How do you design an automated test strategy for an asynchronous, event-driven AWS workflow (API Gateway → SQS → Lambda → RDS/DLQ)?",
@@ -62,7 +62,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 4. **Local Parity:** Use LocalStack or Dockerized emulators in PR pipelines and real AWS Staging for pre-release integration.`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "LEAD",
     question:
       "Design an Ephemeral PR Environment strategy on AWS so every Pull Request gets its own isolated URL and database for E2E testing.",
@@ -71,7 +71,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 3. **On PR Close/Merge:** An automated teardown workflow destroys the PR stack so zero orphaned cloud costs accumulate!`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "How do you securely connect QA tools or CI runners to a private Amazon RDS PostgreSQL database without exposing port 5432 to the public internet?",
@@ -80,7 +80,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 - **For CI Runners:** Run GitHub Actions self-hosted / VPC-peered runners inside the private subnet, enforce TLS (\`ssl: { rejectUnauthorized: true }\`), and fetch DB credentials dynamically from **AWS Secrets Manager**.`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "SENIOR",
     question:
       "After deploying a frontend update behind AWS CloudFront, users still see old broken JavaScript. Explain why and how QA validates CDN caching.",
@@ -88,7 +88,7 @@ export const interviewQuestionsPart2: SeedInterviewQuestion[] = [
 - **QA Checks:** Verify HTML pages use \`Cache-Control: no-cache\` while hashed static assets use \`immutable\`, verify authenticated API responses (\`/api/auth/me\`) return \`Cache-Control: no-store\` (preventing cross-user cache leaks), and inspect the \`X-Cache: Hit/Miss from cloudfront\` header.`,
   },
   {
-    category: "CI/CD, Docker & AWS Cloud",
+    category: "CI/CD & Docker",
     difficulty: "LEAD",
     question:
       "How do Canary Deployments, Feature Flags, Synthetic Monitoring, and AWS X-Ray strengthen Shift-Right Quality Engineering?",

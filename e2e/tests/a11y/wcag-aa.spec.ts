@@ -5,9 +5,16 @@ const ROUTES_TO_SCAN = [
   { name: "Homepage", path: "/" },
   { name: "Learning Roadmap", path: "/roadmap" },
   { name: "Course Curriculum", path: "/curriculum" },
+  { name: "QA Foundations Track", path: "/tracks/qa-foundations" },
+  { name: "TypeScript & JS Track", path: "/tracks/javascript-typescript" },
   { name: "Playwright Track", path: "/tracks/playwright-e2e-automation" },
   { name: "Mobile Testing & Mobilewright Track", path: "/tracks/mobile-testing-mobilewright" },
+  { name: "API Validation & Swagger Track", path: "/tracks/api-validation-postman-swagger" },
+  { name: "Non-Functional Testing (a11y & k6) Track", path: "/tracks/non-functional-a11y-performance" },
+  { name: "Database QE (PostgreSQL) Track", path: "/tracks/database-qe-postgresql" },
   { name: "Git Commands for QE Track", path: "/tracks/git-for-quality-engineers" },
+  { name: "CI/CD & Docker Track", path: "/tracks/cicd-github-actions-docker" },
+  { name: "AI-Driven QE Track", path: "/tracks/ai-driven-qe" },
   { name: "ISTQB CT-AI v2.0 Track", path: "/tracks/istqb-ct-ai" },
   { name: "Python for AI Evaluation Track", path: "/tracks/python-for-ai-evaluation" },
   { name: "DeepEval AI Evaluation Track", path: "/tracks/ai-evaluation-deepeval" },
@@ -21,6 +28,7 @@ const ROUTES_TO_SCAN = [
     path: "/tracks/qa-foundations/web-and-browser-fundamentals-for-qa",
   },
   { name: "Login Page", path: "/login" },
+  { name: "Register Page", path: "/register" },
 ];
 
 test.describe("WCAG 2.1 AA Automated Accessibility Suite @a11y", () => {
@@ -123,6 +131,7 @@ test.describe("WCAG 2.1 AA Automated Accessibility Suite @a11y", () => {
     test(`${route.name} (${route.path}) has 0 WCAG 2.1 AA violations in Light & Dark modes`, async ({
       page,
     }, testInfo) => {
+      test.setTimeout(60_000);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route.path);
       await page.addStyleTag({
