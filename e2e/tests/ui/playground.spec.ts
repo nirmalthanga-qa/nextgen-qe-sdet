@@ -1,7 +1,7 @@
 import { expect, test } from "../../fixtures";
 
-test.describe("Playwright Practice Playground — All 14 Live Challenges @playground", () => {
-  test("automates Dynamic Table, iFrame, Shadow DOM, Dialogs, Upload/Download, Drag & Drop, Multi-Tab, Async Wait, and Challenges 09-14", async ({
+test.describe("Playwright Practice Playground — All 16 Live Challenges @playground", () => {
+  test("automates Dynamic Table, iFrame, Shadow DOM, Dialogs, Upload/Download, Drag & Drop, Multi-Tab, Async Wait, and Challenges 09-16", async ({
     page,
     context,
   }) => {
@@ -10,7 +10,15 @@ test.describe("Playwright Practice Playground — All 14 Live Challenges @playgr
       page.getByRole("heading", { level: 1, name: /Playwright Practice Playground/i })
     ).toBeVisible();
 
-    await test.step("1. Dynamic Table strict-mode scoping (.filter)", async () => {
+    await test.step("1. Dynamic Table strict-mode scoping (.filter) & pagination", async () => {
+      await expect(page.getByTestId("table-pagination-status")).toContainText(
+        "Page 1 of 2"
+      );
+      await page.getByRole("button", { name: "Next", exact: true }).click();
+      await expect(page.getByTestId("table-pagination-status")).toContainText(
+        "Page 2 of 2"
+      );
+      await page.getByRole("button", { name: "Previous", exact: true }).click();
       const row = page.getByRole("row").filter({ hasText: "Checkout API" });
       await row.getByRole("button", { name: "Approve" }).click();
       await expect(row.getByText("Approved", { exact: true })).toBeVisible();
@@ -145,6 +153,36 @@ test.describe("Playwright Practice Playground — All 14 Live Challenges @playgr
       );
       await page.getByRole("button", { name: "Fetch /api/health" }).click();
       await expect(page.getByTestId("api-health-status")).toContainText("mocked-ok");
+    });
+
+    await test.step("15. Custom Calendar Date Picker (Month Nav & Day Selection)", async () => {
+      await page.getByRole("button", { name: /Open Calendar/i }).click();
+      await page.getByRole("button", { name: "Next Month" }).click();
+      await page.getByRole("button", { name: "Select 2027-01-15" }).click();
+      await expect(page.getByTestId("picked-calendar-date")).toContainText("2027-01-15");
+    });
+
+    await test.step("16. Toggle Switch, Form Validation, Interactive SVG & Emulation Target", async () => {
+      const gateSwitch = page.getByRole("switch", { name: "Strict WCAG Release Gate" });
+      await expect(gateSwitch).toHaveAttribute("aria-checked", "true");
+      await gateSwitch.click();
+      await expect(gateSwitch).toHaveAttribute("aria-checked", "false");
+
+      await page.getByRole("button", { name: "Validate & Save" }).click();
+      await expect(
+        page.getByRole("alert").filter({ hasText: "valid QA alert email" })
+      ).toBeVisible();
+      await page.getByLabel("QA Alert Email").fill("nirmal@nextgenqe.dev");
+      await page.getByRole("button", { name: "Validate & Save" }).click();
+      await expect(page.getByTestId("email-validation-ok")).toContainText(
+        "nirmal@nextgenqe.dev"
+      );
+
+      await page.locator('svg circle[aria-label="Stage 3: E2E (99%)"]').click();
+      await expect(page.getByTestId("svg-selected-node")).toContainText(
+        "Stage 3: E2E (99%)"
+      );
+      await expect(page.getByTestId("emulation-context-info")).toBeVisible();
     });
   });
 });

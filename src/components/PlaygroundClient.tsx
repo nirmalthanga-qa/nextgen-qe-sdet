@@ -31,7 +31,12 @@ const INITIAL_ROWS: SuiteRow[] = [
   { id: "r1", suite: "Checkout API", owner: "Maya", status: "Pending" },
   { id: "r2", suite: "Admin RBAC", owner: "Alex", status: "Pending" },
   { id: "r3", suite: "WCAG Contrast", owner: "Nirmal QE", status: "Approved" },
+  { id: "r4", suite: "Mobilewright iOS", owner: "Kiran", status: "Pending" },
+  { id: "r5", suite: "PostgreSQL ACID", owner: "Elena", status: "Approved" },
+  { id: "r6", suite: "Promptfoo Eval", owner: "Sam", status: "Pending" },
 ];
+
+const TABLE_PAGE_SIZE = 3;
 
 const INITIAL_CARDS = [
   { id: "card-1", title: "Verify JWT 401/403 RBAC", column: "todo" as const },
@@ -170,6 +175,7 @@ export function PlaygroundClient() {
   // 1. Dynamic Table state
   const [rows, setRows] = useState<SuiteRow[]>(INITIAL_ROWS);
   const [tableFilter, setTableFilter] = useState("");
+  const [tablePage, setTablePage] = useState(1);
 
   // 4. Dialogs state
   const [dialogLog, setDialogLog] = useState("No dialog triggered yet.");
@@ -195,6 +201,12 @@ export function PlaygroundClient() {
     (r) =>
       r.suite.toLowerCase().includes(tableFilter.trim().toLowerCase()) ||
       r.owner.toLowerCase().includes(tableFilter.trim().toLowerCase())
+  );
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / TABLE_PAGE_SIZE));
+  const safePage = Math.min(tablePage, totalPages);
+  const pagedRows = filteredRows.slice(
+    (safePage - 1) * TABLE_PAGE_SIZE,
+    safePage * TABLE_PAGE_SIZE
   );
 
   function approveRow(id: string) {
@@ -275,6 +287,7 @@ export function PlaygroundClient() {
               onClick={() => {
                 setRows(INITIAL_ROWS);
                 setTableFilter("");
+                setTablePage(1);
               }}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
@@ -299,7 +312,10 @@ export function PlaygroundClient() {
               id="table-filter"
               type="text"
               value={tableFilter}
-              onChange={(e) => setTableFilter(e.target.value)}
+              onChange={(e) => {
+                setTableFilter(e.target.value);
+                setTablePage(1);
+              }}
               placeholder="Filter by suite or owner..."
               className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
@@ -316,7 +332,7 @@ export function PlaygroundClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredRows.map((row) => (
+                {pagedRows.map((row) => (
                   <tr key={row.id}>
                     <td className="py-2.5 pr-2 font-semibold text-slate-900 dark:text-white">
                       {row.suite}
@@ -357,6 +373,33 @@ export function PlaygroundClient() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span
+              data-testid="table-pagination-status"
+              className="font-medium text-slate-600 dark:text-slate-300"
+            >
+              Page {safePage} of {totalPages} ({filteredRows.length} rows)
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setTablePage((p) => Math.max(1, p - 1))}
+                className="rounded-lg border border-slate-300 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setTablePage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-lg border border-slate-300 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Next
+              </button>
+            </div>
           </div>
 
           <SolutionToggle

@@ -164,7 +164,7 @@ export default async function HomePage() {
     {
       title: "Playground",
       href: "/playground",
-      badge: "14 Live Widgets",
+      badge: "16 Live Widgets",
       description:
         "Practice Playwright on real dynamic tables, iFrames, Shadow DOM, native dialogs, drag-and-drop, popups, form controls, modals & storage.",
       icon: FlaskConical,

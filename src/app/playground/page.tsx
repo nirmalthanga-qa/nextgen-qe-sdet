@@ -14,7 +14,7 @@ export default function PlaygroundPage() {
       <header className="mb-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-800/80 dark:bg-indigo-950/70 dark:text-indigo-300">
           <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-          Live Application Under Test (AUT) · 14 Interactive Automation Challenges
+          Live Application Under Test (AUT) · 16 Interactive Automation Challenges
         </div>
 
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
