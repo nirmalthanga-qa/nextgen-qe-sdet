@@ -220,6 +220,11 @@
 | **Playwright CLI** | Command-line interface to filter, shard, record (`codegen`), debug, and view reports. | `npx playwright test --grep @smoke --project=chromium --trace=on` |
 | **Playwright MCP (`@playwright/mcp`)** | Model Context Protocol server exposing structured browser accessibility snapshots and actions to AI agents. | Let an AI agent navigate staging, inspect real DOM/a11y tree, and draft accurate locators. |
 | **Playwright Test Agents** | AI workflow (**Planner, Generator, Healer**) that drafts plans, writes TS specs, and repairs broken locators. | Run Healer on a UI redesign branch to propose updated role locators for human PR review. |
+| **Regex: Case-Insensitive (`/i`)** | Matches locator text regardless of uppercase/lowercase differences. | `page.getByRole('button', { name: /save\|submit/i })` |
+| **Regex: Anchors (`^` and `$`)** | Pins the match to the exact start (`^`) or end (`$`) of a string or URL. | `await expect(page).toHaveURL(/\/tracks\/[\w-]+$/)` |
+| **Regex: Digits & Dynamic IDs (`\d+`)** | Matches variable numbers, row counts, timestamps, or order IDs without brittle hardcoding. | `await expect(badge).toHaveText(/Page \d+ of \d+/)` or `/ORD-\d{5}/` |
+| **Regex: Alternation (`\|`) in `page.route()`** | Intercepts multiple matching API paths or button labels with a single pattern. | `await page.route(/\/api\/(tracks\|lessons)/, r => r.continue())` |
+| **Regex: Escaping Special Chars** | Escapes `. * + ? ^ $ { } ( ) \| [ ] \` so dynamic strings don't break `new RegExp()`. | `str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')` before passing to `getByRole()` |
 
 ---
 

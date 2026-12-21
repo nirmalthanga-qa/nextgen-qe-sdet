@@ -31,7 +31,19 @@ export const track02JsTs: SeedTrack = {
 2. **Example 2 — Strict Equality Trap on API Status Codes:** Comparing \`res.status === 200\` catches bugs where an API returns \`"200"\` as a string.
 3. **Example 3 — \`for...of\` with Sequential UI Checks:** Iterating over \`const navLinks = ["Home", "Learn", "Curriculum"]\` with \`for (const label of navLinks)\` lets you \`await\` each Playwright check in order.
 4. **Example 4 — Regex Extraction for Dynamic IDs:** Extracting \`ORD-48291\` from a confirmation toast with \`/ORD-\\d{5}/\` so assertions work on every test run.
-5. **Example 5 — Custom Diagnostic Error with \`try / catch / finally\`:** Throwing a descriptive error containing the received text and URL when parsing fails, while closing resources in \`finally\`.`,
+5. **Example 5 — Custom Diagnostic Error with \`try / catch / finally\`:** Throwing a descriptive error containing the received text and URL when parsing fails, while closing resources in \`finally\`.
+
+### JS/TS Regular Expressions Cheat Sheet for Playwright Tests
+| Pattern / Flag | Meaning | Common Playwright Usage |
+| :--- | :--- | :--- |
+| \`/pattern/i\` | Case-insensitive match | \`getByRole("button", { name: /save\\|submit/i })\` |
+| \`^start\` / \`end$\` | Anchor to start / end of string | \`expect(page).toHaveURL(/\\/dashboard$/)\` |
+| \`\\d+\` / \`\\d{4}\` | One or more digits / exact 4 digits | \`getByText(/Showing \\d+ of \\d+ rows/)\` |
+| \`\\w+\` / \`[a-z0-9-]+\` | Word chars / URL slug chars | \`expect(page).toHaveURL(/\\/tracks\\/[\\w-]+$/)\` |
+| \`\\s+\` | One or more whitespace / newlines | \`toHaveText(/Order\\s+Confirmed/)\` |
+| \`a\\|b\` / \`(?:a\\|b)\` | Alternation (match either option) | \`page.route(/\\/api\\/(tracks\\|lessons)/, ...)\` |
+| \`\\$\` / \`\\.\` / \`\\(\` | Escape literal special characters | \`toHaveText(/\\$\\d+\\.\\d{2}/)\` (e.g. \`$49.99\`) |
+| \`RegExp.escape\` / helper | Escape dynamic user/DB strings | \`new RegExp(str.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&"))\` |`,
       codeSnippet: `// Example 1: const config + let counter
 const MAX_RETRIES = 3;
 let attempts = 0;
@@ -46,7 +58,7 @@ for (const menu of expectedMenus) {
   if (!menu.trim()) throw new Error("Empty menu label found");
 }
 
-// Example 4: Regex extraction + Template Literal error message
+// Example 4: Regex extraction + escaping dynamic test data for Playwright locators
 function extractOrderId(bannerText: string): string {
   const match = bannerText.trim().match(/ORD-\\d{5}/);
   if (!match) {
@@ -54,6 +66,11 @@ function extractOrderId(bannerText: string): string {
   }
   return match[0];
 }
+
+function escapeRegex(text: string): string {
+  return text.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&");
+}
+// Usage in Playwright: page.getByRole("link", { name: new RegExp(escapeRegex(dynamicTitle), "i") })
 
 // Example 5: try / catch / finally for guaranteed cleanup
 function safeParseConfig(raw: string): Record<string, string> {

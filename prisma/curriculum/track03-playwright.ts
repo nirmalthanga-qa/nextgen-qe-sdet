@@ -73,7 +73,14 @@ export default defineConfig({
 2. **Example 2 — Automatic Open Shadow DOM Piercing:** Locate elements inside custom web components with standard \`getByRole()\` — zero special syntax needed.
 3. **Example 3 — Nested \`<iframe>\` via \`page.frameLocator()\`:** Interact cleanly inside embedded payment or playground iframes.
 4. **Example 4 — Soft Assertions (\`expect.soft()\`) for Multi-Field Verification:** Report ALL mismatched fields on a profile card in one run instead of stopping on the first failure.
-5. **Example 5 — Polling Async State with \`expect.poll()\`:** Retry a dynamic condition (like scroll position or DB row status) cleanly without sleeps.`,
+5. **Example 5 — Polling Async State with \`expect.poll()\`:** Retry a dynamic condition (like scroll position or DB row status) cleanly without sleeps.
+
+### JS/TS Regular Expressions Used in Playwright Tests
+- **Case-Insensitive Role/Text Locators (\`/i\`):** \`page.getByRole("button", { name: /compare tools|hide comparison/i })\` survives minor casing or copy tweaks.
+- **Dynamic Counts, IDs & Prices (\`\\d+\`):** \`/Page \\d+ of \\d+/\`, \`/ORD-\\d{4,}/\`, and \`/\\$\\d+\\.\\d{2}/\` assert format without hardcoding volatile values.
+- **URL & Slug Matching (\`^\`, \`$\`, \`[\\w-]+\`):** \`expect(page).toHaveURL(/\\/tracks\\/[\\w-]+$/)\` verifies navigation cleanly regardless of domain or port.
+- **Network Interception (\`page.route()\`):** \`page.route(/\\/api\\/(tracks|lessons)\\/\\d+/, ...)\` matches REST endpoints dynamically.
+- **Escaping Dynamic Titles:** Escape regex metacharacters (\`[.*+?^\${}()|[\\]\\\\]\`) before passing dynamic database titles into \`new RegExp(...)\`.`,
       codeSnippet: `import { test, expect } from "@playwright/test";
 
 test("demonstrates 5 locator & assertion patterns", async ({ page }) => {
@@ -96,6 +103,11 @@ test("demonstrates 5 locator & assertion patterns", async ({ page }) => {
 
   // Example 5: expect.poll() for dynamic browser state
   await expect.poll(() => page.evaluate(() => document.readyState)).toBe("complete");
+
+  // Bonus: Essential JS/TS Regex patterns in Playwright tests
+  await expect(page.getByTestId("table-pagination-status")).toHaveText(/Page \\d+ of \\d+/);
+  await expect(page.getByRole("button", { name: /Validate & Save/i })).toBeVisible();
+  await page.route(/\\/api\\/(health|tracks)/, (route) => route.continue());
 });`,
     },
     {
